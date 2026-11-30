@@ -97,8 +97,22 @@ sections:
       Manage budgets, costs, commitments and forecasts in Tubes, while financial information flows seamlessly into Xero. Production gets greater visibility and control, while finance keeps working in the system it already knows.
 
       Using another accounting system? [Contact us](/contact/) to discuss integration.
+  - type: textblock
+    theme: light
+    heading: AI in Tubes
+    lead: Making production data work smarter.
+    text: |
+      AI is becoming an integral part of Tubes, helping production teams work more efficiently, make better-informed decisions and get more value from their data.
+
+      From Emmy, our dedicated AI assistant, to intelligent tools that support budgeting, proposals, translation and cost analysis, AI is designed to simplify everyday tasks and provide valuable insight throughout the production process.
+
+      Because Tubes structures budgets, costs and approvals in a consistent and connected way, AI can help identify spending patterns, highlight unusual costs and turn production data into meaningful insights.
+
+      Powered by Mistral AI, our approach to AI also reflects our commitment to European technology and data protection.
+    mistral: true
   - type: emmy
     theme: light
+    mistral: false
     detailed: true
     kicker: Meet your AI assistant
     heading: Meet Emmy. Your guide to Tubes.
