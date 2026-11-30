@@ -6163,6 +6163,27 @@
    "photo": null
   },
   {
+   "id": "ie-mgofi-production",
+   "name": "MGOFI Production",
+   "city": "Dublin",
+   "country": "Ireland",
+   "lat": 53.3498,
+   "lng": -6.2603,
+   "type": "Production company",
+   "specialism": "Documentary",
+   "summary": "Two-founder studio registered in Dublin, developing cultural documentaries, short-form series and commissioned films; its first series pilot was filmed in France.",
+   "services": "Cultural series and short formats, documentaries in development, commissioned films for museums, cities and public bodies, cultural brand content",
+   "credits": "Iconic Designs (pilot episode on the Tolix A Chair, season 1 in development)",
+   "facilities": null,
+   "group": null,
+   "founded": null,
+   "official_url": "https://mgofi.fr/",
+   "source_urls": [
+    "https://mgofi.fr/"
+   ],
+   "photo": null
+  },
+  {
    "id": "ie-outer-limits",
    "name": "Outer Limits",
    "city": "Dun Laoghaire",

@@ -975,6 +975,28 @@
       "photo": null
     },
     {
+      "id": "script-lantern",
+      "name": "Script Lantern",
+      "vendor": "Frame and Fury Studios, LLC",
+      "vendor_country": "Not published",
+      "category": "Script & pre-production",
+      "also_in": [],
+      "summary": "New software from a small developer, so there is little track record yet. A screenplay editor for Mac, iPhone and iPad with outline and scene notes; the Mac version adds production tools for scene breakdowns, script lining, revision comparisons, page locks and revised-page PDF export.",
+      "for_whom": "Screenwriters and small productions preparing a shooting script on Apple devices",
+      "pricing_model": "Free download with one screenplay PDF export; Script Lantern Pro US$99.99 one-time in-app purchase (published)",
+      "deployment": "Desktop",
+      "platforms": "macOS, iPhone and iPad (App Store)",
+      "integrations": "Imports and exports FDX and Fountain on Mac; imports FDX on iPhone and iPad",
+      "founded": null,
+      "official_url": "https://scriptlantern.com/",
+      "source_urls": [
+        "https://scriptlantern.com/",
+        "https://apps.apple.com/us/app/script-lantern/id6830352219"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
       "id": "scrollx",
       "name": "ScrollX",
       "vendor": "ScrollX Private Limited",
