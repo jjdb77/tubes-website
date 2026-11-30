@@ -3976,6 +3976,28 @@
    "guide_url": "/compare-film-tv-locations/#loc-de-havelstudios-berlin"
   },
   {
+   "id": "de-helium-film",
+   "name": "Helium Film and Service Production Berlin",
+   "city": "Berlin",
+   "country": "Germany",
+   "lat": 52.52,
+   "lng": 13.405,
+   "type": "Production company",
+   "specialism": "Service production",
+   "summary": "Berlin film and service production company making commercials, documentaries and social content, and providing local production management, locations, crew and studios for international productions shooting in Germany.",
+   "services": "Service production in Berlin and Germany, commercials, documentaries, branded and social content, photo production, creative development",
+   "credits": "Adidas Runners, Lexus, Nike SB, Opel, Beats by Dre, BÄM - The History of Comics (ARD Mediathek), Queens of the Stone Age",
+   "facilities": null,
+   "group": null,
+   "founded": null,
+   "official_url": "https://www.helium.berlin/",
+   "source_urls": [
+    "https://www.helium.berlin/",
+    "https://www.helium.berlin/services"
+   ],
+   "photo": null
+  },
+  {
    "id": "de-hinterbergwerk-wiesbaden",
    "name": "Hinterbergwerk",
    "city": "Wiesbaden",
