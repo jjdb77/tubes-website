@@ -646,3 +646,8 @@ Dataregio's, regel voor de organisatie-eenheid.
 - [x] GoatCounter aan sinds 15-9-2026 (code `joachim77`, dashboard https://joachim77.goatcounter.com). Hoofdstuk 10 van /privacy/ is meegegaan.
 - [ ] Google Analytics 4: alles staat klaar (banner, blokkade tot Accept), alleen het meet-ID `G-...` ontbreekt nog in settings.json. Bij invullen hoofdstuk 10 van /privacy/ opnieuw aanpassen (cookies, toestemming, Google als ontvanger).
 - [ ] Budget · Plan · Produce: staat als sectie op /solutions/; beslissen of de losse pagina /budget-plan-produce/ nog nodig is (nu noindex) of weg kan.
+
+## App voor cast en crew (sectietype app)
+
+- Sinds 4-12-2026 (branch `tman/crew-app-block`, nog niet live): sectietype `app` (`src/_includes/partials/sections/app.njk`, CMS "App voor cast en crew") met kop, punten met icoon, statusregel en knop; rechts een telefoon in HTML/CSS met een voorbeeldagenda (decoratief, `aria-hidden`; producties Harbour Lights en Kestrel zijn verzonnen, zoals in Budget · Plan · Produce). Opmaak onderaan style.css, klassen `app-`. Staat op /planning/ onder "What is in it".
+- Claims kloppen met de app (Tubes mobile, TestFlight-beta): agenda over meerdere Tubes-werkruimtes, bevestigen, beschikbaarheid (Available / Option / Not available, per dag of periode), werkt zonder account. Niet beweren dat het gratis is of dat planners beschikbaarheid zien: dat delen bouwt Tubes nog. Statusregel bijwerken zodra de app in de App Store of Google Play staat.

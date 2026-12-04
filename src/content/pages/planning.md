@@ -60,6 +60,28 @@ sections:
       - **From script to shooting days.** Paste or upload a script, let Tubes split it into scenes and group them into shooting days.
       - **On the phone.** Crew with a Tubes account see their published days and call sheets, and can confirm there.
       - **See where the budget stands.** Budget, planned and what is left are in view while you plan.
+  - type: app
+    theme: white
+    kicker: The Tubes app for cast and crew
+    heading: The schedule in every pocket
+    lead: Cast and crew see their days and call sheets on their phone, and tell you when they can work.
+    points:
+      - icon: calendar
+        title: One agenda for every production.
+        text: Published days and call sheets from each Tubes workspace someone works for, next to their own appointments.
+      - icon: check
+        title: Confirm with one tap.
+        text: Asked for a day? They answer in the app, and you see it in the plan.
+      - icon: users
+        title: Available, option or not available.
+        text: Crew mark a day or a whole period, so a hold is never a surprise. Days booked through Tubes count as not available by themselves.
+      - icon: phone
+        title: Works without an account.
+        text: Anyone can keep their agenda and availability in it. Crew link their Tubes workspaces when they are booked.
+    status: iPhone app in beta now. App Store and Google Play to follow.
+    button:
+      label: Ask for beta access
+      url: /contact/#contact-form
   - type: textblock
     theme: teal
     heading: Part of the full platform

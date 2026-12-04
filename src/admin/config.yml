@@ -489,6 +489,26 @@ collections:
                   - { label: Kop, name: heading, widget: string, required: false }
                   - { label: "Vette introzin", name: lead, widget: string, required: false }
                   - { label: Tekst, name: text, widget: markdown }
+          - name: app
+            label: "App voor cast en crew"
+            summary: "{{fields.heading}}"
+            fields:
+              - { label: Achtergrond, name: theme, widget: select, options: [{label: Wit, value: white}, {label: Lichtgrijs, value: light}, {label: Lichtblauw, value: teal}], default: white }
+              - { label: "Bovenregel", name: kicker, widget: string, required: false }
+              - { label: Kop, name: heading, widget: string }
+              - { label: "Vette introzin", name: lead, widget: string, required: false }
+              - label: Punten
+                name: points
+                widget: list
+                required: false
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Icoon, name: icon, widget: select, options: [{label: Agenda, value: calendar}, {label: Vinkje, value: check}, {label: Mensen, value: users}, {label: Telefoon, value: phone}], default: check }
+                  - { label: "Vette eerste zin", name: title, widget: string }
+                  - { label: Tekst, name: text, widget: string }
+              - { label: "Extra tekst", name: text, widget: markdown, required: false }
+              - { label: "Statusregel (bv. beta, App Store)", name: status, widget: string, required: false }
+              - { label: Knop, name: button, widget: object, required: false, collapsed: true, fields: *button_fields }
           - name: feature
             label: "Tekst + beeld/video"
             summary: "{{fields.heading}}"

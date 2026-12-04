@@ -1,0 +1,70 @@
+{#- Blok voor de Tubes-app voor cast en crew (sectietype `app`, CMS: "App voor cast en crew").
+    Tekst links uit de front matter; rechts een telefoon in HTML/CSS (geen schermafbeelding,
+    dus scherp op elk scherm en zonder verzonnen echte namen). De telefoon is decoratief
+    (aria-hidden): alles wat hij laat zien, staat ook in de tekst. Opmaak onderaan style.css
+    (klassen app-). -#}
+<section class="section theme-{{ section.theme or 'white' }} app-section">
+  <div class="container app-grid">
+    <div class="app-text">
+      {% if section.kicker %}<span class="kicker">{{ section.kicker }}</span>{% endif %}
+      {% if section.heading %}<h2>{{ section.heading }}</h2>{% endif %}
+      {% if section.lead %}<p class="col-lead">{{ section.lead }}</p>{% endif %}
+      {% if section.points %}
+      <ul class="app-points">
+        {%- for p in section.points %}
+        <li class="app-point app-point-{{ p.icon or 'check' }}">
+          <span class="app-point-icon" aria-hidden="true"></span>
+          <span><strong>{{ p.title }}</strong> {{ p.text }}</span>
+        </li>
+        {%- endfor %}
+      </ul>
+      {% endif %}
+      {% if section.text %}<div class="rich-text">{{ section.text | md | safe }}</div>{% endif %}
+      {% if section.status or section.button %}
+      <div class="app-cta">
+        {% if section.status %}<p class="app-status"><span class="app-status-dot" aria-hidden="true"></span>{{ section.status }}</p>{% endif %}
+        {% if section.button %}<div class="button-row"><a class="button button-primary" href="{{ section.button.url }}">{{ section.button.label }}</a></div>{% endif %}
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="app-visual" aria-hidden="true">
+      <div class="app-phone">
+        <div class="app-notch"></div>
+        <div class="app-screen">
+          <div class="app-bar"><span>Agenda</span><span class="app-plus">+</span></div>
+          <div class="app-month">December</div>
+          <div class="app-cal">
+            {%- for d in ["M","T","W","T","F","S","S"] %}<span class="app-dow">{{ d }}</span>{% endfor -%}
+            {#- 1 december 2026 valt op een dinsdag: één lege cel ervoor. -#}
+            <span></span>
+            {%- set marks = ["", "work", "work", "work", "opt", "", "", "free", "free", "free", "work", "work", "", "", "off", "off", "off", "off", "off", "", "", "", "", "work", "work", "work", "work", "", ""] -%}
+            {%- for n in range(1, 28) %}
+            <span class="app-day{% if marks[n] %} app-{{ marks[n] }}{% endif %}{% if n == 3 %} app-today{% endif %}">{{ n }}</span>
+            {%- endfor %}
+          </div>
+          <div class="app-legend">
+            <span><i class="app-work"></i>Booked</span><span><i class="app-opt"></i>Option</span><span><i class="app-free"></i>Available</span><span><i class="app-off"></i>Not available</span>
+          </div>
+          <div class="app-card">
+            <div class="app-card-time">07:00</div>
+            <div class="app-card-body">
+              <p class="app-card-title">Shoot day 3 · Harbour Lights</p>
+              <p class="app-card-sub">Call sheet · Harbour studio</p>
+            </div>
+            <span class="app-chip app-chip-ok">Confirmed</span>
+          </div>
+          <div class="app-card">
+            <div class="app-card-time">Fri</div>
+            <div class="app-card-body">
+              <p class="app-card-title">Kestrel · prep day</p>
+              <p class="app-card-sub">Asked to come</p>
+            </div>
+            <span class="app-chip app-chip-ask">Answer</span>
+          </div>
+          <div class="app-tabs"><span class="on">Agenda</span><span>Call sheets</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
