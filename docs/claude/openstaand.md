@@ -1,0 +1,27 @@
+# Openstaand
+
+- [ ] Festivaldata verrijken (deadlines, inschrijfkosten, secties, prijzen). Pas met die velden is een pagina per festival zinvol; nu zijn het er tachtig woorden per stuk en staan alleen de groepspagina's er.
+- [ ] Search Console, over een paar weken: kwamen de 213 `/film-locations/`-pagina's erin, en op welke zoekvragen? Blijft een deel op "Gecrawld, niet geïndexeerd" staan, dan zijn de drempels (MIN_COMBO 8, MIN_REGION 12) te laag gezet.
+- [ ] Search Console, over een paar weken: ranken `/film-budget-template/` ("film budget template"), `/tools/budget-builder/` ("free film budgeting software"), `/software/category/budgeting-cost-control/` ("film budgeting software") en de vier Insights-artikelen? Zo niet, dan is de volgende stap een echte "Movie Magic Budgeting alternatives"-tekst op die productpagina en een NL-regel voor "film begroting template".
+- [ ] Spam: na 14-9-2026 in de gaten houden of de "products suggestion"-mails met willekeurige lettergrepen wegblijven. Komen ze toch door, kijk dan op /beheer?spam=1 (vereist ADMIN_PASSWORD) welke laag ze passeren; volgende stap zou de timing-check op de Health Check-formulieren zijn.
+- [ ] Railway: `ACADEMY_ADMIN_TOKEN` op tubes-website zetten (bijv. `${{ secret(40) }}`) en dezelfde waarde in Studoo Beheer; optioneel `ACADEMY_NOTIFY_EMAIL`. Zonder token geeft de beheer-API van de Academy 503.
+- [x] Railway: `ADMIN_PASSWORD` staat op tubes-website (gecontroleerd 13-11-2026), /beheer vraagt om inloggen.
+- [x] **4Relations staat aan** (20-8-2026): de vier `CRM_*`-variabelen staan op de Railway-service tubes-website, `CRM_TOKEN` als verwijzing `${{authentic-nurturing.ASSESSMENT_TOKEN}}` zodat de sleutel maar op één plek staat. Getest met een echte aanvraag: die staat als assessment in 4RelationTubes, met relatie Appsolutions en contactpersoon eraan gekoppeld.
+- [ ] Health Check operationeel maken: een vaste vragenlijst voor de 45 minuten en een sjabloon voor de findings-samenvatting. De pagina belooft "geen standaard demo" en drie concrete verbeterkansen; zonder dat draaiboek maakt het gesprek die belofte niet waar.
+- [ ] Meten welke ingang beter werkt: "Request a Demo" versus "Free Health Check", en niet alleen de formulierconversie maar de hele keten (e-mail → aanvraag → gesprek gehouden → serieuze kans).
+- [x] Google Search Console: sitemap https://www.tubes.media/sitemap.xml ingediend op 1-8-2026, status "Succesvol", 13 pagina's
+- [x] Bing Webmaster Tools: www.tubes.media stond er al (geverifieerd, naast www.appsolutions.nl); sitemap ingediend op 1-8-2026. Telt dubbel omdat de zoekfunctie van ChatGPT op de Bing-index draait.
+- [ ] **AI-zoeken op de locatiegids aanzetten**: `OPENAI_API_KEY` op de Railway-service tubes-website (optioneel `AI_MODEL` en `AI_MONTHLY_LIMIT_EUR`, standaard 10). Zolang die mist verschijnt de knop niet en zoekt de gids alleen in tekst, wat bij 1.670 locaties prima werkt maar minder oplevert dan de belofte.
+- [ ] Optioneel: IndexNow aanzetten (staat in Bing Webmaster Tools). Meldt nieuwe/gewijzigde URL's direct aan Bing in plaats van te wachten op een crawl; nuttig omdat er vaak gedeployd wordt. Vergt een sleutelbestand op de site plus een ping bij deploy.
+- [x] **en.tubes.media gered** (1-8-2026): wijst naar Railway, 301't naar www, certificaat actief. De links van Product Hunt, LinkedIn en AlternativeTo komen weer aan.
+- [ ] Die drie profielen alsnog naar https://www.tubes.media/ laten wijzen (een directe link is beter dan een 301), plus Capterra claimen en de prijs op AlternativeTo corrigeren ($100-990 → € 49/mnd). Zie docs/directory-listings.md.
+- [ ] SPF-record toevoegen bij Squarespace: TXT @ met `v=spf1 include:_spf.google.com ~all` (tubes.media heeft er nog steeds geen)
+- [ ] Mail in de EU: `tubes.media` als Resend-domein in de regio Ireland toevoegen en `MAIL_FROM` omzetten; zie "Mail en dataregio"
+- [ ] Google Workspace: editie nakijken en, als het Business Standard of hoger is, de dataregio op Europa zetten
+- [ ] Squarespace-account: e-mailadres nakijken (verlengingsmails komen nu niet aan, domein verloopt 10-5-2027)
+- [ ] Etappe 2: Workspace-facturering checken → domein naar TransIP → Squarespace opzeggen (+ SPF/DKIM toevoegen bij TransIP)
+- [ ] Academy-video's: nieuwe plek kiezen ("Access all videos"-knop staat verborgen). Sinds de Tubes Academy (12-10-2026) staat het voorbeeldfilmpje niet meer op /academy/.
+- [ ] Bedrijvengids uitbreiden: IJsland (7), Bulgarije, Estland en Slovenie (8) zijn nu het dunst, en een lijst bekende bedrijven viel af omdat hun domein onbereikbaar was (zie het blok "Bedrijvengids"). Doe die ronde met de zoeklimiet omhoog.
+- [x] GoatCounter aan sinds 15-9-2026 (code `joachim77`, dashboard https://joachim77.goatcounter.com). Hoofdstuk 10 van /privacy/ is meegegaan.
+- [ ] Google Analytics 4: alles staat klaar (banner, blokkade tot Accept), alleen het meet-ID `G-...` ontbreekt nog in settings.json. Bij invullen hoofdstuk 10 van /privacy/ opnieuw aanpassen (cookies, toestemming, Google als ontvanger).
+- [ ] Budget · Plan · Produce: staat als sectie op /solutions/; beslissen of de losse pagina /budget-plan-produce/ nog nodig is (nu noindex) of weg kan.
