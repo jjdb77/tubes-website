@@ -71,6 +71,7 @@ app.use((req, res, next) => {
 const OLD_PATHS = new Map([
   ["/waarom-tubes", "/platform/"],
   ["/film-crew-roles", "/production-roles/"],
+  ["/software/4relations", "/software/category/business-crm/"],
   ["/grip", "/platform/"],
   ["/artificialintelligence", "/platform/"],
   ["/oplossing", "/solutions/"],

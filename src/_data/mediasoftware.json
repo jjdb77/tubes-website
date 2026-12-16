@@ -3730,27 +3730,6 @@
       "photo": null
     },
     {
-      "id": "4relations",
-      "name": "4Relations",
-      "vendor": "Appsolutions",
-      "vendor_country": "Netherlands",
-      "category": "Business & CRM",
-      "summary": "Web-based CRM and business administration application from Appsolutions (Amsterdam) covering contacts and organisations, projects and time logging, appointment booking, quotes, invoices and purchasing; hosted as AppSolutions Cloud at 4relations.appconnected.nl, with no separate public product site at the time of checking.",
-      "for_whom": "small service businesses and production companies",
-      "pricing_model": "Not published",
-      "deployment": "Cloud",
-      "platforms": "Web",
-      "integrations": null,
-      "founded": null,
-      "official_url": "https://www.appsolutions.nl",
-      "source_urls": [
-        "https://www.appsolutions.nl",
-        "https://4relations.appconnected.nl"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
       "id": "ceta-software",
       "name": "CETA Software",
       "vendor": "CETA Software Limited",
