@@ -306,6 +306,27 @@
       "photo": null
     },
     {
+      "id": "diffio-ai",
+      "name": "Diffio AI",
+      "vendor": "Ozni Apps, LLC",
+      "vendor_country": "United States",
+      "category": "Post-production & VFX",
+      "summary": "Speech restoration from Colorado Springs, founded in 2025. Upload audio or video to reduce background noise, echo and distortion, with voice and background as separate tracks so you choose how much of the room to keep. Also used for podcasts, lectures and old recordings.",
+      "for_whom": "Editors cleaning up interviews and dialogue, podcasters and archivists",
+      "pricing_model": "Free plan with 3 uploads and 2-minute previews, no downloads; Basic USD 8 per month (6 hours of audio or video); Pro USD 29 per month (30 hours); API from USD 5 per hour, billed separately (published)",
+      "deployment": "Cloud",
+      "platforms": "Web browser, API",
+      "integrations": "WAV, MP3, M4A and MP4 downloads; REST API with Python and Node SDKs",
+      "founded": 2025,
+      "official_url": "https://diffio.ai",
+      "source_urls": [
+        "https://diffio.ai/pricing/",
+        "https://diffio.ai/about/"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
       "id": "disguise-designer",
       "name": "disguise Designer",
       "vendor": "disguise",
@@ -644,6 +665,28 @@
       "photo": null
     },
     {
+      "id": "lyric-video-studio",
+      "name": "Lyric Video Studio",
+      "vendor": "Matti Pulkkinen",
+      "vendor_country": "Finland",
+      "category": "Post-production & VFX",
+      "summary": "Desktop editor from a Finnish developer and musician for lyric videos and music visuals. Syncs lyrics to a track, lets you adjust the timing frame by frame on a multi-track timeline and adds audio-reactive visuals, with export up to 4K. Image and video generation with AI is optional.",
+      "for_whom": "Musicians, bands and creators making lyric videos and music visuals",
+      "pricing_model": "One-time purchase, USD 59.00 on itch.io or USD 59.99 on Steam; limited free trial (published)",
+      "deployment": "Desktop",
+      "platforms": "Windows and Linux",
+      "integrations": "Imports LRC, VTT, SRT and TSV lyrics; Spout; Dropbox and Google Drive",
+      "founded": null,
+      "official_url": "https://lyricvideo.studio",
+      "source_urls": [
+        "https://lyricvideo.studio/features/",
+        "https://lyricvideo.studio/buy/",
+        "https://lyricvideostudio.itch.io/lvs"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
       "id": "autodesk-maya",
       "name": "Maya",
       "vendor": "Autodesk, Inc.",
@@ -840,31 +883,6 @@
       "photo": null
     },
     {
-      "id": "outlookmovie",
-      "name": "OutlookMovie",
-      "vendor": "OutlookMovie s.r.o.",
-      "vendor_country": "Czech Republic",
-      "category": "Production management",
-      "also_in": [
-        "Scheduling & call sheets",
-        "Budgeting & cost control"
-      ],
-      "summary": "Online production platform from Prague for features, TV shows and commercials. The AD team works on one live breakdown and schedule, call sheets and progress reports are made in the same place, and accounts handles purchase orders, cost reports and budgets. Documents such as storyboards, scouting photos and casting are stored without a space limit.",
-      "for_whom": "Producers, line producers, unit production managers, assistant directors, coordinators and production accountants",
-      "pricing_model": "EUR 800 per project licence, unlimited users, no time limit; film schools EUR 350; free demo (published)",
-      "deployment": "Cloud",
-      "platforms": "Web browser, iOS and Android app",
-      "integrations": null,
-      "founded": 2006,
-      "official_url": "https://www.outlookmovie.com",
-      "source_urls": [
-        "https://www.outlookmovie.com/",
-        "https://play.google.com/store/apps/details?id=cz.ackee.outlookmovie"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
       "id": "pixotope",
       "name": "Pixotope",
       "vendor": "Pixotope Technologies AS",
@@ -970,28 +988,6 @@
         "https://www.assimilateinc.com/products/scratch/",
         "https://store2.assimilateinc.com/product/scratch/",
         "https://store2.assimilateinc.com/"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "script-lantern",
-      "name": "Script Lantern",
-      "vendor": "Frame and Fury Studios, LLC",
-      "vendor_country": "Not published",
-      "category": "Script & pre-production",
-      "also_in": [],
-      "summary": "New software from a small developer, so there is little track record yet. A screenplay editor for Mac, iPhone and iPad with outline and scene notes; the Mac version adds production tools for scene breakdowns, script lining, revision comparisons, page locks and revised-page PDF export.",
-      "for_whom": "Screenwriters and small productions preparing a shooting script on Apple devices",
-      "pricing_model": "Free download with one screenplay PDF export; Script Lantern Pro US$99.99 one-time in-app purchase (published)",
-      "deployment": "Desktop",
-      "platforms": "macOS, iPhone and iPad (App Store)",
-      "integrations": "Imports and exports FDX and Fountain on Mac; imports FDX on iPhone and iPad",
-      "founded": null,
-      "official_url": "https://scriptlantern.com/",
-      "source_urls": [
-        "https://scriptlantern.com/",
-        "https://apps.apple.com/us/app/script-lantern/id6830352219"
       ],
       "logo": null,
       "photo": null
@@ -1221,30 +1217,6 @@
       "photo": null
     },
     {
-      "id": "work-with-script",
-      "name": "Work With Script",
-      "vendor": "Alexander Androsov",
-      "vendor_country": "Germany",
-      "category": "Script & pre-production",
-      "also_in": [
-        "Scheduling & call sheets"
-      ],
-      "summary": "New software, released on Steam in November 2026 by a single developer and director near Munich, so there is no track record yet. A desktop workspace built around the screenplay, with writing and revisions, notes and breakdowns, storyboards and floor plans, music sketches and spreadsheet templates for budgeting, production planning and call sheets. It also targets theatre and game projects.",
-      "for_whom": "Writers, directors and small film, theatre and game teams who want planning tied to the script",
-      "pricing_model": "Studio Edition EUR 149 one-time licence; 7-day free trial (published)",
-      "deployment": "Desktop",
-      "platforms": "Windows and macOS (via Steam)",
-      "integrations": "Imports PDF, TXT and RTF scripts; VST3 instruments and MIDI hardware",
-      "founded": 2026,
-      "official_url": "https://alexanderandrosov.com/work-with-script/",
-      "source_urls": [
-        "https://alexanderandrosov.com/work-with-script/",
-        "https://store.steampowered.com/app/5029580/Work_With_Script/"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
       "id": "maxon-zbrush",
       "name": "ZBrush",
       "vendor": "Maxon Computer GmbH",
@@ -1284,6 +1256,691 @@
         "https://www.zerodensity.io/",
         "https://www.zerodensity.io/platforms/reality/",
         "https://www.zerodensity.io/privacy-policy/"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "assemble",
+      "name": "Assemble",
+      "vendor": "Assemble",
+      "vendor_country": "United States",
+      "category": "Production management",
+      "summary": "Cloud project management tool that organizes files, notes, conversations, tasks and reviews on a calendar-based timeline for creative and video production teams; the site moved from assemble.tv to onassemble.com.",
+      "for_whom": "creative teams, agencies and video production companies",
+      "pricing_model": "Subscription: Starter USD 5 per teammate per month, Pro USD 10 per teammate per month (yearly billing 17% less), Enterprise on request; 14-day free trial, unlimited free guests (published)",
+      "deployment": "Cloud",
+      "platforms": "Web, desktop app",
+      "integrations": null,
+      "founded": 2019,
+      "official_url": "https://www.onassemble.com/",
+      "source_urls": [
+        "https://www.onassemble.com/",
+        "https://www.onassemble.com/pricing"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "ayon",
+      "name": "AYON",
+      "vendor": "Ynput s.r.o.",
+      "vendor_country": "Czech Republic",
+      "category": "Production management",
+      "also_in": [
+        "Asset & media management",
+        "Post-production & VFX"
+      ],
+      "summary": "Studio production platform from Prague-based Ynput that connects pipeline and production tracking for animation and VFX: planning, assets, versions, reviews and approvals, delivery and reporting, with addons for DCC applications, render farms and trackers. Fair Source and open source code, self-hosted or cloud.",
+      "for_whom": "Animation and VFX studios of all sizes: producers, supervisors, artists, pipeline TDs and clients on features, episodic and commercials",
+      "pricing_model": "AYON Pro EUR 19 per user per month or EUR 180 per user per year (5-user minimum, up to 200 users); AYON Studio EUR 38 per user per month or EUR 360 per user per year (unlimited users, planning and scheduling, client reviews); Enterprise on request; cloud hosting charged separately. Community Edition free to self-host from GitHub; free trial (published)",
+      "deployment": "On-premise + cloud",
+      "platforms": "Web; desktop launcher with addons for DCC applications",
+      "integrations": "Maya, 3ds Max, Houdini, Blender, Cinema 4D, Nuke, Hiero, Flame, Fusion, DaVinci Resolve, After Effects, Premiere, Photoshop, Substance Painter and Designer, Unreal Engine, Harmony, TVPaint, ZBrush, Mocha Pro, Silhouette, 3DEqualizer, OpenRV; Deadline and Royal Render; ftrack, Flow Production Tracking, Kitsu, Jira; SyncSketch, Slack, Perforce, Clockify",
+      "founded": null,
+      "official_url": "https://ayon.app",
+      "source_urls": [
+        "https://ayon.app/",
+        "https://ayon.app/pricing-eur",
+        "https://ayon.app/about-us",
+        "https://ayon.app/integrations"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "croogloo",
+      "name": "Croogloo",
+      "vendor": "Croogloo",
+      "vendor_country": "Canada",
+      "category": "Production management",
+      "summary": "Web-based production office tool for film and TV that generates script sides, collates crew time reports and daily production reports, and distributes documents to cast and crew with tracking, sold as three kits (Side Kit, Report Kit, Distribution Kit).",
+      "for_whom": "film and TV production offices and coordinators",
+      "pricing_model": "Side Kit USD 19 per month, Report Kit USD 99 per month, Distribution Kit USD 999 per month (published)",
+      "deployment": "Cloud",
+      "platforms": "Web",
+      "integrations": null,
+      "founded": null,
+      "official_url": "https://www.croogloo.com",
+      "source_urls": [
+        "https://www.croogloo.com",
+        "https://www.croogloo.com/pricing"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "dramatify",
+      "name": "Dramatify",
+      "vendor": "Dramatify AB",
+      "vendor_country": "Sweden",
+      "category": "Production management",
+      "summary": "Cloud production management platform for drama, entertainment, sports and other TV, film and video productions, covering scheduling, script management, budgeting, crew and cast coordination and multi-camera broadcast workflows.",
+      "for_whom": "producers, production managers, crews and broadcasters in drama, entertainment and multi-camera studio productions",
+      "pricing_model": "Subscription from EUR 9 per seat per month billed annually (Fiction Starter, minimum 3 seats) or EUR 12 per seat per month billed monthly; further tiers at EUR 12, EUR 20 and EUR 25 per seat per month billed annually; Enterprise custom; 30-day free trial (published)",
+      "deployment": "Cloud",
+      "platforms": "Web",
+      "integrations": "Final Draft (.fdx) import, SPX Graphics, CuePilot, AutoScript and MOS teleprompters",
+      "founded": 2014,
+      "official_url": "https://dramatify.com",
+      "source_urls": [
+        "https://dramatify.com/subscription-plans",
+        "https://dramatify.com/about"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "outlookmovie",
+      "name": "OutlookMovie",
+      "vendor": "OutlookMovie s.r.o.",
+      "vendor_country": "Czech Republic",
+      "category": "Production management",
+      "also_in": [
+        "Scheduling & call sheets",
+        "Budgeting & cost control"
+      ],
+      "summary": "Online production platform from Prague for features, TV shows and commercials. The AD team works on one live breakdown and schedule, call sheets and progress reports are made in the same place, and accounts handles purchase orders, cost reports and budgets. Documents such as storyboards, scouting photos and casting are stored without a space limit.",
+      "for_whom": "Producers, line producers, unit production managers, assistant directors, coordinators and production accountants",
+      "pricing_model": "EUR 800 per project licence, unlimited users, no time limit; film schools EUR 350; free demo (published)",
+      "deployment": "Cloud",
+      "platforms": "Web browser, iOS and Android app",
+      "integrations": null,
+      "founded": 2006,
+      "official_url": "https://www.outlookmovie.com",
+      "source_urls": [
+        "https://www.outlookmovie.com/",
+        "https://play.google.com/store/apps/details?id=cz.ackee.outlookmovie"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "scenechronize",
+      "name": "Scenechronize",
+      "vendor": "Entertainment Partners",
+      "vendor_country": "United States",
+      "category": "Production management",
+      "summary": "Cloud-based production office system for organizing, securing and distributing production documents such as scripts, sides, call sheets, schedules and safety memos, originally launched by Clever Machine and owned by Entertainment Partners since 2015.",
+      "for_whom": "production offices, coordinators and studios on feature and episodic productions",
+      "pricing_model": "Not published",
+      "deployment": "Cloud",
+      "platforms": "Web",
+      "integrations": "EP SmartHub",
+      "founded": 2003,
+      "official_url": "https://www.ep.com/scenechronize/",
+      "source_urls": [
+        "https://www.ep.com/scenechronize/",
+        "https://en.wikipedia.org/wiki/Scenechronize"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "sethero",
+      "name": "SetHero",
+      "vendor": "SetHero, LLC",
+      "vendor_country": "United States",
+      "category": "Production management",
+      "summary": "Web-based tool for creating, sending and tracking digital call sheets, managing cast and crew contacts and generating production reports, sold per project or by subscription.",
+      "for_whom": "assistant directors, producers and production companies on commercials, episodic TV, features and short films",
+      "pricing_model": "Per-project pricing calculated from cast and crew count and shooting days, or subscriptions from USD 19 per month (Starter, 5 projects per year, billed monthly; 25% off yearly) and from USD 129 per month (Studio); Enterprise custom; first project free (published)",
+      "deployment": "Cloud",
+      "platforms": "Web",
+      "integrations": "Movie Magic Scheduling (via Excel export), Cinapse",
+      "founded": 2016,
+      "official_url": "https://sethero.com",
+      "source_urls": [
+        "https://sethero.com/pricing/",
+        "https://sethero.com/about/"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "setkeeper",
+      "name": "SetKeeper",
+      "vendor": "SetKeeper (Revolution Entertainment Services)",
+      "vendor_country": "France",
+      "category": "Production management",
+      "summary": "Web-based production office platform for film and TV that watermarks and distributes scripts, call sheets and other documents, generates script sides and tracks who accessed what; owned by Revolution Entertainment Services since 2024.",
+      "for_whom": "production coordinators and production offices on features and series",
+      "pricing_model": "Per production: Starter from USD 1,500 (budgets USD 1-6M), Premium from USD 3,500 (USD 7-20M), Pro from USD 5,000; Blockbuster tier (over USD 20M) on request (published)",
+      "deployment": "Cloud",
+      "platforms": "Web",
+      "integrations": null,
+      "founded": 2013,
+      "official_url": "https://www.setkeeper.com",
+      "source_urls": [
+        "https://www.setkeeper.com/pricing",
+        "https://www.setkeeper.com"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "studiobinder",
+      "name": "StudioBinder",
+      "vendor": "StudioBinder Inc.",
+      "vendor_country": "United States",
+      "category": "Production management",
+      "summary": "Web-based pre-production and production management software covering scriptwriting, script breakdowns, shot lists, storyboards, shooting schedules, call sheets, contacts and task management.",
+      "for_whom": "filmmakers, video production companies, brands, agencies and film schools",
+      "pricing_model": "Free plan plus paid tiers from USD 29 per month billed monthly (Starter), USD 49 (Indie), USD 99 (Professional), USD 199 (Agency) and USD 299 (Studio) per month; Enterprise custom; 15% discount on annual billing (published)",
+      "deployment": "Cloud",
+      "platforms": "Web",
+      "integrations": "Script import from Final Draft, Fountain, Word and PDF",
+      "founded": null,
+      "official_url": "https://www.studiobinder.com",
+      "source_urls": [
+        "https://app.studiobinder.com/pricing",
+        "https://www.studiobinder.com/script-breakdown-software/"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "synconset",
+      "name": "SyncOnSet",
+      "vendor": "Entertainment Partners",
+      "vendor_country": "United States",
+      "category": "Production management",
+      "summary": "Continuity, inventory and money tracking software with a mobile app for costume, hair, makeup, props and set departments, acquired by Entertainment Partners in 2020 and now accessed with an EP account.",
+      "for_whom": "costume, hair, makeup, props and set decoration departments on film and TV productions",
+      "pricing_model": "Not published",
+      "deployment": "Cloud",
+      "platforms": "Web, mobile app",
+      "integrations": null,
+      "founded": null,
+      "official_url": "https://www.ep.com/synconset/",
+      "source_urls": [
+        "https://www.ep.com/synconset/",
+        "https://www.ep.com/news/entertainment-partners-acquires-synconset-technologies/"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "tubes",
+      "name": "Tubes",
+      "vendor": "Appsolutions",
+      "vendor_country": "Netherlands",
+      "category": "Production management",
+      "also_in": [
+        "Budgeting & cost control"
+      ],
+      "summary": "Cloud platform that combines budgeting, scheduling, cost control, forecasting and financial reporting for film, TV, commercial and other media productions, with a direct connection to Xero accounting.",
+      "for_whom": "producers, production managers and finance teams at production companies and enterprises",
+      "pricing_model": "Subscription from EUR 49 per month (Producer Pro, includes 2 users and up to 3 active projects; EUR 25 per month per additional user up to 10 users); Enterprise on request (published)",
+      "deployment": "Cloud",
+      "platforms": "Web",
+      "integrations": "Xero, DocuSign, DocuSeal, API access (Enterprise plan)",
+      "founded": null,
+      "official_url": "https://www.tubes.media",
+      "source_urls": [
+        "https://www.tubes.media/plans/",
+        "https://www.tubes.media/platform/"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "yamdu",
+      "name": "Yamdu",
+      "vendor": "Seriotec GmbH",
+      "vendor_country": "Germany",
+      "category": "Production management",
+      "summary": "Cloud production management software from Munich-based Seriotec GmbH for script breakdowns, shooting schedules, call sheets, budgeting, time cards, cast and crew management and sustainability tracking, with iOS and Android apps.",
+      "for_whom": "producers, line producers, production managers and coordinators on film, series, commercial and documentary productions",
+      "pricing_model": "Subscription from EUR 39 per month excl. VAT (Flex: 1 user, 1 project; extra users EUR 19, extra projects EUR 39); Core EUR 239 per month or EUR 179 per month billed annually (20 users, unlimited projects); Signature plan on request; free trial (published)",
+      "deployment": "Cloud",
+      "platforms": "Web, iOS, Android",
+      "integrations": "Final Draft, Movie Magic, Showbiz Budgeting, Fuzzlecheck, Zapier",
+      "founded": null,
+      "official_url": "https://yamdu.com",
+      "source_urls": [
+        "https://yamdu.com/en/pricing/",
+        "https://yamdu.com/en/legal/imprint/"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "arc-studio",
+      "name": "Arc Studio",
+      "vendor": "Arc Studio Labs, Inc.",
+      "vendor_country": "United States",
+      "category": "Script & pre-production",
+      "summary": "Screenwriting application with screenplay formatting, visual outlining, real-time co-writing, draft history and revision management, synced across web, desktop and mobile. Imports and exports Final Draft files and exports PDF.",
+      "for_whom": "Screenwriters from beginners to writers' rooms and showrunners, plus film schools and classrooms",
+      "pricing_model": "Free plan (2 scripts, watermarked PDF export); Essentials USD 69 per year; Pro USD 99 per year, per person with unlimited devices; 7-day Pro trial; USD 70 off Pro with an .edu address; paid add-ons such as Table Read (published)",
+      "deployment": "Cloud + desktop",
+      "platforms": "Web, Mac, Windows, iOS, iPadOS",
+      "integrations": "Final Draft import and export, PDF export",
+      "founded": null,
+      "official_url": "https://www.arcstudiopro.com",
+      "source_urls": [
+        "https://www.arcstudiopro.com/pricing",
+        "https://www.arcstudiopro.com/terms"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "boords",
+      "name": "Boords",
+      "vendor": "Presentable Software Limited",
+      "vendor_country": "United Kingdom",
+      "category": "Script & pre-production",
+      "also_in": [
+        "Scheduling & call sheets"
+      ],
+      "summary": "London-based web platform for video pre-production: scripts, storyboards and animatics in one workspace, with frame-by-frame client comments (no login needed for reviewers), version history and approvals. Also generates shot lists and call sheets, and has an API, webhooks and a Slack integration.",
+      "for_whom": "Video agencies, brands, creative studios and production teams",
+      "pricing_model": "Solo USD 39 per month (1 user), Pro USD 75 (up to 5 users), Team USD 125 (up to 10), Agency USD 250 (up to 30); billed yearly USD 26, 50, 85 and 165 per month; Enterprise on request; free trial (published)",
+      "deployment": "Cloud",
+      "platforms": "Web",
+      "integrations": "Public API, webhooks, Slack",
+      "founded": 2015,
+      "official_url": "https://boords.com",
+      "source_urls": [
+        "https://boords.com/pricing",
+        "https://boords.com/",
+        "https://boords.com/terms"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "celtx",
+      "name": "Celtx",
+      "vendor": "Celtx Inc. (a Backlight business)",
+      "vendor_country": "Canada",
+      "category": "Script & pre-production",
+      "summary": "Browser-based scriptwriting and pre-production platform (screenplay and AV script editors, story development, breakdowns, shot lists, schedules, budgets and call sheets) developed in St. John's, Canada, and owned by Boston-based Backlight.",
+      "for_whom": "screenwriters, filmmakers, video teams, educators and students",
+      "pricing_model": "Free plan plus paid tiers USD 11.24 per month (Writer), USD 18.74 (Writer Pro) and USD 44.99 (Team, up to 3 members, scales to 15) per month billed yearly; Education from USD 600 per year; Student USD 79.99 per year (published)",
+      "deployment": "Cloud",
+      "platforms": "Web",
+      "integrations": "Adobe Premiere Pro plugin",
+      "founded": 2000,
+      "official_url": "https://www.celtx.com",
+      "source_urls": [
+        "https://www.celtx.com/pricing/",
+        "https://www.celtx.com"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "cinevaris",
+      "name": "Cinevaris",
+      "vendor": "Cinevaris",
+      "vendor_country": "United States",
+      "category": "Script & pre-production",
+      "also_in": [
+        "Scheduling & call sheets"
+      ],
+      "summary": "New software from one filmmaker in Alabama, version 1.0 since September 2026, so there is little track record yet. Write or import a screenplay in the browser, break down scenes, plan shots and shoot days, and export call sheets and reports. Made for one user, without live editing by several people.",
+      "for_whom": "Independent filmmakers who write and plan a production themselves",
+      "pricing_model": "Full Access USD 20 per month plus applicable tax; 7-day free trial without a card for eligible new customers (published)",
+      "deployment": "Cloud",
+      "platforms": "Web browser",
+      "integrations": "Imports FDX, Fountain, PDF and text screenplays; exports FDX, Fountain, PDF and DOCX",
+      "founded": 2026,
+      "official_url": "https://cinevaris.com",
+      "source_urls": [
+        "https://cinevaris.com/pricing",
+        "https://cinevaris.com/about",
+        "https://cinevaris.com/releases"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "fade-in",
+      "name": "Fade In",
+      "vendor": "GCC Productions Inc.",
+      "vendor_country": "Canada",
+      "category": "Script & pre-production",
+      "summary": "Screenwriting software for film, television, video games, stage and radio scripts, with outlining, revision management and multi-language support. Opens and saves Final Draft files and imports Fountain, Word, Celtx and StudioBinder; the optional Fade In Access service adds cloud storage, syncing and collaboration.",
+      "for_whom": "Professional and amateur screenwriters",
+      "pricing_model": "One-time purchase USD 79.95 (regular price USD 99.95), updates free; free trial version; student pricing available (published)",
+      "deployment": "Desktop",
+      "platforms": "Windows, Mac, Linux; Fade In Access on iPhone, iPad and Android",
+      "integrations": "Final Draft (.fdx, .fdr), Fountain, Word (.docx), RTF, Scrivener, Celtx, StudioBinder, PDF, Open Screenplay Format XML, Fade In Access",
+      "founded": 2011,
+      "official_url": "https://www.fadeinpro.com",
+      "source_urls": [
+        "https://www.fadeinpro.com/page.pl?content=purchase",
+        "https://www.fadeinpro.com/page.pl?content=features",
+        "https://www.fadeinpro.com/page.pl?content=legal"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "filmustage",
+      "name": "Filmustage",
+      "vendor": "Filmustage, Inc.",
+      "vendor_country": "United States",
+      "category": "Script & pre-production",
+      "summary": "Web-based, AI-assisted pre-production platform that generates script breakdowns, shooting schedules, budgets, VFX breakdowns, storyboards and call sheets from an uploaded screenplay, with team collaboration and exports to industry formats.",
+      "for_whom": "producers, line producers, ADs and department heads, from indie to studio",
+      "pricing_model": "Free plan plus Director's Cut at USD 55 per month or USD 660 per year (1,700 AI coins per billing cycle); Enterprise custom pricing; academic pricing available (published)",
+      "deployment": "Cloud",
+      "platforms": "Web",
+      "integrations": "Final Draft, Movie Magic, Gorilla Scheduling",
+      "founded": null,
+      "official_url": "https://filmustage.com",
+      "source_urls": [
+        "https://filmustage.com/pricing/",
+        "https://filmustage.com"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "final-draft",
+      "name": "Final Draft",
+      "vendor": "Final Draft, Inc. (Cast & Crew)",
+      "vendor_country": "United States",
+      "category": "Script & pre-production",
+      "summary": "Screenwriting software that formats screenplays and teleplays to industry standards, sold as the Final Draft 13 desktop application, the browser-based Final Draft Cloud and the Final Draft Go iOS app, with revision, outlining and collaboration tools.",
+      "for_whom": "screenwriters, students, studios and production companies",
+      "pricing_model": "One-time licence USD 249.99 for Final Draft 13 (on sale at USD 199.99 at time of checking); upgrade USD 129.99; educational USD 129.99; Final Draft Suite subscription (Final Draft 13 plus Cloud) USD 16.99 per month or USD 99.99 per year; volume licensing on request (published)",
+      "deployment": "Cloud + desktop",
+      "platforms": "macOS, Windows, Web (Final Draft Cloud), iOS (Final Draft Go)",
+      "integrations": null,
+      "founded": 1990,
+      "official_url": "https://www.finaldraft.com",
+      "source_urls": [
+        "https://www.finaldraft.com/pricing/",
+        "https://www.finaldraft.com/products/final-draft-13/"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "frameforge-studio",
+      "name": "FrameForge Studio",
+      "vendor": "Innoventive Software",
+      "vendor_country": "United States",
+      "category": "Script & pre-production",
+      "summary": "Previsualization and storyboarding software from San Diego: an optically accurate virtual film studio with cameras matching real lenses, a location builder, objects and actors that interact, lighting with shadows, and boards exported with camera position, focal length and height. Pro adds camera gear and sun position.",
+      "for_whom": "Directors, cinematographers, VFX supervisors and educators",
+      "pricing_model": "Core Edition USD 498 one-time or USD 12.99 per month billed USD 155.88 yearly (education USD 8.99 per month); Pro Edition USD 799 one-time, USD 24.99 per month billed USD 299.88 yearly, or USD 34.99 per month billed quarterly; free trial, 30-day money-back guarantee; site licences on request (published)",
+      "deployment": "Desktop",
+      "platforms": "Windows, Mac",
+      "integrations": null,
+      "founded": null,
+      "official_url": "https://www.storyboardsmarter.com",
+      "source_urls": [
+        "https://www.storyboardsmarter.com/core-edition",
+        "https://www.storyboardsmarter.com/pro-edition",
+        "https://www.storyboardsmarter.com/about-us"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "highland-pro",
+      "name": "Highland Pro",
+      "vendor": "The Quote-Unquote Company",
+      "vendor_country": "United States",
+      "category": "Script & pre-production",
+      "summary": "Writing app from Los Angeles for screenplays, novels and other creative writing, made by screenwriter John August's team. Has a navigator for scenes and sections, title page builder, cast and location lists, revision tracking, writing sprints and a gender analysis; native on Mac, iPad and iPhone with iCloud syncing.",
+      "for_whom": "Screenwriters, novelists and creative writers",
+      "pricing_model": "Subscription USD 9.99 per month, or USD 4.99 per month billed USD 59.99 annually; 30-day free trial (published)",
+      "deployment": "Desktop",
+      "platforms": "Mac, iPad, iPhone",
+      "integrations": null,
+      "founded": null,
+      "official_url": "https://quoteunquoteapps.com/highland-pro/",
+      "source_urls": [
+        "https://quoteunquoteapps.com/highland-pro/",
+        "https://quoteunquoteapps.com/"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "productionpro",
+      "name": "ProductionPro",
+      "vendor": "ProductionPro Technologies Inc.",
+      "vendor_country": "United States",
+      "category": "Script & pre-production",
+      "also_in": [
+        "Production management"
+      ],
+      "summary": "Brooklyn-based collaboration hub that keeps the latest script, breakdown and media together: a Production Binder with annotations, offline access and automatic note transfer between drafts, and an interactive scene breakdown that doubles as a reference hub for storyboards, previs and designs, filtered by scene and set.",
+      "for_whom": "Cast, crew and studios on film and TV productions, and theatre productions (120,000+ users)",
+      "pricing_model": "Not published",
+      "deployment": "Cloud",
+      "platforms": null,
+      "integrations": null,
+      "founded": null,
+      "official_url": "https://production.pro",
+      "source_urls": [
+        "https://production.pro/",
+        "https://production.pro/film-2",
+        "https://production.pro/terms"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "script-lantern",
+      "name": "Script Lantern",
+      "vendor": "Frame and Fury Studios, LLC",
+      "vendor_country": "Not published",
+      "category": "Script & pre-production",
+      "also_in": [],
+      "summary": "New software from a small developer, so there is little track record yet. A screenplay editor for Mac, iPhone and iPad with outline and scene notes; the Mac version adds production tools for scene breakdowns, script lining, revision comparisons, page locks and revised-page PDF export.",
+      "for_whom": "Screenwriters and small productions preparing a shooting script on Apple devices",
+      "pricing_model": "Free download with one screenplay PDF export; Script Lantern Pro US$99.99 one-time in-app purchase (published)",
+      "deployment": "Desktop",
+      "platforms": "macOS, iPhone and iPad (App Store)",
+      "integrations": "Imports and exports FDX and Fountain on Mac; imports FDX on iPhone and iPad",
+      "founded": null,
+      "official_url": "https://scriptlantern.com/",
+      "source_urls": [
+        "https://scriptlantern.com/",
+        "https://apps.apple.com/us/app/script-lantern/id6830352219"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "scriptation",
+      "name": "Scriptation",
+      "vendor": "Scriptation LLC",
+      "vendor_country": "United States",
+      "category": "Script & pre-production",
+      "summary": "Script annotation app for film and TV productions that transfers notes and markings between script revisions, with element tagging, lining, sides creation, note layers and cloud syncing on iPad, iPhone and Mac.",
+      "for_whom": "directors, DPs, script supervisors, actors and producers on set",
+      "pricing_model": "Free plan plus Industry Pro at USD 8.33 per month (annual billing; monthly option available); team plans USD 16.99 (up to 10 devices), USD 14.99 (up to 20) and USD 12.49 (up to 40) per device per month; enterprise and project-based licensing on request (published)",
+      "deployment": "Cloud + desktop",
+      "platforms": "iPad, iPhone, macOS",
+      "integrations": "iCloud, Dropbox, OneDrive, Google Drive",
+      "founded": null,
+      "official_url": "https://scriptation.com",
+      "source_urls": [
+        "https://scriptation.com/pricing/",
+        "https://scriptation.com"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "shot-designer",
+      "name": "Shot Designer",
+      "vendor": "Hollywood Camera Work SRLS",
+      "vendor_country": "Italy",
+      "category": "Script & pre-production",
+      "summary": "Camera blocking app from Florence-based Hollywood Camera Work: block a scene and the camera diagram draws itself, with an integrated shot list, real-time animation of moves, storyboards and a director's viewfinder. The Pro version exports diagrams and shot lists to PDF, JPG and Excel.",
+      "for_whom": "Directors, cinematographers and film educators",
+      "pricing_model": "Free version (one scene at a time); Pro upgrade EUR 19.99 one-time as shown on the site, with PDF/JPG/Excel export (published)",
+      "deployment": "Desktop",
+      "platforms": "Mac, PC, iOS, Android",
+      "integrations": "PDF, JPG and Excel export",
+      "founded": null,
+      "official_url": "https://www.hollywoodcamerawork.com/shot-designer.html",
+      "source_urls": [
+        "https://www.hollywoodcamerawork.com/shot-designer.html",
+        "https://www.hollywoodcamerawork.com/legal.html"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "shot-lister",
+      "name": "Shot Lister",
+      "vendor": "Reel Apps Inc.",
+      "vendor_country": "Canada",
+      "category": "Script & pre-production",
+      "summary": "Shot list and shooting-day app from Vancouver: build shot lists, schedule them minute by minute, run the day in live mode and keep the crew in sync on their own devices. Imports scripts, holds storyboards and connects to Scriptation.",
+      "for_whom": "Directors, ADs and crews on film and television sets",
+      "pricing_model": "Free basic app; Pro USD 15.99 per month or USD 99.99 per year (crew sync up to 10 people); Studio from USD 24.99 per month for 10 users to USD 94.99 per month for 80 users (published)",
+      "deployment": "Cloud + desktop",
+      "platforms": "iOS, macOS, Apple Watch",
+      "integrations": "Scriptation",
+      "founded": null,
+      "official_url": "https://www.shotlister.com",
+      "source_urls": [
+        "https://www.shotlister.com/",
+        "https://www.shotlister.com/about",
+        "https://www.shotlister.com/privacy"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "shotdeck",
+      "name": "ShotDeck",
+      "vendor": "The Filmmaker's Research Lab, LLC (ShotDeck)",
+      "vendor_country": "United States",
+      "category": "Script & pre-production",
+      "summary": "Searchable library of high-definition film stills from Los Angeles, tagged by crew, genre, camera, lens, framing, lighting, colour, location and mood. Users build decks of reference images and share them with the team for pitching, prep and post.",
+      "for_whom": "Directors, cinematographers, production designers, ad agencies, film students and visual artists",
+      "pricing_model": "Subscription USD 12.95 per month or USD 99.95 billed yearly (USD 8.33 per month); 2-week free trial; educational discounts and enterprise or team pricing on request (published)",
+      "deployment": "Cloud",
+      "platforms": "Web",
+      "integrations": "ReelGood (streaming links)",
+      "founded": null,
+      "official_url": "https://shotdeck.com",
+      "source_urls": [
+        "https://shotdeck.com/welcome/pricing",
+        "https://shotdeck.com/welcome/terms",
+        "https://shotdeck.com/"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "storyboarder",
+      "name": "Storyboarder",
+      "vendor": "Wonder Unit, Inc.",
+      "vendor_country": "United States",
+      "category": "Script & pre-production",
+      "summary": "Free, open-source storyboarding app from New York studio Wonder Unit: draw boards with a small set of tools, add dialogue and action notes, print worksheets to draw on paper and import them by phone, and turn boards into animatics. Round-trips with Photoshop and exports to Premiere, Final Cut, Avid, PDF and GIF.",
+      "for_whom": "Story artists, directors, writers and advertisers, including people who cannot draw",
+      "pricing_model": "Free and open source (published)",
+      "deployment": "Desktop",
+      "platforms": "Mac, Windows, Linux",
+      "integrations": "Photoshop, Premiere, Final Cut, Avid, PDF, animated GIF, Fountain scripts, Wacom tablets",
+      "founded": null,
+      "official_url": "https://wonderunit.com/storyboarder/",
+      "source_urls": [
+        "https://wonderunit.com/storyboarder/",
+        "https://wonderunit.com/about",
+        "https://github.com/wonderunit/storyboarder/releases"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "toon-boom-storyboard-pro",
+      "name": "Toon Boom Storyboard Pro",
+      "vendor": "Toon Boom Animation Inc.",
+      "vendor_country": "Canada",
+      "category": "Script & pre-production",
+      "summary": "Storyboarding software from Montreal-based Toon Boom for the pre-production workflow: thumbnailing a first pass, refining the boards, pitching them and timing camera moves in an animatic.",
+      "for_whom": "Independent storytellers, animation studios, agencies, videographers and video production teams",
+      "pricing_model": "Subscription, priced in the vendor's shop: EUR 95 per month or EUR 819 per year, three-year term EUR 2,335; student price EUR 12 per month or EUR 95 per year. 14-day free trial (published)",
+      "deployment": "Desktop",
+      "platforms": "Windows, macOS",
+      "integrations": "Toon Boom Harmony",
+      "founded": null,
+      "official_url": "https://www.toonboom.com/products/storyboard-pro",
+      "source_urls": [
+        "https://www.toonboom.com/products/storyboard-pro",
+        "https://shop.toonboom.com/en/subscriptions/storyboard-pro"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "work-with-script",
+      "name": "Work With Script",
+      "vendor": "Alexander Androsov",
+      "vendor_country": "Germany",
+      "category": "Script & pre-production",
+      "also_in": [
+        "Scheduling & call sheets"
+      ],
+      "summary": "New software, released on Steam in November 2026 by a single developer and director near Munich, so there is no track record yet. A desktop workspace built around the screenplay, with writing and revisions, notes and breakdowns, storyboards and floor plans, music sketches and spreadsheet templates for budgeting, production planning and call sheets. It also targets theatre and game projects.",
+      "for_whom": "Writers, directors and small film, theatre and game teams who want planning tied to the script",
+      "pricing_model": "Studio Edition EUR 149 one-time licence; 7-day free trial (published)",
+      "deployment": "Desktop",
+      "platforms": "Windows and macOS (via Steam)",
+      "integrations": "Imports PDF, TXT and RTF scripts; VST3 instruments and MIDI hardware",
+      "founded": 2026,
+      "official_url": "https://alexanderandrosov.com/work-with-script/",
+      "source_urls": [
+        "https://alexanderandrosov.com/work-with-script/",
+        "https://store.steampowered.com/app/5029580/Work_With_Script/"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "writerduet",
+      "name": "WriterDuet",
+      "vendor": "WriterDuet Inc.",
+      "vendor_country": "United States",
+      "category": "Script & pre-production",
+      "summary": "Screenwriting software with real-time collaboration: several writers can work in the same script at once, with comments, text and video chat, revision tracking, colored revisions and production tools. Free plan for up to three projects; paid plans add a desktop app and offline writing with sync.",
+      "for_whom": "Screenwriters, writers' rooms, TV shows and students",
+      "pricing_model": "Free plan (3 projects); Plus USD 9.99, Pro USD 11.99 and Premium USD 13.99 per month, or USD 7.49, 8.99 and 10.49 per month billed annually; free trial on paid plans; 50% off for students and educators (published)",
+      "deployment": "Cloud + desktop",
+      "platforms": "Web, desktop application, mobile",
+      "integrations": "Google Drive and Dropbox backups",
+      "founded": 2013,
+      "official_url": "https://www.writerduet.com",
+      "source_urls": [
+        "https://www.writerduet.com/pricing",
+        "https://www.writerduet.com/terms"
       ],
       "logo": null,
       "photo": null
@@ -1368,6 +2025,28 @@
         "https://axle.ai/",
         "https://axle.ai/axle-mam",
         "https://axle.ai/axle-ai-cloud"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "bitmatch",
+      "name": "BitMatch",
+      "vendor": "Mike Cerisano",
+      "vendor_country": "United States",
+      "category": "Asset & media management",
+      "summary": "New open source software from a video playback engineer in New York, still at version 0.3, so there is little track record yet. Copies a camera card to several drives at once, verifies each copy with checksums and exports reports and ASC MHL records. An iPhone and iPad version is in alpha through TestFlight.",
+      "for_whom": "Film crews backing up camera cards on set",
+      "pricing_model": "Free, open source (MIT) (published)",
+      "deployment": "Desktop",
+      "platforms": "macOS 15.5 or later; iPhone and iPad alpha through TestFlight",
+      "integrations": "ParaShoot; ASC MHL, PDF, CSV and JSON export",
+      "founded": null,
+      "official_url": "https://bitmatchapp.github.io",
+      "source_urls": [
+        "https://bitmatchapp.github.io/",
+        "https://github.com/BitmatchApp/Bitmatch",
+        "https://mcerisano.com/"
       ],
       "logo": null,
       "photo": null
@@ -1539,6 +2218,27 @@
       "source_urls": [
         "https://frame.io/pricing",
         "https://frame.io/integrations"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "framerate",
+      "name": "FrameRate",
+      "vendor": "FrameRate",
+      "vendor_country": "Not published",
+      "category": "Asset & media management",
+      "summary": "Video hosting and client review for filmmakers, animators and studios: 4K video, embeds, reviews, showcases, private and password-protected videos, and a community where work can be discovered. The makers describe the platform as still young.",
+      "for_whom": "Filmmakers, editors, animators, motion designers and studios",
+      "pricing_model": "Free plan with 500 MB of storage; billed yearly, Plus USD 10 per month (2.5 TB), Pro USD 20 per month (5 TB) and Teams USD 30 per month with 5 seats (7 TB); student plan USD 6 per month (published)",
+      "deployment": "Cloud",
+      "platforms": "Web browser",
+      "integrations": null,
+      "founded": null,
+      "official_url": "https://framerate.tv",
+      "source_urls": [
+        "https://framerate.tv/pricing",
+        "https://framerate.tv/about"
       ],
       "logo": null,
       "photo": null
@@ -1963,355 +2663,6 @@
         "https://yoyotta.com/",
         "https://yoyotta.com/yoyotta/pricing.html",
         "https://yoyotta.com/contact.html"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "arc-studio",
-      "name": "Arc Studio",
-      "vendor": "Arc Studio Labs, Inc.",
-      "vendor_country": "United States",
-      "category": "Script & pre-production",
-      "summary": "Screenwriting application with screenplay formatting, visual outlining, real-time co-writing, draft history and revision management, synced across web, desktop and mobile. Imports and exports Final Draft files and exports PDF.",
-      "for_whom": "Screenwriters from beginners to writers' rooms and showrunners, plus film schools and classrooms",
-      "pricing_model": "Free plan (2 scripts, watermarked PDF export); Essentials USD 69 per year; Pro USD 99 per year, per person with unlimited devices; 7-day Pro trial; USD 70 off Pro with an .edu address; paid add-ons such as Table Read (published)",
-      "deployment": "Cloud + desktop",
-      "platforms": "Web, Mac, Windows, iOS, iPadOS",
-      "integrations": "Final Draft import and export, PDF export",
-      "founded": null,
-      "official_url": "https://www.arcstudiopro.com",
-      "source_urls": [
-        "https://www.arcstudiopro.com/pricing",
-        "https://www.arcstudiopro.com/terms"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "boords",
-      "name": "Boords",
-      "vendor": "Presentable Software Limited",
-      "vendor_country": "United Kingdom",
-      "category": "Script & pre-production",
-      "also_in": [
-        "Scheduling & call sheets"
-      ],
-      "summary": "London-based web platform for video pre-production: scripts, storyboards and animatics in one workspace, with frame-by-frame client comments (no login needed for reviewers), version history and approvals. Also generates shot lists and call sheets, and has an API, webhooks and a Slack integration.",
-      "for_whom": "Video agencies, brands, creative studios and production teams",
-      "pricing_model": "Solo USD 39 per month (1 user), Pro USD 75 (up to 5 users), Team USD 125 (up to 10), Agency USD 250 (up to 30); billed yearly USD 26, 50, 85 and 165 per month; Enterprise on request; free trial (published)",
-      "deployment": "Cloud",
-      "platforms": "Web",
-      "integrations": "Public API, webhooks, Slack",
-      "founded": 2015,
-      "official_url": "https://boords.com",
-      "source_urls": [
-        "https://boords.com/pricing",
-        "https://boords.com/",
-        "https://boords.com/terms"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "celtx",
-      "name": "Celtx",
-      "vendor": "Celtx Inc. (a Backlight business)",
-      "vendor_country": "Canada",
-      "category": "Script & pre-production",
-      "summary": "Browser-based scriptwriting and pre-production platform (screenplay and AV script editors, story development, breakdowns, shot lists, schedules, budgets and call sheets) developed in St. John's, Canada, and owned by Boston-based Backlight.",
-      "for_whom": "screenwriters, filmmakers, video teams, educators and students",
-      "pricing_model": "Free plan plus paid tiers USD 11.24 per month (Writer), USD 18.74 (Writer Pro) and USD 44.99 (Team, up to 3 members, scales to 15) per month billed yearly; Education from USD 600 per year; Student USD 79.99 per year (published)",
-      "deployment": "Cloud",
-      "platforms": "Web",
-      "integrations": "Adobe Premiere Pro plugin",
-      "founded": 2000,
-      "official_url": "https://www.celtx.com",
-      "source_urls": [
-        "https://www.celtx.com/pricing/",
-        "https://www.celtx.com"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "fade-in",
-      "name": "Fade In",
-      "vendor": "GCC Productions Inc.",
-      "vendor_country": "Canada",
-      "category": "Script & pre-production",
-      "summary": "Screenwriting software for film, television, video games, stage and radio scripts, with outlining, revision management and multi-language support. Opens and saves Final Draft files and imports Fountain, Word, Celtx and StudioBinder; the optional Fade In Access service adds cloud storage, syncing and collaboration.",
-      "for_whom": "Professional and amateur screenwriters",
-      "pricing_model": "One-time purchase USD 79.95 (regular price USD 99.95), updates free; free trial version; student pricing available (published)",
-      "deployment": "Desktop",
-      "platforms": "Windows, Mac, Linux; Fade In Access on iPhone, iPad and Android",
-      "integrations": "Final Draft (.fdx, .fdr), Fountain, Word (.docx), RTF, Scrivener, Celtx, StudioBinder, PDF, Open Screenplay Format XML, Fade In Access",
-      "founded": 2011,
-      "official_url": "https://www.fadeinpro.com",
-      "source_urls": [
-        "https://www.fadeinpro.com/page.pl?content=purchase",
-        "https://www.fadeinpro.com/page.pl?content=features",
-        "https://www.fadeinpro.com/page.pl?content=legal"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "filmustage",
-      "name": "Filmustage",
-      "vendor": "Filmustage, Inc.",
-      "vendor_country": "United States",
-      "category": "Script & pre-production",
-      "summary": "Web-based, AI-assisted pre-production platform that generates script breakdowns, shooting schedules, budgets, VFX breakdowns, storyboards and call sheets from an uploaded screenplay, with team collaboration and exports to industry formats.",
-      "for_whom": "producers, line producers, ADs and department heads, from indie to studio",
-      "pricing_model": "Free plan plus Director's Cut at USD 55 per month or USD 660 per year (1,700 AI coins per billing cycle); Enterprise custom pricing; academic pricing available (published)",
-      "deployment": "Cloud",
-      "platforms": "Web",
-      "integrations": "Final Draft, Movie Magic, Gorilla Scheduling",
-      "founded": null,
-      "official_url": "https://filmustage.com",
-      "source_urls": [
-        "https://filmustage.com/pricing/",
-        "https://filmustage.com"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "final-draft",
-      "name": "Final Draft",
-      "vendor": "Final Draft, Inc. (Cast & Crew)",
-      "vendor_country": "United States",
-      "category": "Script & pre-production",
-      "summary": "Screenwriting software that formats screenplays and teleplays to industry standards, sold as the Final Draft 13 desktop application, the browser-based Final Draft Cloud and the Final Draft Go iOS app, with revision, outlining and collaboration tools.",
-      "for_whom": "screenwriters, students, studios and production companies",
-      "pricing_model": "One-time licence USD 249.99 for Final Draft 13 (on sale at USD 199.99 at time of checking); upgrade USD 129.99; educational USD 129.99; Final Draft Suite subscription (Final Draft 13 plus Cloud) USD 16.99 per month or USD 99.99 per year; volume licensing on request (published)",
-      "deployment": "Cloud + desktop",
-      "platforms": "macOS, Windows, Web (Final Draft Cloud), iOS (Final Draft Go)",
-      "integrations": null,
-      "founded": 1990,
-      "official_url": "https://www.finaldraft.com",
-      "source_urls": [
-        "https://www.finaldraft.com/pricing/",
-        "https://www.finaldraft.com/products/final-draft-13/"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "frameforge-studio",
-      "name": "FrameForge Studio",
-      "vendor": "Innoventive Software",
-      "vendor_country": "United States",
-      "category": "Script & pre-production",
-      "summary": "Previsualization and storyboarding software from San Diego: an optically accurate virtual film studio with cameras matching real lenses, a location builder, objects and actors that interact, lighting with shadows, and boards exported with camera position, focal length and height. Pro adds camera gear and sun position.",
-      "for_whom": "Directors, cinematographers, VFX supervisors and educators",
-      "pricing_model": "Core Edition USD 498 one-time or USD 12.99 per month billed USD 155.88 yearly (education USD 8.99 per month); Pro Edition USD 799 one-time, USD 24.99 per month billed USD 299.88 yearly, or USD 34.99 per month billed quarterly; free trial, 30-day money-back guarantee; site licences on request (published)",
-      "deployment": "Desktop",
-      "platforms": "Windows, Mac",
-      "integrations": null,
-      "founded": null,
-      "official_url": "https://www.storyboardsmarter.com",
-      "source_urls": [
-        "https://www.storyboardsmarter.com/core-edition",
-        "https://www.storyboardsmarter.com/pro-edition",
-        "https://www.storyboardsmarter.com/about-us"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "highland-pro",
-      "name": "Highland Pro",
-      "vendor": "The Quote-Unquote Company",
-      "vendor_country": "United States",
-      "category": "Script & pre-production",
-      "summary": "Writing app from Los Angeles for screenplays, novels and other creative writing, made by screenwriter John August's team. Has a navigator for scenes and sections, title page builder, cast and location lists, revision tracking, writing sprints and a gender analysis; native on Mac, iPad and iPhone with iCloud syncing.",
-      "for_whom": "Screenwriters, novelists and creative writers",
-      "pricing_model": "Subscription USD 9.99 per month, or USD 4.99 per month billed USD 59.99 annually; 30-day free trial (published)",
-      "deployment": "Desktop",
-      "platforms": "Mac, iPad, iPhone",
-      "integrations": null,
-      "founded": null,
-      "official_url": "https://quoteunquoteapps.com/highland-pro/",
-      "source_urls": [
-        "https://quoteunquoteapps.com/highland-pro/",
-        "https://quoteunquoteapps.com/"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "productionpro",
-      "name": "ProductionPro",
-      "vendor": "ProductionPro Technologies Inc.",
-      "vendor_country": "United States",
-      "category": "Script & pre-production",
-      "also_in": [
-        "Production management"
-      ],
-      "summary": "Brooklyn-based collaboration hub that keeps the latest script, breakdown and media together: a Production Binder with annotations, offline access and automatic note transfer between drafts, and an interactive scene breakdown that doubles as a reference hub for storyboards, previs and designs, filtered by scene and set.",
-      "for_whom": "Cast, crew and studios on film and TV productions, and theatre productions (120,000+ users)",
-      "pricing_model": "Not published",
-      "deployment": "Cloud",
-      "platforms": null,
-      "integrations": null,
-      "founded": null,
-      "official_url": "https://production.pro",
-      "source_urls": [
-        "https://production.pro/",
-        "https://production.pro/film-2",
-        "https://production.pro/terms"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "scriptation",
-      "name": "Scriptation",
-      "vendor": "Scriptation LLC",
-      "vendor_country": "United States",
-      "category": "Script & pre-production",
-      "summary": "Script annotation app for film and TV productions that transfers notes and markings between script revisions, with element tagging, lining, sides creation, note layers and cloud syncing on iPad, iPhone and Mac.",
-      "for_whom": "directors, DPs, script supervisors, actors and producers on set",
-      "pricing_model": "Free plan plus Industry Pro at USD 8.33 per month (annual billing; monthly option available); team plans USD 16.99 (up to 10 devices), USD 14.99 (up to 20) and USD 12.49 (up to 40) per device per month; enterprise and project-based licensing on request (published)",
-      "deployment": "Cloud + desktop",
-      "platforms": "iPad, iPhone, macOS",
-      "integrations": "iCloud, Dropbox, OneDrive, Google Drive",
-      "founded": null,
-      "official_url": "https://scriptation.com",
-      "source_urls": [
-        "https://scriptation.com/pricing/",
-        "https://scriptation.com"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "shot-designer",
-      "name": "Shot Designer",
-      "vendor": "Hollywood Camera Work SRLS",
-      "vendor_country": "Italy",
-      "category": "Script & pre-production",
-      "summary": "Camera blocking app from Florence-based Hollywood Camera Work: block a scene and the camera diagram draws itself, with an integrated shot list, real-time animation of moves, storyboards and a director's viewfinder. The Pro version exports diagrams and shot lists to PDF, JPG and Excel.",
-      "for_whom": "Directors, cinematographers and film educators",
-      "pricing_model": "Free version (one scene at a time); Pro upgrade EUR 19.99 one-time as shown on the site, with PDF/JPG/Excel export (published)",
-      "deployment": "Desktop",
-      "platforms": "Mac, PC, iOS, Android",
-      "integrations": "PDF, JPG and Excel export",
-      "founded": null,
-      "official_url": "https://www.hollywoodcamerawork.com/shot-designer.html",
-      "source_urls": [
-        "https://www.hollywoodcamerawork.com/shot-designer.html",
-        "https://www.hollywoodcamerawork.com/legal.html"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "shot-lister",
-      "name": "Shot Lister",
-      "vendor": "Reel Apps Inc.",
-      "vendor_country": "Canada",
-      "category": "Script & pre-production",
-      "summary": "Shot list and shooting-day app from Vancouver: build shot lists, schedule them minute by minute, run the day in live mode and keep the crew in sync on their own devices. Imports scripts, holds storyboards and connects to Scriptation.",
-      "for_whom": "Directors, ADs and crews on film and television sets",
-      "pricing_model": "Free basic app; Pro USD 15.99 per month or USD 99.99 per year (crew sync up to 10 people); Studio from USD 24.99 per month for 10 users to USD 94.99 per month for 80 users (published)",
-      "deployment": "Cloud + desktop",
-      "platforms": "iOS, macOS, Apple Watch",
-      "integrations": "Scriptation",
-      "founded": null,
-      "official_url": "https://www.shotlister.com",
-      "source_urls": [
-        "https://www.shotlister.com/",
-        "https://www.shotlister.com/about",
-        "https://www.shotlister.com/privacy"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "shotdeck",
-      "name": "ShotDeck",
-      "vendor": "The Filmmaker's Research Lab, LLC (ShotDeck)",
-      "vendor_country": "United States",
-      "category": "Script & pre-production",
-      "summary": "Searchable library of high-definition film stills from Los Angeles, tagged by crew, genre, camera, lens, framing, lighting, colour, location and mood. Users build decks of reference images and share them with the team for pitching, prep and post.",
-      "for_whom": "Directors, cinematographers, production designers, ad agencies, film students and visual artists",
-      "pricing_model": "Subscription USD 12.95 per month or USD 99.95 billed yearly (USD 8.33 per month); 2-week free trial; educational discounts and enterprise or team pricing on request (published)",
-      "deployment": "Cloud",
-      "platforms": "Web",
-      "integrations": "ReelGood (streaming links)",
-      "founded": null,
-      "official_url": "https://shotdeck.com",
-      "source_urls": [
-        "https://shotdeck.com/welcome/pricing",
-        "https://shotdeck.com/welcome/terms",
-        "https://shotdeck.com/"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "storyboarder",
-      "name": "Storyboarder",
-      "vendor": "Wonder Unit, Inc.",
-      "vendor_country": "United States",
-      "category": "Script & pre-production",
-      "summary": "Free, open-source storyboarding app from New York studio Wonder Unit: draw boards with a small set of tools, add dialogue and action notes, print worksheets to draw on paper and import them by phone, and turn boards into animatics. Round-trips with Photoshop and exports to Premiere, Final Cut, Avid, PDF and GIF.",
-      "for_whom": "Story artists, directors, writers and advertisers, including people who cannot draw",
-      "pricing_model": "Free and open source (published)",
-      "deployment": "Desktop",
-      "platforms": "Mac, Windows, Linux",
-      "integrations": "Photoshop, Premiere, Final Cut, Avid, PDF, animated GIF, Fountain scripts, Wacom tablets",
-      "founded": null,
-      "official_url": "https://wonderunit.com/storyboarder/",
-      "source_urls": [
-        "https://wonderunit.com/storyboarder/",
-        "https://wonderunit.com/about",
-        "https://github.com/wonderunit/storyboarder/releases"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "toon-boom-storyboard-pro",
-      "name": "Toon Boom Storyboard Pro",
-      "vendor": "Toon Boom Animation Inc.",
-      "vendor_country": "Canada",
-      "category": "Script & pre-production",
-      "summary": "Storyboarding software from Montreal-based Toon Boom for the pre-production workflow: thumbnailing a first pass, refining the boards, pitching them and timing camera moves in an animatic.",
-      "for_whom": "Independent storytellers, animation studios, agencies, videographers and video production teams",
-      "pricing_model": "Subscription, priced in the vendor's shop: EUR 95 per month or EUR 819 per year, three-year term EUR 2,335; student price EUR 12 per month or EUR 95 per year. 14-day free trial (published)",
-      "deployment": "Desktop",
-      "platforms": "Windows, macOS",
-      "integrations": "Toon Boom Harmony",
-      "founded": null,
-      "official_url": "https://www.toonboom.com/products/storyboard-pro",
-      "source_urls": [
-        "https://www.toonboom.com/products/storyboard-pro",
-        "https://shop.toonboom.com/en/subscriptions/storyboard-pro"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "writerduet",
-      "name": "WriterDuet",
-      "vendor": "WriterDuet Inc.",
-      "vendor_country": "United States",
-      "category": "Script & pre-production",
-      "summary": "Screenwriting software with real-time collaboration: several writers can work in the same script at once, with comments, text and video chat, revision tracking, colored revisions and production tools. Free plan for up to three projects; paid plans add a desktop app and offline writing with sync.",
-      "for_whom": "Screenwriters, writers' rooms, TV shows and students",
-      "pricing_model": "Free plan (3 projects); Plus USD 9.99, Pro USD 11.99 and Premium USD 13.99 per month, or USD 7.49, 8.99 and 10.49 per month billed annually; free trial on paid plans; 50% off for students and educators (published)",
-      "deployment": "Cloud + desktop",
-      "platforms": "Web, desktop application, mobile",
-      "integrations": "Google Drive and Dropbox backups",
-      "founded": 2013,
-      "official_url": "https://www.writerduet.com",
-      "source_urls": [
-        "https://www.writerduet.com/pricing",
-        "https://www.writerduet.com/terms"
       ],
       "logo": null,
       "photo": null
@@ -3115,6 +3466,30 @@
       "photo": null
     },
     {
+      "id": "arostime",
+      "name": "ArosTime",
+      "vendor": "ArosTime",
+      "vendor_country": "Canada",
+      "category": "Production accounting & payroll",
+      "also_in": [
+        "Production management"
+      ],
+      "summary": "New software from Toronto, started in 2026, so there is little track record yet. Crew log their hours on a phone, department heads approve them, and the approved hours feed daily production reports, hot costs and files for the payroll company. Checks days against 41 union agreements. It does not run payroll itself.",
+      "for_whom": "Producers, production accountants, coordinators, assistant directors and crew in film and TV",
+      "pricing_model": "Free for one production with up to 25 crew, no time limit; more productions, bigger crews and add-ons by quote (published)",
+      "deployment": "Cloud",
+      "platforms": "Web browser, including phones, with offline logging",
+      "integrations": "Exports files for payroll companies",
+      "founded": 2026,
+      "official_url": "https://arostime.com",
+      "source_urls": [
+        "https://arostime.com/pricing",
+        "https://arostime.com/about"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
       "id": "ep-smartaccounting",
       "name": "EP SmartAccounting",
       "vendor": "Entertainment Partners",
@@ -3573,246 +3948,6 @@
       "source_urls": [
         "https://store.castandcrew.com/product/showbiz-budgeting/",
         "https://about.castandcrew.com/comm-talent-lve"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "assemble",
-      "name": "Assemble",
-      "vendor": "Assemble",
-      "vendor_country": "United States",
-      "category": "Production management",
-      "summary": "Cloud project management tool that organizes files, notes, conversations, tasks and reviews on a calendar-based timeline for creative and video production teams; the site moved from assemble.tv to onassemble.com.",
-      "for_whom": "creative teams, agencies and video production companies",
-      "pricing_model": "Subscription: Starter USD 5 per teammate per month, Pro USD 10 per teammate per month (yearly billing 17% less), Enterprise on request; 14-day free trial, unlimited free guests (published)",
-      "deployment": "Cloud",
-      "platforms": "Web, desktop app",
-      "integrations": null,
-      "founded": 2019,
-      "official_url": "https://www.onassemble.com/",
-      "source_urls": [
-        "https://www.onassemble.com/",
-        "https://www.onassemble.com/pricing"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "ayon",
-      "name": "AYON",
-      "vendor": "Ynput s.r.o.",
-      "vendor_country": "Czech Republic",
-      "category": "Production management",
-      "also_in": [
-        "Asset & media management",
-        "Post-production & VFX"
-      ],
-      "summary": "Studio production platform from Prague-based Ynput that connects pipeline and production tracking for animation and VFX: planning, assets, versions, reviews and approvals, delivery and reporting, with addons for DCC applications, render farms and trackers. Fair Source and open source code, self-hosted or cloud.",
-      "for_whom": "Animation and VFX studios of all sizes: producers, supervisors, artists, pipeline TDs and clients on features, episodic and commercials",
-      "pricing_model": "AYON Pro EUR 19 per user per month or EUR 180 per user per year (5-user minimum, up to 200 users); AYON Studio EUR 38 per user per month or EUR 360 per user per year (unlimited users, planning and scheduling, client reviews); Enterprise on request; cloud hosting charged separately. Community Edition free to self-host from GitHub; free trial (published)",
-      "deployment": "On-premise + cloud",
-      "platforms": "Web; desktop launcher with addons for DCC applications",
-      "integrations": "Maya, 3ds Max, Houdini, Blender, Cinema 4D, Nuke, Hiero, Flame, Fusion, DaVinci Resolve, After Effects, Premiere, Photoshop, Substance Painter and Designer, Unreal Engine, Harmony, TVPaint, ZBrush, Mocha Pro, Silhouette, 3DEqualizer, OpenRV; Deadline and Royal Render; ftrack, Flow Production Tracking, Kitsu, Jira; SyncSketch, Slack, Perforce, Clockify",
-      "founded": null,
-      "official_url": "https://ayon.app",
-      "source_urls": [
-        "https://ayon.app/",
-        "https://ayon.app/pricing-eur",
-        "https://ayon.app/about-us",
-        "https://ayon.app/integrations"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "croogloo",
-      "name": "Croogloo",
-      "vendor": "Croogloo",
-      "vendor_country": "Canada",
-      "category": "Production management",
-      "summary": "Web-based production office tool for film and TV that generates script sides, collates crew time reports and daily production reports, and distributes documents to cast and crew with tracking, sold as three kits (Side Kit, Report Kit, Distribution Kit).",
-      "for_whom": "film and TV production offices and coordinators",
-      "pricing_model": "Side Kit USD 19 per month, Report Kit USD 99 per month, Distribution Kit USD 999 per month (published)",
-      "deployment": "Cloud",
-      "platforms": "Web",
-      "integrations": null,
-      "founded": null,
-      "official_url": "https://www.croogloo.com",
-      "source_urls": [
-        "https://www.croogloo.com",
-        "https://www.croogloo.com/pricing"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "dramatify",
-      "name": "Dramatify",
-      "vendor": "Dramatify AB",
-      "vendor_country": "Sweden",
-      "category": "Production management",
-      "summary": "Cloud production management platform for drama, entertainment, sports and other TV, film and video productions, covering scheduling, script management, budgeting, crew and cast coordination and multi-camera broadcast workflows.",
-      "for_whom": "producers, production managers, crews and broadcasters in drama, entertainment and multi-camera studio productions",
-      "pricing_model": "Subscription from EUR 9 per seat per month billed annually (Fiction Starter, minimum 3 seats) or EUR 12 per seat per month billed monthly; further tiers at EUR 12, EUR 20 and EUR 25 per seat per month billed annually; Enterprise custom; 30-day free trial (published)",
-      "deployment": "Cloud",
-      "platforms": "Web",
-      "integrations": "Final Draft (.fdx) import, SPX Graphics, CuePilot, AutoScript and MOS teleprompters",
-      "founded": 2014,
-      "official_url": "https://dramatify.com",
-      "source_urls": [
-        "https://dramatify.com/subscription-plans",
-        "https://dramatify.com/about"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "scenechronize",
-      "name": "Scenechronize",
-      "vendor": "Entertainment Partners",
-      "vendor_country": "United States",
-      "category": "Production management",
-      "summary": "Cloud-based production office system for organizing, securing and distributing production documents such as scripts, sides, call sheets, schedules and safety memos, originally launched by Clever Machine and owned by Entertainment Partners since 2015.",
-      "for_whom": "production offices, coordinators and studios on feature and episodic productions",
-      "pricing_model": "Not published",
-      "deployment": "Cloud",
-      "platforms": "Web",
-      "integrations": "EP SmartHub",
-      "founded": 2003,
-      "official_url": "https://www.ep.com/scenechronize/",
-      "source_urls": [
-        "https://www.ep.com/scenechronize/",
-        "https://en.wikipedia.org/wiki/Scenechronize"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "sethero",
-      "name": "SetHero",
-      "vendor": "SetHero, LLC",
-      "vendor_country": "United States",
-      "category": "Production management",
-      "summary": "Web-based tool for creating, sending and tracking digital call sheets, managing cast and crew contacts and generating production reports, sold per project or by subscription.",
-      "for_whom": "assistant directors, producers and production companies on commercials, episodic TV, features and short films",
-      "pricing_model": "Per-project pricing calculated from cast and crew count and shooting days, or subscriptions from USD 19 per month (Starter, 5 projects per year, billed monthly; 25% off yearly) and from USD 129 per month (Studio); Enterprise custom; first project free (published)",
-      "deployment": "Cloud",
-      "platforms": "Web",
-      "integrations": "Movie Magic Scheduling (via Excel export), Cinapse",
-      "founded": 2016,
-      "official_url": "https://sethero.com",
-      "source_urls": [
-        "https://sethero.com/pricing/",
-        "https://sethero.com/about/"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "setkeeper",
-      "name": "SetKeeper",
-      "vendor": "SetKeeper (Revolution Entertainment Services)",
-      "vendor_country": "France",
-      "category": "Production management",
-      "summary": "Web-based production office platform for film and TV that watermarks and distributes scripts, call sheets and other documents, generates script sides and tracks who accessed what; owned by Revolution Entertainment Services since 2024.",
-      "for_whom": "production coordinators and production offices on features and series",
-      "pricing_model": "Per production: Starter from USD 1,500 (budgets USD 1-6M), Premium from USD 3,500 (USD 7-20M), Pro from USD 5,000; Blockbuster tier (over USD 20M) on request (published)",
-      "deployment": "Cloud",
-      "platforms": "Web",
-      "integrations": null,
-      "founded": 2013,
-      "official_url": "https://www.setkeeper.com",
-      "source_urls": [
-        "https://www.setkeeper.com/pricing",
-        "https://www.setkeeper.com"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "studiobinder",
-      "name": "StudioBinder",
-      "vendor": "StudioBinder Inc.",
-      "vendor_country": "United States",
-      "category": "Production management",
-      "summary": "Web-based pre-production and production management software covering scriptwriting, script breakdowns, shot lists, storyboards, shooting schedules, call sheets, contacts and task management.",
-      "for_whom": "filmmakers, video production companies, brands, agencies and film schools",
-      "pricing_model": "Free plan plus paid tiers from USD 29 per month billed monthly (Starter), USD 49 (Indie), USD 99 (Professional), USD 199 (Agency) and USD 299 (Studio) per month; Enterprise custom; 15% discount on annual billing (published)",
-      "deployment": "Cloud",
-      "platforms": "Web",
-      "integrations": "Script import from Final Draft, Fountain, Word and PDF",
-      "founded": null,
-      "official_url": "https://www.studiobinder.com",
-      "source_urls": [
-        "https://app.studiobinder.com/pricing",
-        "https://www.studiobinder.com/script-breakdown-software/"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "synconset",
-      "name": "SyncOnSet",
-      "vendor": "Entertainment Partners",
-      "vendor_country": "United States",
-      "category": "Production management",
-      "summary": "Continuity, inventory and money tracking software with a mobile app for costume, hair, makeup, props and set departments, acquired by Entertainment Partners in 2020 and now accessed with an EP account.",
-      "for_whom": "costume, hair, makeup, props and set decoration departments on film and TV productions",
-      "pricing_model": "Not published",
-      "deployment": "Cloud",
-      "platforms": "Web, mobile app",
-      "integrations": null,
-      "founded": null,
-      "official_url": "https://www.ep.com/synconset/",
-      "source_urls": [
-        "https://www.ep.com/synconset/",
-        "https://www.ep.com/news/entertainment-partners-acquires-synconset-technologies/"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "tubes",
-      "name": "Tubes",
-      "vendor": "Appsolutions",
-      "vendor_country": "Netherlands",
-      "category": "Production management",
-      "also_in": [
-        "Budgeting & cost control"
-      ],
-      "summary": "Cloud platform that combines budgeting, scheduling, cost control, forecasting and financial reporting for film, TV, commercial and other media productions, with a direct connection to Xero accounting.",
-      "for_whom": "producers, production managers and finance teams at production companies and enterprises",
-      "pricing_model": "Subscription from EUR 49 per month (Producer Pro, includes 2 users and up to 3 active projects; EUR 25 per month per additional user up to 10 users); Enterprise on request (published)",
-      "deployment": "Cloud",
-      "platforms": "Web",
-      "integrations": "Xero, DocuSign, DocuSeal, API access (Enterprise plan)",
-      "founded": null,
-      "official_url": "https://www.tubes.media",
-      "source_urls": [
-        "https://www.tubes.media/plans/",
-        "https://www.tubes.media/platform/"
-      ],
-      "logo": null,
-      "photo": null
-    },
-    {
-      "id": "yamdu",
-      "name": "Yamdu",
-      "vendor": "Seriotec GmbH",
-      "vendor_country": "Germany",
-      "category": "Production management",
-      "summary": "Cloud production management software from Munich-based Seriotec GmbH for script breakdowns, shooting schedules, call sheets, budgeting, time cards, cast and crew management and sustainability tracking, with iOS and Android apps.",
-      "for_whom": "producers, line producers, production managers and coordinators on film, series, commercial and documentary productions",
-      "pricing_model": "Subscription from EUR 39 per month excl. VAT (Flex: 1 user, 1 project; extra users EUR 19, extra projects EUR 39); Core EUR 239 per month or EUR 179 per month billed annually (20 users, unlimited projects); Signature plan on request; free trial (published)",
-      "deployment": "Cloud",
-      "platforms": "Web, iOS, Android",
-      "integrations": "Final Draft, Movie Magic, Showbiz Budgeting, Fuzzlecheck, Zapier",
-      "founded": null,
-      "official_url": "https://yamdu.com",
-      "source_urls": [
-        "https://yamdu.com/en/pricing/",
-        "https://yamdu.com/en/legal/imprint/"
       ],
       "logo": null,
       "photo": null
