@@ -1494,7 +1494,7 @@
       "pricing_model": "Budgeting only EUR 29 per month (includes 2 users; EUR 19 per month per additional user); Producer Pro, the full platform, from EUR 49 per month (includes 2 users and up to 3 active projects; EUR 25 per month per additional user up to 10 users); Enterprise on request (published)",
       "deployment": "Cloud",
       "platforms": "Web, iOS app for cast and crew (Tubes Cast & Crew)",
-      "integrations": "Xero, Exact Online (Netherlands), Excel export, DocuSign, DocuSeal, API access (Enterprise plan)",
+      "integrations": "Xero, Exact Online (Netherlands), import options for budgets, Excel export, DocuSign, DocuSeal, API access (Enterprise plan)",
       "founded": null,
       "official_url": "https://www.tubes.media",
       "source_urls": [
