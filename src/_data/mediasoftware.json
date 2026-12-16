@@ -1489,17 +1489,21 @@
       "also_in": [
         "Budgeting & cost control"
       ],
-      "summary": "Cloud platform that combines budgeting, scheduling, cost control, forecasting and financial reporting for film, TV, commercial and other media productions, with a direct connection to Xero accounting.",
+      "summary": "Cloud platform for budgeting, scheduling and cost control in film, TV, commercials and other media production. In Budget you build and compare budgets and turn them into quotations. In Plan you schedule cast, crew and locations and send call sheets. In Produce you approve invoices and follow costs and forecast against the budget. Cast and crew see their days and call sheets in the free Tubes app for iPhone.",
       "for_whom": "producers, production managers and finance teams at production companies and enterprises",
-      "pricing_model": "Subscription from EUR 49 per month (Producer Pro, includes 2 users and up to 3 active projects; EUR 25 per month per additional user up to 10 users); Enterprise on request (published)",
+      "pricing_model": "Budgeting only EUR 29 per month (includes 2 users; EUR 19 per month per additional user); Producer Pro, the full platform, from EUR 49 per month (includes 2 users and up to 3 active projects; EUR 25 per month per additional user up to 10 users); Enterprise on request (published)",
       "deployment": "Cloud",
-      "platforms": "Web",
-      "integrations": "Xero, DocuSign, DocuSeal, API access (Enterprise plan)",
+      "platforms": "Web, iOS app for cast and crew (Tubes Cast & Crew)",
+      "integrations": "Xero, Exact Online (Netherlands), Movie Magic Budgeting (Excel import), Excel export, DocuSign, DocuSeal, API access (Enterprise plan)",
       "founded": null,
       "official_url": "https://www.tubes.media",
       "source_urls": [
         "https://www.tubes.media/plans/",
-        "https://www.tubes.media/platform/"
+        "https://www.tubes.media/platform/",
+        "https://www.tubes.media/budget/",
+        "https://www.tubes.media/planning/",
+        "https://www.tubes.media/produce/",
+        "https://apps.apple.com/app/id6839287327"
       ],
       "logo": null,
       "photo": null
