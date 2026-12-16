@@ -3976,6 +3976,28 @@
    "guide_url": "/compare-film-tv-locations/#loc-de-havelstudios-berlin"
   },
   {
+   "id": "de-helium-film",
+   "name": "Helium Film and Service Production Berlin",
+   "city": "Berlin",
+   "country": "Germany",
+   "lat": 52.52,
+   "lng": 13.405,
+   "type": "Production company",
+   "specialism": "Service production",
+   "summary": "Berlin film and service production company making commercials, documentaries and social content, and providing local production management, locations, crew and studios for international productions shooting in Germany.",
+   "services": "Service production in Berlin and Germany, commercials, documentaries, branded and social content, photo production, creative development",
+   "credits": "Adidas Runners, Lexus, Nike SB, Opel, Beats by Dre, BÄM - The History of Comics (ARD Mediathek), Queens of the Stone Age",
+   "facilities": null,
+   "group": null,
+   "founded": null,
+   "official_url": "https://www.helium.berlin/",
+   "source_urls": [
+    "https://www.helium.berlin/",
+    "https://www.helium.berlin/services"
+   ],
+   "photo": null
+  },
+  {
    "id": "de-hinterbergwerk-wiesbaden",
    "name": "Hinterbergwerk",
    "city": "Wiesbaden",
@@ -4822,6 +4844,31 @@
     "https://en.wikipedia.org/wiki/UFA_GmbH"
    ],
    "photo": null
+  },
+  {
+   "id": "de-vg-studio-the-wall",
+   "name": "vg studio - the wall",
+   "city": "Laichingen",
+   "country": "Germany",
+   "lat": 48.4912,
+   "lng": 9.7077,
+   "type": "Studio",
+   "specialism": "Virtual production stage",
+   "summary": "LED volume for virtual production in Laichingen, between Ulm and Stuttgart, with an 85 m2 wall extendable to 107 m2, camera tracking and real-time rendering.",
+   "services": "Commercials, film and television shot in the LED volume, with the studio running the virtual production workflow alongside the production's own camera, lighting and art departments.",
+   "credits": null,
+   "facilities": "17 m by 5 m LED wall plus a movable Wild Wall (ceiling, corner or extension), 4 m by 9.5 m ceiling rig that lowers to the floor and carries up to 4 t, acoustically treated stage for dialogue recording, reinforced concrete floor with a 4 m by 4.5 m drive-in door, markerless motion capture for up to five performers, in-house workshop, production office for up to 40 people, and a hair and make-up room.",
+   "group": null,
+   "founded": null,
+   "official_url": "https://vg.studio/",
+   "source_urls": [
+    "https://vg.studio/",
+    "https://vg.studio/studio",
+    "https://vg.studio/impressum"
+   ],
+   "photo": null,
+   "guide_id": "de-vg-studio-the-wall",
+   "guide_url": "/compare-film-tv-locations/#loc-de-vg-studio-the-wall"
   },
   {
    "id": "de-volucap-babelsberg",
@@ -6116,6 +6163,27 @@
    "photo": null
   },
   {
+   "id": "ie-mgofi-production",
+   "name": "MGOFI Production",
+   "city": "Dublin",
+   "country": "Ireland",
+   "lat": 53.3498,
+   "lng": -6.2603,
+   "type": "Production company",
+   "specialism": "Documentary",
+   "summary": "Two-founder studio registered in Dublin, developing cultural documentaries, short-form series and commissioned films; its first series pilot was filmed in France.",
+   "services": "Cultural series and short formats, documentaries in development, commissioned films for museums, cities and public bodies, cultural brand content",
+   "credits": "Iconic Designs (pilot episode on the Tolix A Chair, season 1 in development)",
+   "facilities": null,
+   "group": null,
+   "founded": null,
+   "official_url": "https://mgofi.fr/",
+   "source_urls": [
+    "https://mgofi.fr/"
+   ],
+   "photo": null
+  },
+  {
    "id": "ie-outer-limits",
    "name": "Outer Limits",
    "city": "Dun Laoghaire",
@@ -6473,7 +6541,7 @@
     "https://cinecitta.com/en/studios/services/virtual-production/"
    ],
    "photo": {
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Ingressostorico_cinecitta.jpg",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Ingressostorico_cinecitta.jpg/960px-Ingressostorico_cinecitta.jpg",
     "file_page": "https://commons.wikimedia.org/wiki/File:Ingressostorico_cinecitta.jpg",
     "author": "Andrea Martella",
     "license": "CC BY-SA 4.0"
@@ -12625,7 +12693,7 @@
     "https://www.ciudaddelaluz.com/production-buildings"
    ],
    "photo": {
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Platos_ciudadluz.jpg",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Platos_ciudadluz.jpg/960px-Platos_ciudadluz.jpg",
     "file_page": "https://commons.wikimedia.org/wiki/File:Platos_ciudadluz.jpg",
     "author": "Kasiber (assumed)",
     "license": "CC BY-SA 3.0"
@@ -12805,7 +12873,12 @@
     "https://fortbravo.org/entradas/",
     "https://fortbravo.org/"
    ],
-   "photo": null,
+   "photo": {
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Grand_Central_Bank_Fort_Bravo_Texas_Hollywood.JPG/960px-Grand_Central_Bank_Fort_Bravo_Texas_Hollywood.JPG",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Grand_Central_Bank_Fort_Bravo_Texas_Hollywood.JPG",
+    "author": "REVUpminster",
+    "license": "CC BY-SA 3.0"
+   },
    "guide_id": "es-fort-bravo",
    "guide_url": "/compare-film-tv-locations/#loc-es-fort-bravo"
   },
@@ -13563,7 +13636,7 @@
     "https://filmivast.se/samproducera-med-oss/produktion/studio-fares-var-fullskaliga-filmstudio"
    ],
    "photo": {
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/40/Film_I_V%C3%A4st_Entr%C3%A9.jpg",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Film_I_V%C3%A4st_Entr%C3%A9.jpg/960px-Film_I_V%C3%A4st_Entr%C3%A9.jpg",
     "file_page": "https://commons.wikimedia.org/wiki/File:Film_I_V%C3%A4st_Entr%C3%A9.jpg",
     "author": "User Tubaist on sv.wikipedia",
     "license": "CC BY-SA 3.0"
@@ -14506,6 +14579,28 @@
    "photo": null
   },
   {
+   "id": "uk-ats",
+   "name": "ATS",
+   "city": "London",
+   "country": "United Kingdom",
+   "lat": 51.5098,
+   "lng": -0.2265,
+   "type": "Production company",
+   "specialism": "Entertainment & unscripted",
+   "summary": "Entertainment production company with offices in London, Manchester, Los Angeles and Lisbon that develops TV formats, runs line productions and designs and builds obstacle courses and sets for competition shows.",
+   "services": "Original TV formats, line production, production services, obstacle course and set design and build, reality and competition shows, live events",
+   "credits": "Ninja Warrior (80+ seasons worldwide), Celebrity Bear Hunt (Netflix), The Bridge (Channel 4, HBO), Ultimate Beastmaster (Netflix), Top Dog Germany",
+   "facilities": null,
+   "group": null,
+   "founded": null,
+   "official_url": "https://www.theatsteam.com/",
+   "source_urls": [
+    "https://www.theatsteam.com/",
+    "https://www.theatsteam.com/our-proyects/"
+   ],
+   "photo": null
+  },
+  {
    "id": "uk-back2back-productions",
    "name": "back2back productions",
    "city": "Brighton",
@@ -14788,7 +14883,12 @@
     "https://www.braystudios.com/",
     "https://www.braystudios.com/stages"
    ],
-   "photo": null,
+   "photo": {
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Bray_Film_Studios_-_geograph.org.uk_-_1591972.jpg/960px-Bray_Film_Studios_-_geograph.org.uk_-_1591972.jpg",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Bray_Film_Studios_-_geograph.org.uk_-_1591972.jpg",
+    "author": "Chris Allen",
+    "license": "CC BY-SA 2.0"
+   },
    "guide_id": "uk-bray-studios",
    "guide_url": "/compare-film-tv-locations/#loc-uk-bray-studios"
   },
@@ -15520,6 +15620,28 @@
    "guide_url": "/compare-film-tv-locations/#loc-uk-kelvin-hall-studios"
   },
   {
+   "id": "uk-king-banana",
+   "name": "King Banana",
+   "city": "Maidstone",
+   "country": "United Kingdom",
+   "lat": 51.2704,
+   "lng": 0.5227,
+   "type": "Production company",
+   "specialism": "Entertainment & unscripted",
+   "summary": "Children's production company making preschool and kids' entertainment for broadcasters such as CBeebies and Channel 5's Milkshake!, registered in Maidstone, Kent.",
+   "services": "Preschool and children's series, live-action and animated co-productions, YouTube content",
+   "credits": "Yakka Dee! (CBeebies, seven series), Meet the Experts (Milkshake!), Nikhil & Jay (CBeebies, with Paper Owl Films and CAKE)",
+   "facilities": null,
+   "group": null,
+   "founded": null,
+   "official_url": "https://www.kingbananatv.com/",
+   "source_urls": [
+    "https://www.kingbananatv.com/our-work",
+    "https://www.kingbananatv.com/privacy-policy-3"
+   ],
+   "photo": null
+  },
+  {
    "id": "uk-kudos",
    "name": "Kudos",
    "city": "London",
@@ -15605,7 +15727,12 @@
     "https://www.lxss.co.uk/",
     "https://en.wikipedia.org/wiki/Longcross_Studios"
    ],
-   "photo": null,
+   "photo": {
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Longcross_Studios_Gate_2%2C_Burma_Road_-_geograph.org.uk_-_7530111.jpg/960px-Longcross_Studios_Gate_2%2C_Burma_Road_-_geograph.org.uk_-_7530111.jpg",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Longcross_Studios_Gate_2,_Burma_Road_-_geograph.org.uk_-_7530111.jpg",
+    "author": "David Kemp",
+    "license": "CC BY-SA 2.0"
+   },
    "guide_id": "uk-longcross-studios",
    "guide_url": "/compare-film-tv-locations/#loc-uk-longcross-studios"
   },
@@ -16214,7 +16341,12 @@
     "https://pinewoodgroup.com/shepperton-studios/stages-and-support-spaces/",
     "https://en.wikipedia.org/wiki/Shepperton_Studios"
    ],
-   "photo": null,
+   "photo": {
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Shepperton_Studios.jpg/960px-Shepperton_Studios.jpg",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Shepperton_Studios.jpg",
+    "author": "alexander williams",
+    "license": "CC BY-SA 3.0"
+   },
    "guide_id": "uk-shepperton-studios",
    "guide_url": "/compare-film-tv-locations/#loc-uk-shepperton-studios"
   },
@@ -16237,7 +16369,12 @@
    "source_urls": [
     "https://shadowboxstudios.com/shinfield/"
    ],
-   "photo": null,
+   "photo": {
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Shinfield_Studios_entrance%2C_day_time.jpg/960px-Shinfield_Studios_entrance%2C_day_time.jpg",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Shinfield_Studios_entrance,_day_time.jpg",
+    "author": "Coz4836",
+    "license": "CC BY-SA 4.0"
+   },
    "guide_id": "uk-shinfield-studios",
    "guide_url": "/compare-film-tv-locations/#loc-uk-shinfield-studios"
   },
@@ -16543,6 +16680,27 @@
    "guide_url": "/compare-film-tv-locations/#loc-uk-sharp-project"
   },
   {
+   "id": "uk-three-arrows-media",
+   "name": "Three Arrows Media",
+   "city": "Salford",
+   "country": "United Kingdom",
+   "lat": 53.4727,
+   "lng": -2.2977,
+   "type": "Production company",
+   "specialism": "Entertainment & unscripted",
+   "summary": "Producer of kids and family, factual and education content based at MediaCityUK in Salford, part of Wonderborn Media Group and founded in 2015.",
+   "services": "Kids and family series, factual and audio, educational content, presentation links for CBBC and CBeebies, podcasts",
+   "credits": "The Baby Club, The Toddler Club, CBeebies House: Time to Play, Hacker's Ruff Guide to the World Cup (CBBC), Awesome Animals & Mini Me (Sky Kids), BBC Bitesize",
+   "facilities": null,
+   "group": "Wonderborn Media Group",
+   "founded": 2015,
+   "official_url": "https://www.threearrowsmedia.com/",
+   "source_urls": [
+    "https://www.threearrowsmedia.com/"
+   ],
+   "photo": null
+  },
+  {
    "id": "uk-3-mills-studios",
    "name": "Three Mills Studios",
    "city": "London",
@@ -16813,7 +16971,12 @@
     "https://www.wbsl.com/studios/",
     "https://en.wikipedia.org/wiki/Warner_Bros._Studios_Leavesden"
    ],
-   "photo": null,
+   "photo": {
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Warner_Bros._Studios%2C_Leavesden%2C_September_2023.JPG/960px-Warner_Bros._Studios%2C_Leavesden%2C_September_2023.JPG",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Warner_Bros._Studios,_Leavesden,_September_2023.JPG",
+    "author": "Benoît Prieur",
+    "license": "CC0"
+   },
    "guide_id": "uk-warner-bros-studios-leavesden",
    "guide_url": "/compare-film-tv-locations/#loc-uk-warner-bros-studios-leavesden"
   },

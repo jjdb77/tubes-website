@@ -10,7 +10,9 @@ import compression from "compression";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
+import { createAcademy } from "./lib/academy.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -24,6 +26,23 @@ app.disable("x-powered-by");
 // HTML en CSS gecomprimeerd versturen: scheelt ruwweg 70% aan laadtijd,
 // en laadsnelheid telt mee in de Google-ranking.
 app.use(compression());
+
+// Beveiligingsheaders op elke response. HSTS: browsers gaan voortaan meteen
+// naar https (alleen meesturen over https, anders negeert de browser het).
+// X-Frame-Options: geen andere site mag pagina's van ons in een iframe laden
+// (clickjacking op /beheer en /oprichting); onze eigen popups met iframe
+// (/demo/embed/) blijven werken. Een volledige CSP voor de hele site staat er
+// bewust niet: inline scripts, Leaflet en GoatCounter maken die breekbaar.
+// Op /tools/* staat er wel een, verderop.
+app.use((req, res, next) => {
+  if (req.secure || String(req.headers["x-forwarded-proto"] || "").includes("https")) {
+    res.setHeader("Strict-Transport-Security", "max-age=31536000");
+  }
+  res.setHeader("X-Frame-Options", "SAMEORIGIN");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  next();
+});
 
 // Oude adressen doorsturen naar www.tubes.media met een 301.
 // en.tubes.media was de Weglot-vertaalproxy; Product Hunt, LinkedIn en
@@ -51,6 +70,7 @@ app.use((req, res, next) => {
 // Netlify/Cloudflare-formaat. Hier is de enige echte plek.
 const OLD_PATHS = new Map([
   ["/waarom-tubes", "/platform/"],
+  ["/film-crew-roles", "/production-roles/"],
   ["/grip", "/platform/"],
   ["/artificialintelligence", "/platform/"],
   ["/oplossing", "/solutions/"],
@@ -61,6 +81,7 @@ const OLD_PATHS = new Map([
   ["/nieuws", "/news/"],
   ["/contact-us", "/contact/"],
   ["/intro", "/"],
+  ["/producing", "/produce/"],
 ]);
 
 app.use((req, res, next) => {
@@ -70,21 +91,99 @@ app.use((req, res, next) => {
   next();
 });
 
-app.use(express.urlencoded({ extended: false, limit: "64kb" }));
+// Uploads voor de Tubes Academy zijn ruwe bestanden (tot 600 MB) die
+// lib/academy.js zelf streamt; die body hier dus niet laten inlezen, ook niet
+// als de client er een formulier-Content-Type op zet (curl --data-binary).
+const urlencoded = express.urlencoded({ extended: false, limit: "64kb" });
+app.use((req, res, next) => (req.path === "/api/academy/admin/upload" ? next() : urlencoded(req, res, next)));
 
 // ---------- Formulier ontvangen ----------
 
-const recent = new Map(); // simpele rate-limit per IP
+const recent = new Map(); // simpele rate-limit per IP en per soort verzoek
+const RATE_WINDOW = 10 * 60 * 1000;
 
-// Max <max> inzendingen per 10 minuten per IP. De Health Check stuurt twee
-// keer (stap 1 en stap 2) en krijgt daarom een ruimere marge.
-function rateLimited(req, max) {
-  const ip = req.headers["x-forwarded-for"]?.split(",")[0]?.trim() || req.ip;
+// Railway zet X-Forwarded-For zelf (een meegestuurde waarde wordt
+// overschreven), dus de eerste waarde is het echte adres van de bezoeker.
+const clientIp = (req) => req.headers["x-forwarded-for"]?.split(",")[0]?.trim() || req.ip;
+
+// Max <max> verzoeken per 10 minuten per IP, per bucket. Elk formulier heeft
+// een eigen teller: wie vijf keer AI-zoeken gebruikt, mag daarna gewoon nog
+// het contactformulier versturen. De Health Check stuurt twee keer (stap 1 en
+// stap 2) en krijgt daarom een ruimere marge.
+function rateLimited(req, max, bucket = "form") {
+  const key = `${bucket}|${clientIp(req)}`;
   const now = Date.now();
-  const hits = (recent.get(ip) || []).filter((t) => now - t < 10 * 60 * 1000);
+  const hits = (recent.get(key) || []).filter((t) => now - t < RATE_WINDOW);
   if (hits.length >= max) return true;
   hits.push(now);
-  recent.set(ip, hits);
+  recent.set(key, hits);
+  return false;
+}
+
+// Oude tellers opruimen, anders groeit de Map met elk nieuw IP-adres.
+setInterval(() => {
+  const now = Date.now();
+  for (const [key, hits] of recent) if (!hits.some((t) => now - t < RATE_WINDOW)) recent.delete(key);
+}, RATE_WINDOW).unref?.();
+
+// ---------- Wachtwoordpagina's: blokkade na te veel foute pogingen ----------
+//
+// /beheer, /oprichting, /mmg en /freeway hebben alleen een wachtwoord. Zonder
+// rem kan iemand onbeperkt raden. Na AUTH_MAX_FAILS foute pogingen binnen
+// 15 minuten krijgt dat IP-adres een kwartier lang een 429, ook met het goede
+// wachtwoord. Een goede poging telt niet mee.
+const AUTH_MAX_FAILS = 10;
+const AUTH_WINDOW = 15 * 60 * 1000;
+const authFails = new Map();
+
+function authBlocked(req, res) {
+  const now = Date.now();
+  const hits = (authFails.get(clientIp(req)) || []).filter((t) => now - t < AUTH_WINDOW);
+  if (hits.length < AUTH_MAX_FAILS) return false;
+  res.set("Retry-After", String(Math.ceil(AUTH_WINDOW / 1000)));
+  res.status(429).type("text").send("Te veel foute pogingen. Probeer het over een kwartier opnieuw.");
+  return true;
+}
+
+function authFailed(req) {
+  // Zonder Authorization-header is het geen poging maar de eerste keer openen.
+  if (!req.headers.authorization && !(req.method === "POST" && req.body?.password)) return;
+  const now = Date.now();
+  const hits = (authFails.get(clientIp(req)) || []).filter((t) => now - t < AUTH_WINDOW);
+  hits.push(now);
+  authFails.set(clientIp(req), hits);
+}
+
+setInterval(() => {
+  const now = Date.now();
+  for (const [ip, hits] of authFails) if (!hits.some((t) => now - t < AUTH_WINDOW)) authFails.delete(ip);
+}, AUTH_WINDOW).unref?.();
+
+// Wachtwoord uit een Basic Auth-header (gebruikersnaam leeg of willekeurig).
+// Alles na de eerste dubbele punt, zodat een wachtwoord met ":" ook werkt.
+function basicPassword(req) {
+  const [scheme, encoded] = String(req.headers.authorization || "").split(" ");
+  if (scheme !== "Basic" || !encoded) return null;
+  return Buffer.from(encoded, "base64").toString().split(":").slice(1).join(":");
+}
+
+const sameSecret = (given, wanted) => {
+  const a = Buffer.from(String(given ?? ""));
+  const b = Buffer.from(String(wanted));
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+};
+
+// Tegen CSRF op de beheerknoppen: de browser stuurt het Basic Auth-wachtwoord
+// automatisch mee, ook bij een formulier op een andere site. Een browser zet
+// bij een POST altijd Origin (of in elk geval Referer); komt die niet van deze
+// host, dan weigeren we. curl stuurt geen van beide en blijft dus werken.
+function sameOriginPost(req, res) {
+  const from = req.headers.origin || req.headers.referer;
+  if (!from) return true;
+  let host = "";
+  try { host = new URL(from).host; } catch { /* ongeldig = vreemd */ }
+  if (host && host === req.headers.host) return true;
+  res.status(403).type("text").send("Verzoek van een andere site geweigerd.");
   return false;
 }
 
@@ -159,7 +258,7 @@ const SPAM_REDENEN = {
 };
 
 app.post("/api/contact", (req, res) => {
-  if (rateLimited(req, 5)) {
+  if (rateLimited(req, 5, "contact")) {
     return res.status(429).json({ ok: false, error: "Too many requests" });
   }
 
@@ -299,7 +398,7 @@ function emailForEntry(id) {
 }
 
 app.post("/api/health-check", (req, res) => {
-  if (rateLimited(req, 12)) {
+  if (rateLimited(req, 12, "health-check")) {
     return res.status(429).json({ ok: false, error: "Too many requests" });
   }
 
@@ -533,7 +632,7 @@ async function verstuurWachtenden({ alles = false } = {}) {
   return wachtenden.length;
 }
 
-async function stuurMail(naar, onderwerp, html, antwoordNaar, cc) {
+async function stuurMail(naar, onderwerp, html, antwoordNaar, cc, extra) {
   const ontvangers = adressen(naar);
   const kopie = adressen(cc || "");
   if (!MAIL_KEY || !ontvangers.length) {
@@ -555,10 +654,12 @@ async function stuurMail(naar, onderwerp, html, antwoordNaar, cc) {
         html,
         // Antwoorden gaat zo rechtstreeks naar de afzender van het formulier.
         ...(antwoordNaar ? { reply_to: antwoordNaar } : {}),
+        // Bijv. eigen afzender en List-Unsubscribe-kop voor de Daily Tubes-mail.
+        ...(extra || {}),
       }),
     });
     if (!res.ok) {
-      console.error("[mail] verzenden mislukt:", res.status, await res.text().catch(() => ""));
+      console.error(`[mail] verzenden mislukt (${onderwerp}):`, res.status, await res.text().catch(() => ""));
       return false;
     }
     return true;
@@ -783,16 +884,232 @@ if (CRM_URL) {
 const MMG_PASSWORD = process.env.MMG_PASSWORD || "MMGTubes01!";
 
 app.use("/mmg", (req, res, next) => {
-  const header = req.headers.authorization || "";
-  const [scheme, encoded] = header.split(" ");
-  if (scheme === "Basic" && encoded) {
-    const [, pass] = Buffer.from(encoded, "base64").toString().split(":");
-    const a = Buffer.from(String(pass || ""));
-    const b = Buffer.from(MMG_PASSWORD);
-    if (a.length === b.length && crypto.timingSafeEqual(a, b)) return next();
-  }
+  if (authBlocked(req, res)) return;
+  if (sameSecret(basicPassword(req), MMG_PASSWORD)) return next();
+  authFailed(req);
   res.set("WWW-Authenticate", 'Basic realm="Tubes for Motion Media Group"');
   res.status(401).send("Password required.");
+});
+
+// ---------- Freeway-deck /freeway/ (wachtwoordpagina) ----------
+//
+// Presentatie voor een gesprek met Freeway Entertainment (src/freeway.njk).
+// Stond eerst op /partnership/; die oude link stuurt door naar /freeway/.
+// Wachtwoord = env FREEWAY_PASSWORD (of het oude PARTNERSHIP_PASSWORD), met een
+// fallback in de code zoals bij /mmg/. De repo is publiek, dus die fallback is op
+// GitHub te lezen; voor deze pagina vond Joachim dat goed genoeg (16-10-2026).
+// Geen Basic Auth-venster meer (dat vraagt ook om een gebruikersnaam, wat verwarde):
+// een eigen pagina met alleen een wachtwoordveld zet een cookie met een HMAC van het
+// wachtwoord, 30 dagen geldig. Basic Auth met lege gebruikersnaam werkt nog voor curl.
+
+const FREEWAY_PASSWORD =
+  process.env.FREEWAY_PASSWORD || process.env.PARTNERSHIP_PASSWORD || "FreewayTubes26!";
+const FREEWAY_COOKIE = "tubes_freeway";
+const freewayToken = () => crypto.createHmac("sha256", FREEWAY_PASSWORD).update("freeway").digest("base64url");
+
+const freewayLoginPage = (error) => `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Tubes for Freeway</title>
+<link rel="icon" href="/assets/images/t-logo-small.png">
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #F6F7F9; color: #1A1A1A; font-family: Mulish, Arial, sans-serif; }
+  form { width: 100%; max-width: 360px; margin: 16px; padding: 36px 32px; background: #FFFFFF; border: 1px solid #E3E5E9; border-radius: 16px; box-shadow: 0 10px 24px -8px rgba(26, 26, 26, .14); }
+  img { height: 40px; margin-bottom: 24px; }
+  h1 { margin: 0 0 6px; font-size: 22px; }
+  p { margin: 0 0 22px; font-size: 15px; color: #5C5750; }
+  label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; }
+  input { box-sizing: border-box; width: 100%; padding: 12px 14px; font: inherit; font-size: 16px; border: 1px solid #D5D8DD; border-radius: 10px; }
+  input:focus { outline: 3px solid #BFE9E1; border-color: #0E9C88; }
+  button { width: 100%; margin-top: 16px; padding: 12px; font: inherit; font-size: 16px; font-weight: 700; color: #FFFFFF; background: #0E9C88; border: 0; border-radius: 10px; cursor: pointer; }
+  .error { margin: 10px 0 0; font-size: 14px; color: #B91C1C; }
+</style></head>
+<body><form method="post" action="/freeway/login">
+  <img src="/assets/images/logo-tubes.png" alt="Tubes">
+  <h1>Tubes for Freeway</h1>
+  <p>Enter the password to view the presentation.</p>
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="current-password" autofocus required>
+  ${error ? '<p class="error">That password is not correct.</p>' : ""}
+  <button type="submit">View presentation</button>
+</form></body></html>`;
+
+app.use("/partnership", (req, res) => res.redirect(302, "/freeway/"));
+
+app.use("/freeway", (req, res, next) => {
+  res.setHeader("X-Robots-Tag", "noindex, nofollow");
+  res.setHeader("Cache-Control", "private, no-store");
+  if (req.method === "POST" && req.path === "/login") {
+    if (authBlocked(req, res)) return;
+    if (!sameSecret(req.body?.password, FREEWAY_PASSWORD)) {
+      authFailed(req);
+      return res.status(401).type("html").send(freewayLoginPage(true));
+    }
+    res.cookie(FREEWAY_COOKIE, freewayToken(), {
+      httpOnly: true, secure: req.secure || req.headers["x-forwarded-proto"] === "https",
+      sameSite: "lax", path: "/freeway", maxAge: 30 * 24 * 60 * 60 * 1000,
+    });
+    return res.redirect(303, "/freeway/");
+  }
+  for (const part of String(req.headers.cookie || "").split(";")) {
+    const [name, ...rest] = part.trim().split("=");
+    if (name === FREEWAY_COOKIE && sameSecret(rest.join("="), freewayToken())) return next();
+  }
+  if (req.headers.authorization) {
+    if (authBlocked(req, res)) return;
+    if (sameSecret(basicPassword(req), FREEWAY_PASSWORD)) return next();
+    authFailed(req);
+  }
+  res.status(401).type("html").send(freewayLoginPage(false));
+});
+
+// ---------- Oprichtingsdocumenten Appsolutions (Basic Auth) ----------
+//
+// /oprichting/ toont de PDF's uit <volume>/oprichting; /oprichting/<naam>.pdf
+// opent er één. De bestanden staan bewust NIET in de repo (die is publiek),
+// alleen op de volume. Wachtwoord = env OPRICHTING_PASSWORD (gebruikersnaam
+// leeg); zonder die variabele geeft alles een 503. Eén document vervangen
+// zonder deploy: curl -u ":<wachtwoord>" -T "<naam>.pdf"
+// "https://www.tubes.media/oprichting/<naam>.pdf" (PUT overschrijft, DELETE
+// verwijdert). /oprichting/alles.zip geeft alle PDF's in één zip.
+
+const OPRICHTING_DIR = path.join(DATA_DIR, "oprichting");
+const OPRICHTING_NAME = /^[\w ().,'&-]+\.pdf$/;
+
+app.use("/oprichting", (req, res, next) => {
+  const wanted = process.env.OPRICHTING_PASSWORD;
+  res.setHeader("X-Robots-Tag", "noindex, nofollow");
+  res.setHeader("Cache-Control", "private, no-store");
+  if (!wanted) return res.status(503).send("Stel eerst OPRICHTING_PASSWORD in op Railway.");
+  if (authBlocked(req, res)) return;
+  if (sameSecret(basicPassword(req), wanted)) return next();
+  authFailed(req);
+  res.set("WWW-Authenticate", 'Basic realm="Appsolutions BV oprichting"');
+  res.status(401).send("Password required.");
+});
+
+app.get("/oprichting", (req, res) => {
+  if (!req.originalUrl.split("?")[0].endsWith("/")) return res.redirect(301, "/oprichting/");
+  fs.mkdirSync(OPRICHTING_DIR, { recursive: true });
+  const files = fs.readdirSync(OPRICHTING_DIR).filter((f) => OPRICHTING_NAME.test(f)).sort();
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const rows = files.map((f) => {
+    const st = fs.statSync(path.join(OPRICHTING_DIR, f));
+    const date = st.mtime.toISOString().slice(0, 10);
+    const href = encodeURIComponent(f);
+    return `<li><a href="${href}" target="_blank" rel="noopener">${esc(f.replace(/\.pdf$/, ""))}</a><span>${date}<button type="button" data-print="${href}">Print</button></span></li>`;
+  }).join("");
+  res.type("html").send(`<!doctype html><html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Appsolutions BV · Oprichtingsdocumenten</title>
+<style>body{font-family:Mulish,system-ui,sans-serif;color:#1A1A1A;background:#F6F7F9;margin:0;padding:48px 20px}
+main{max-width:720px;margin:0 auto;background:#fff;border-radius:16px;padding:32px 36px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.band{height:6px;border-radius:3px;background:linear-gradient(90deg,#D6A339,#7E7A6A 50%,#15284B);margin-bottom:24px}
+h1{color:#15284B;font-size:26px;margin:0 0 6px}p{color:#5C5750;margin:0 0 24px}
+ul{list-style:none;padding:0;margin:0}li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #E3E5E9}
+a{color:#0E8C77;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}span{color:#8B8E94;font-size:14px;white-space:nowrap;display:flex;align-items:center;gap:12px}
+button{font:inherit;font-size:13px;font-weight:700;color:#0E8C77;background:#DBF3EE;border:0;border-radius:8px;padding:5px 12px;cursor:pointer}button:hover{background:#c6ece4}
+.zip{display:inline-block;margin:0 0 20px;padding:9px 16px;color:#fff;background:#0E8C77;border-radius:10px}.zip:hover{background:#0b7462;text-decoration:none}</style>
+</head><body><main><div class="band"></div><h1>Oprichtingsdocumenten Appsolutions BV</h1>
+<p>Vertrouwelijk. Alleen bedoeld voor de oprichters en de notaris.</p>
+${files.length ? '<a class="zip" href="alles.zip" download>Alles downloaden (zip)</a>' : ""}
+<ul>${rows || "<li>Nog geen documenten.</li>"}</ul></main>
+<script>
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-print]");
+  if (!b) return;
+  document.querySelectorAll("iframe.print-frame").forEach((f) => f.remove());
+  const f = document.createElement("iframe");
+  f.className = "print-frame";
+  f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+  f.src = b.dataset.print;
+  f.onload = () => setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch { window.open(b.dataset.print, "_blank"); } }, 300);
+  document.body.appendChild(f);
+});
+</script></body></html>`);
+});
+
+// Alle PDF's in één zip. Kleine eigen zip-schrijver (deflate via zlib), zodat er
+// geen extra dependency nodig is.
+const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {
+  let c = n;
+  for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+  return c >>> 0;
+});
+const crc32 = (buf) => {
+  let c = 0xffffffff;
+  for (const byte of buf) c = CRC_TABLE[(c ^ byte) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+};
+
+function makeZip(entries) {
+  const parts = [];
+  const central = [];
+  let offset = 0;
+  for (const { name, data, mtime } of entries) {
+    const nameBuf = Buffer.from(name, "utf8");
+    const packed = zlib.deflateRawSync(data);
+    const crc = crc32(data);
+    const time = (mtime.getHours() << 11) | (mtime.getMinutes() << 5) | (mtime.getSeconds() >> 1);
+    const date = ((mtime.getFullYear() - 1980) << 9) | ((mtime.getMonth() + 1) << 5) | mtime.getDate();
+    const local = Buffer.alloc(30);
+    local.writeUInt32LE(0x04034b50, 0); local.writeUInt16LE(20, 4); local.writeUInt16LE(0x0800, 6);
+    local.writeUInt16LE(8, 8); local.writeUInt16LE(time, 10); local.writeUInt16LE(date, 12);
+    local.writeUInt32LE(crc, 14); local.writeUInt32LE(packed.length, 18); local.writeUInt32LE(data.length, 22);
+    local.writeUInt16LE(nameBuf.length, 26);
+    const dir = Buffer.alloc(46);
+    dir.writeUInt32LE(0x02014b50, 0); dir.writeUInt16LE(20, 4); dir.writeUInt16LE(20, 6); dir.writeUInt16LE(0x0800, 8);
+    dir.writeUInt16LE(8, 10); dir.writeUInt16LE(time, 12); dir.writeUInt16LE(date, 14);
+    dir.writeUInt32LE(crc, 16); dir.writeUInt32LE(packed.length, 20); dir.writeUInt32LE(data.length, 24);
+    dir.writeUInt16LE(nameBuf.length, 28); dir.writeUInt32LE(offset, 42);
+    parts.push(local, nameBuf, packed);
+    central.push(dir, nameBuf);
+    offset += local.length + nameBuf.length + packed.length;
+  }
+  const dirBuf = Buffer.concat(central);
+  const end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(entries.length, 8); end.writeUInt16LE(entries.length, 10);
+  end.writeUInt32LE(dirBuf.length, 12); end.writeUInt32LE(offset, 16);
+  return Buffer.concat([...parts, dirBuf, end]);
+}
+
+app.get("/oprichting/alles.zip", (req, res) => {
+  fs.mkdirSync(OPRICHTING_DIR, { recursive: true });
+  const entries = fs.readdirSync(OPRICHTING_DIR).filter((f) => OPRICHTING_NAME.test(f)).sort().map((f) => {
+    const file = path.join(OPRICHTING_DIR, f);
+    return { name: f, data: fs.readFileSync(file), mtime: fs.statSync(file).mtime };
+  });
+  if (!entries.length) return res.status(404).send("Nog geen documenten.");
+  res.type("application/zip");
+  res.setHeader("Content-Disposition", 'attachment; filename="Oprichtingsdocumenten Appsolutions BV.zip"');
+  res.send(makeZip(entries));
+});
+
+app.get("/oprichting/:name", (req, res) => {
+  const name = req.params.name;
+  const file = path.join(OPRICHTING_DIR, name);
+  if (!OPRICHTING_NAME.test(name) || !fs.existsSync(file)) return res.status(404).send("Not found.");
+  res.type("application/pdf");
+  res.setHeader("Content-Disposition", `inline; filename*=UTF-8''${encodeURIComponent(name)}`);
+  fs.createReadStream(file).pipe(res);
+});
+
+app.put("/oprichting/:name", express.raw({ type: () => true, limit: "30mb" }), (req, res) => {
+  const name = req.params.name;
+  if (!OPRICHTING_NAME.test(name)) return res.status(400).send("Alleen .pdf-namen met letters, cijfers en spaties.");
+  if (!Buffer.isBuffer(req.body) || req.body.subarray(0, 5).toString() !== "%PDF-") return res.status(400).send("Geen PDF.");
+  fs.mkdirSync(OPRICHTING_DIR, { recursive: true });
+  const tmp = path.join(OPRICHTING_DIR, `.${crypto.randomUUID()}.tmp`);
+  fs.writeFileSync(tmp, req.body);
+  fs.renameSync(tmp, path.join(OPRICHTING_DIR, name));
+  res.send(`Opgeslagen: ${name}\n`);
+});
+
+app.delete("/oprichting/:name", (req, res) => {
+  const name = req.params.name;
+  const file = path.join(OPRICHTING_DIR, name);
+  if (!OPRICHTING_NAME.test(name) || !fs.existsSync(file)) return res.status(404).send("Not found.");
+  fs.unlinkSync(file);
+  res.send(`Verwijderd: ${name}\n`);
 });
 
 // ---------- AI-zoeken op de locatiegids ----------
@@ -851,37 +1168,13 @@ function addAiUsage(tokIn, tokOut) {
 
 // Alleen of het AI-zoeken aanstaat (sleutel gezet): de pagina toont de knop
 // pas als dit true is, dus zonder sleutel is er geen dode knop te zien.
-// Kleine statusmelding voor het formulier: staat de mail aan, is de achterstand
-// verstuurd, hoeveel berichten liggen er. Alleen ja/nee en aantallen, geen
-// adressen, inhoud of sleutels, net als de status van AI-zoeken hierboven.
-// Bedoeld om op afstand te kunnen zien waarom een mail niet aankomt zolang
-// /beheer nog een 503 geeft; kan weg zodra ADMIN_PASSWORD is gezet.
-app.get("/api/contact/status", (req, res) => {
-  res.set("Cache-Control", "no-store");
-  // Het aantal berichten stond hier eerder ook in; dat is uit de openbare
-  // melding gehaald omdat het niets zegt over een storing en wel iets prijsgeeft
-  // over hoeveel aanvragen er binnenkomen. Het aantal staat in de opstartlog.
-  let backlog = "pending";
-  try {
-    const flag = JSON.parse(fs.readFileSync(BACKLOG_FLAG, "utf8"));
-    backlog = `sent ${flag.sent} at ${flag.at}`;
-  } catch {}
-  res.json({
-    mail_key: Boolean(MAIL_KEY),
-    mail_from_set: Boolean(process.env.MAIL_FROM),
-    admin_password: Boolean(process.env.ADMIN_PASSWORD),
-    volume: Boolean(process.env.RAILWAY_VOLUME_MOUNT_PATH),
-    backlog,
-  });
-});
-
 app.get("/api/location-search/status", (req, res) => {
   res.set("Cache-Control", "no-store");
   res.json({ enabled: Boolean(AI_KEY) });
 });
 
 app.post("/api/location-search", async (req, res) => {
-  if (rateLimited(req, 10)) return res.status(429).json({ ok: false, fallback: true, reason: "rate" });
+  if (rateLimited(req, 10, "ai-search")) return res.status(429).json({ ok: false, fallback: true, reason: "rate" });
   const q = String((req.body || {}).q || "").trim().slice(0, 300);
   if (!q) return res.status(400).json({ ok: false, fallback: true, reason: "empty" });
   if (!AI_KEY) return res.status(503).json({ ok: false, fallback: true, reason: "off" });
@@ -941,14 +1234,12 @@ function checkAuth(req, res) {
     res.status(503).send("Stel eerst de env-variabele ADMIN_PASSWORD in op Railway.");
     return false;
   }
-  const header = req.headers.authorization || "";
-  const [scheme, encoded] = header.split(" ");
-  if (scheme === "Basic" && encoded) {
-    const [, pass] = Buffer.from(encoded, "base64").toString().split(":");
-    const a = Buffer.from(String(pass || ""));
-    const b = Buffer.from(wanted);
-    if (a.length === b.length && crypto.timingSafeEqual(a, b)) return true;
+  if (authBlocked(req, res)) return false;
+  if (sameSecret(basicPassword(req), wanted)) {
+    // Knoppen op /beheer zijn POST-formulieren: alleen vanaf deze site zelf.
+    return req.method !== "POST" || sameOriginPost(req, res);
   }
+  authFailed(req);
   res.set("WWW-Authenticate", 'Basic realm="Tubes beheer"');
   res.status(401).send("Inloggen vereist.");
   return false;
@@ -1127,6 +1418,7 @@ app.get("/beheer", (req, res) => {
 <h1>Berichten</h1>
 <p class="count">${items.length} bericht${items.length === 1 ? "" : "en"}${healthChecks ? `, waarvan ${healthChecks} Health Check-aanvra${healthChecks === 1 ? "ag" : "gen"}` : ""} &middot; <a href="/beheer/export.csv" style="color:#0E8C77">download als CSV</a> &middot; <a href="/beheer/ai" style="color:#0E8C77">AI-zoeken</a></p>
 ${rows || '<div class="empty">Nog geen berichten. Zodra iemand het formulier verstuurt, verschijnt het hier.</div>'}
+${dailyTubesLine()}
 ${toolAccountsBlock()}
 ${crmLine(items)}
 ${spamCount ? `<p class="count" style="margin-top:20px">${spamCount} bericht${spamCount === 1 ? "" : "en"} als spam gemarkeerd &middot; <a href="/beheer?spam=${showSpam ? "0" : "1"}" style="color:#0E8C77">${showSpam ? "verbergen" : "toch tonen"}</a></p>` : ""}
@@ -1145,7 +1437,14 @@ app.post("/beheer/crm-retry", async (req, res) => {
 app.get("/beheer/export.csv", (req, res) => {
   if (!checkAuth(req, res)) return;
   const items = readSubmissions();
-  const q = (s) => '"' + String(s).replace(/"/g, '""') + '"';
+  // Een waarde die begint met = + - @ (of tab/CR) maakt Excel tot formule; een
+  // bezoeker kan zo via het formulier een formule in de export zetten. Een
+  // apostrof ervoor houdt het tekst.
+  const q = (s) => {
+    let v = String(s ?? "");
+    if (/^[=+\-@\t\r]/.test(v)) v = "'" + v;
+    return '"' + v.replace(/"/g, '""') + '"';
+  };
   const csv = ["datum,soort,naam,email,telefoon,bedrijf,rol,antwoorden,bericht,pagina"]
     .concat(
       items.map((s) => {
@@ -1235,7 +1534,235 @@ app.use((req, res, next) => {
   next();
 });
 
+// ---------- The Daily Tubes: abonneren per e-mail ----------
+//
+// Inschrijven op /news/ en onder elk artikel (partials/daily-subscribe.njk).
+// Dubbele opt-in: eerst een bevestigingsmail, pas na de klik op die link staat
+// iemand op de lijst. Elke ochtend vanaf DAILY_HOUR (Amsterdamse tijd) gaat er
+// een mail uit met de artikelen die sinds de vorige mail op /news/ zijn
+// gekomen; zijn er geen nieuwe, dan gaat er niets uit. De artikelen komen uit
+// _site/news/digest.json (src/news-digest.njk), dus een nieuw artikel zit in de
+// eerstvolgende mail zodra het gedeployd is.
+//
+// Opslag op de volume: daily-subscribers.json (e-mail → status, token, data)
+// en daily-state.json (welke artikelen al gemaild zijn, laatste verzenddag).
+// Bij de eerste start gelden alle bestaande artikelen als verstuurd, zodat een
+// nieuwe abonnee niet de hele achterstand krijgt. Afmelden kan met de link in
+// elke mail en met de afmeldknop van het mailprogramma (List-Unsubscribe).
+
+const DAILY_SUBS_FILE = path.join(DATA_DIR, "daily-subscribers.json");
+const DAILY_STATE_FILE = path.join(DATA_DIR, "daily-state.json");
+const DAILY_DIGEST = path.join(__dirname, "_site", "news", "digest.json");
+const DAILY_HOUR = Number(process.env.DAILY_HOUR || 9);
+const SITE_URL = (process.env.SITE_URL || `https://${CANONICAL_HOST}`).replace(/\/$/, "");
+const DAILY_FROM = process.env.DAILY_FROM || MAIL_FROM.replace(/^[^<]*</, "The Daily Tubes <");
+
+const readDailySubs = () => readJsonFile(DAILY_SUBS_FILE, {});
+const readDailyDigest = () => readJsonFile(DAILY_DIGEST, { items: [] }).items || [];
+const nieuwToken = () => crypto.randomBytes(24).toString("base64url");
+const amsterdamDag = (d = new Date()) => d.toLocaleDateString("sv-SE", { timeZone: "Europe/Amsterdam" });
+const amsterdamUur = (d = new Date()) => Number(d.toLocaleString("en-GB", { timeZone: "Europe/Amsterdam", hour: "2-digit", hour12: false }));
+const vindAbonnee = (subs, token) => Object.entries(subs).find(([, a]) => token && a.token === token);
+
+function dailyMailOpmaak(inhoud, afmeldUrl) {
+  return `<!doctype html><html><body style="margin:0;background:#F6F7F9;font-family:Mulish,Helvetica,Arial,sans-serif;color:#1A1A1A">
+<div style="max-width:600px;margin:0 auto;padding:28px 20px">
+<p style="font-size:22px;font-weight:800;margin:0 0 4px">The Daily <span style="color:#0E9C88">Tubes</span></p>
+<p style="font-size:13px;color:#8B8E94;margin:0 0 24px">Film and television news for production teams</p>
+${inhoud}
+<p style="font-size:12px;color:#8B8E94;margin:28px 0 0;line-height:1.5">You receive this because you subscribed at <a href="${SITE_URL}/news/" style="color:#8B8E94">tubes.media/news</a>.${afmeldUrl ? ` <a href="${afmeldUrl}" style="color:#8B8E94">Unsubscribe</a>.` : ""}<br>Tubes, Appsolutions, Daalwijkdreef 47, 1103 AD Amsterdam, the Netherlands</p>
+</div></body></html>`;
+}
+
+async function stuurDailyMail(naar, onderwerp, html, afmeldUrl) {
+  const extra = { from: DAILY_FROM };
+  if (afmeldUrl) {
+    extra.headers = { "List-Unsubscribe": `<${afmeldUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" };
+  }
+  return stuurMail(naar, onderwerp, html, "contact@tubes.media", "", extra);
+}
+
+// Bots vullen hier adressen van echte mensen in (dezelfde adressen komen
+// tegelijk als spam binnen via het contactformulier), vaak twee keer kort na
+// elkaar en vaak als Gmail-adres met puntjes ertussen. Elke bevestigingsmail
+// daarnaar is ongevraagde mail vanaf appsolutions.nl, en dat domein deelt
+// 4Relations. Daarom: de bevestiging gaat pas na twee minuten weg en alleen als
+// het adres in die tijd niet als spam is gemeld, hoogstens één per adres per
+// dag, en hoogstens DAILY_CONFIRM_MAX per dag in totaal. De bezoeker krijgt
+// altijd hetzelfde antwoord.
+const DAILY_CONFIRM_DELAY = 2 * 60 * 1000;
+const DAILY_CONFIRM_MAX = Number(process.env.DAILY_CONFIRM_MAX || 25);
+const dailyBevestigdPerDag = new Map();
+const maskeer = (email) => email.replace(/^(.)[^@]*@/, "$1***@");
+// Strenger dan EMAIL_RE: Resend weigert ook ".." en een punt aan begin of eind.
+const geldigAdres = (email) => EMAIL_RE.test(email) && email.length <= 200 && !/\.\.|^\.|\.@|@\./.test(email);
+function verdachtAdres(email) {
+  const [lokaal, domein] = email.split("@");
+  if (/^(gmail|googlemail)\.com$/.test(domein) && (lokaal.match(/\./g) || []).length >= 3) return "gmail met veel puntjes";
+  const week = Date.now() - 7 * 864e5;
+  const spam = readSubmissions().some((s) => s.spam && String(s.email || "").trim().toLowerCase() === email && Date.parse(s.at) > week);
+  return spam ? "zelfde adres als spam in het contactformulier" : "";
+}
+
+app.post("/api/daily/subscribe", async (req, res) => {
+  const email = String(req.body.email || "").trim().toLowerCase();
+  if (rateLimited(req, 5, "daily")) return res.status(429).json({ ok: false, error: "rate" });
+  // Honeypot: een bot vult dit verborgen veld in. Wij doen alsof het lukte.
+  if (req.body.company_website) {
+    console.log(`[daily] inschrijving genegeerd (verborgen veld ingevuld): ${maskeer(email)}`);
+    return res.json({ ok: true });
+  }
+  const leeftijd = tokenLeeftijd(req.body.form_token);
+  if (leeftijd === null || leeftijd > TOKEN_MAX_AGE) return res.status(400).json({ ok: false, error: "token" });
+  if (leeftijd < TOKEN_MIN_AGE) {
+    console.log(`[daily] inschrijving genegeerd (binnen 3 seconden): ${maskeer(email)}`);
+    return res.json({ ok: true });
+  }
+  if (!geldigAdres(email)) return res.status(400).json({ ok: false, error: "email" });
+
+  const subs = readDailySubs();
+  const bestaand = subs[email];
+  // Zelfde antwoord voor bestaand en nieuw: verklapt niet wie er al op staat.
+  if (bestaand?.status === "active") return res.json({ ok: true });
+  // Al een bevestiging gestuurd (of ingepland) in de afgelopen 24 uur: niet nog een.
+  if (bestaand?.confirmSentAt && Date.now() - Date.parse(bestaand.confirmSentAt) < 864e5) {
+    console.log(`[daily] inschrijving: bevestiging al verstuurd vandaag: ${maskeer(email)}`);
+    return res.json({ ok: true });
+  }
+  const token = bestaand?.token || nieuwToken();
+  subs[email] = { status: "pending", token, createdAt: bestaand?.createdAt || new Date().toISOString(), confirmSentAt: new Date().toISOString(), page: String(req.body.page || "").slice(0, 200) };
+  writeJsonFile(DAILY_SUBS_FILE, subs);
+  res.json({ ok: true });
+
+  setTimeout(() => {
+    const reden = verdachtAdres(email);
+    if (reden) return console.log(`[daily] geen bevestiging gestuurd (${reden}): ${maskeer(email)}`);
+    const dag = amsterdamDag();
+    const aantal = dailyBevestigdPerDag.get(dag) || 0;
+    if (aantal >= DAILY_CONFIRM_MAX) return console.log(`[daily] geen bevestiging gestuurd (dagplafond ${DAILY_CONFIRM_MAX} bereikt): ${maskeer(email)}`);
+    dailyBevestigdPerDag.clear();
+    dailyBevestigdPerDag.set(dag, aantal + 1);
+    const link = `${SITE_URL}/api/daily/confirm?t=${token}`;
+    const html = dailyMailOpmaak(`<p style="font-size:16px;line-height:1.55">Please confirm that you want to receive The Daily Tubes: the film and television news of the day, in your inbox each morning when there is news.</p>
+<p style="margin:24px 0"><a href="${link}" style="display:inline-block;background:#0E9C88;color:#fff;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px">Yes, subscribe me</a></p>
+<p style="font-size:13px;color:#8B8E94;line-height:1.5">Did not ask for this? Then you can ignore this email. Without the click you will not receive anything.</p>`);
+    stuurDailyMail(email, "Confirm your subscription to The Daily Tubes", html)
+      .then((ok) => console.log(`[daily] bevestiging ${ok ? "verstuurd" : "mislukt"}: ${maskeer(email)}`))
+      .catch(() => {});
+  }, Number(process.env.DAILY_CONFIRM_DELAY_MS || DAILY_CONFIRM_DELAY)).unref?.();
+});
+
+app.get("/api/daily/confirm", (req, res) => {
+  const subs = readDailySubs();
+  const hit = vindAbonnee(subs, String(req.query.t || ""));
+  if (!hit) return res.redirect(303, "/news/?daily=invalid");
+  const [email, abonnee] = hit;
+  if (abonnee.status !== "active") {
+    subs[email] = { ...abonnee, status: "active", confirmedAt: new Date().toISOString() };
+    writeJsonFile(DAILY_SUBS_FILE, subs);
+  }
+  res.redirect(303, "/news/?daily=subscribed");
+});
+
+// GET vanuit de link in de mail, POST vanuit de afmeldknop van het mailprogramma.
+function dailyAfmelden(req, res) {
+  const subs = readDailySubs();
+  const hit = vindAbonnee(subs, String(req.query.t || ""));
+  if (hit) {
+    delete subs[hit[0]];
+    writeJsonFile(DAILY_SUBS_FILE, subs);
+  }
+  if (req.method === "POST") return res.status(200).send("Unsubscribed");
+  res.redirect(303, "/news/?daily=unsubscribed");
+}
+app.get("/api/daily/unsubscribe", dailyAfmelden);
+app.post("/api/daily/unsubscribe", dailyAfmelden);
+
+function dailyItemHtml(item) {
+  const url = SITE_URL + item.url;
+  return `<div style="background:#fff;border:1px solid #E3E5E9;border-radius:14px;padding:20px 22px;margin:0 0 14px">
+${item.photo ? `<a href="${url}"><img src="${esc(item.photo)}" alt="" width="556" style="display:block;width:100%;height:auto;border-radius:10px;margin:0 0 14px"></a>` : ""}
+<p style="font-size:12px;font-weight:700;color:#0E8C77;text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px">${esc(item.topic || "")}</p>
+<p style="font-size:18px;font-weight:800;line-height:1.3;margin:0 0 8px"><a href="${url}" style="color:#1A1A1A;text-decoration:none">${esc(item.title)}</a></p>
+<p style="font-size:15px;line-height:1.55;color:#5C5750;margin:0 0 12px">${esc(item.summary || "")}</p>
+<a href="${url}" style="font-size:14px;font-weight:700;color:#0E8C77">Read more &rarr;</a>
+</div>`;
+}
+
+// Eén ronde: vanaf DAILY_HOUR, één keer per dag, alleen als er nieuwe artikelen zijn.
+async function dailyRonde({ forceer = false } = {}) {
+  const items = readDailyDigest();
+  if (!items.length) return { verstuurd: 0, reden: "geen digest" };
+  const state = readJsonFile(DAILY_STATE_FILE, null);
+  if (!state) {
+    // Eerste start: wat er nu staat geldt als verstuurd.
+    writeJsonFile(DAILY_STATE_FILE, { sent: items.map((i) => i.slug), lastDay: amsterdamDag() });
+    return { verstuurd: 0, reden: "beginstand vastgelegd" };
+  }
+  const vandaag = amsterdamDag();
+  if (!forceer && (state.lastDay === vandaag || amsterdamUur() < DAILY_HOUR)) return { verstuurd: 0, reden: "niet nu" };
+  const nieuw = items.filter((i) => !state.sent.includes(i.slug));
+  state.lastDay = vandaag;
+  if (!nieuw.length) {
+    writeJsonFile(DAILY_STATE_FILE, state);
+    return { verstuurd: 0, reden: "niets nieuws" };
+  }
+  const abonnees = Object.entries(readDailySubs()).filter(([, a]) => a.status === "active");
+  const onderwerp = `The Daily Tubes: ${nieuw[0].title}${nieuw.length > 1 ? ` (and ${nieuw.length - 1} more)` : ""}`;
+  const inhoud = nieuw.map(dailyItemHtml).join("\n");
+  let verstuurd = 0;
+  for (const [email, a] of abonnees) {
+    const afmeldUrl = `${SITE_URL}/api/daily/unsubscribe?t=${a.token}`;
+    if (await stuurDailyMail(email, onderwerp, dailyMailOpmaak(inhoud, afmeldUrl), afmeldUrl)) verstuurd++;
+    // Resend staat standaard twee verzoeken per seconde toe.
+    await new Promise((klaar) => setTimeout(klaar, 600));
+  }
+  // Ook zonder sleutel of abonnees als verstuurd markeren, anders komt een
+  // week achterstand in één keer zodra de eerste abonnee bevestigt.
+  state.sent = [...new Set([...state.sent, ...nieuw.map((i) => i.slug)])];
+  state.lastRun = { at: new Date().toISOString(), artikelen: nieuw.length, abonnees: abonnees.length, verstuurd };
+  writeJsonFile(DAILY_STATE_FILE, state);
+  console.log(`[daily] ${nieuw.length} artikel(en) naar ${verstuurd}/${abonnees.length} abonnee(s)`);
+  return { verstuurd, artikelen: nieuw.length, abonnees: abonnees.length };
+}
+setTimeout(() => dailyRonde().catch((err) => console.error("[daily]", err.message)), 30 * 1000).unref?.();
+setInterval(() => dailyRonde().catch((err) => console.error("[daily]", err.message)), 10 * 60 * 1000).unref?.();
+
+function dailyTubesLine() {
+  const subs = Object.values(readDailySubs());
+  const actief = subs.filter((a) => a.status === "active").length;
+  const wacht = subs.length - actief;
+  const state = readJsonFile(DAILY_STATE_FILE, {});
+  const laatste = state.lastRun ? `; laatste mail ${stamp(state.lastRun.at)} (${state.lastRun.artikelen} artikel${state.lastRun.artikelen === 1 ? "" : "en"}, ${state.lastRun.verstuurd} verstuurd)` : "";
+  // Knop om de mail meteen te sturen in plaats van op het vaste uur; gaat alleen
+  // over artikelen die nog niet gemaild zijn, dus de volgende ochtendmail dubbelt niet.
+  const open = state.sent ? readDailyDigest().filter((i) => !state.sent.includes(i.slug)).length : 0;
+  const knop = open && actief
+    ? ` &middot; ${open} artikel${open === 1 ? "" : "en"} nog niet gemaild <button type="submit" style="font:inherit;color:#0E8C77;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline">nu versturen</button>`
+    : "";
+  return `<form method="POST" action="/beheer/daily-send" style="margin-top:20px"><p class="count">The Daily Tubes: ${actief} abonnee${actief === 1 ? "" : "s"}${wacht ? `, ${wacht} wacht${wacht === 1 ? "" : "en"} op bevestiging` : ""}${laatste}${knop}</p></form>`;
+}
+
+app.post("/beheer/daily-send", async (req, res) => {
+  if (!checkAuth(req, res)) return;
+  await dailyRonde({ forceer: true });
+  res.redirect(303, "/beheer");
+});
+
 const SITE = path.join(__dirname, "_site");
+
+// ---------- Tubes Academy (/academy/, /api/academy/*) ----------
+//
+// Aanmelden met e-mail + code, goedkeuring in Studoo Beheer (Bearer
+// ACADEMY_ADMIN_TOKEN), downloads van Studoo en de trainingen. Alle logica en
+// opslag (academy/ op de volume) staat in lib/academy.js; zie CLAUDE.md.
+app.use(createAcademy({
+  dataDir: DATA_DIR,
+  secret: FORM_SECRET,
+  sendMail: stuurMail,
+  siteUrl: SITE_URL,
+  pageFile: path.join(SITE, "academy", "index.html"),
+}));
 
 // ---------- Gratis tool: Budget Builder, accounts en versies ----------
 //
@@ -1257,6 +1784,14 @@ const TOOL_MAX_VERSIONS = 10;
 const TOOL_MAX_LINES = 2000;
 const TOOL_SESSION_DAYS = 30;
 const TOOL_COOKIE = "tubes_tools";
+// Nieuwe accounts alleen als de tool op de variant "account" staat
+// (data-storage in budget-builder.njk). Nu staat hij op "local" en praat de
+// pagina niet met de server; open registratie zou dan alleen een manier zijn om
+// de volume (waar ook de aanvragen staan) vol te schrijven. Terugschakelen:
+// TOOLS_ACCOUNTS=1 op Railway. Bestaande accounts kunnen altijd inloggen.
+const TOOL_REGISTRATION = process.env.TOOLS_ACCOUNTS === "1";
+// Een echte versie van 2000 regels is zo'n 300 kB; meer is geen budget.
+const TOOL_MAX_VERSION_BYTES = 512 * 1024;
 
 function toolSessionSecret() {
   if (process.env.TOOLS_SESSION_SECRET) return process.env.TOOLS_SESSION_SECRET;
@@ -1310,7 +1845,9 @@ function parseCookies(req) {
   const out = {};
   for (const part of String(req.headers.cookie || "").split(";")) {
     const i = part.indexOf("=");
-    if (i > 0) out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+    if (i <= 0) continue;
+    // Een kapotte cookie (losse %) mag geen 500 opleveren.
+    try { out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim()); } catch { /* overslaan */ }
   }
   return out;
 }
@@ -1366,7 +1903,8 @@ app.use("/api/tools", (req, res, next) => {
 });
 
 app.post("/api/tools/register", (req, res) => {
-  if (rateLimited(req, 10)) return res.status(429).json({ ok: false, error: "Too many attempts. Try again in a few minutes." });
+  if (!TOOL_REGISTRATION) return res.status(403).json({ ok: false, error: "New accounts are closed. The Budget Builder saves in your browser." });
+  if (rateLimited(req, 10, "tool-account")) return res.status(429).json({ ok: false, error: "Too many attempts. Try again in a few minutes." });
   const email = String(req.body?.email || "").trim().toLowerCase().slice(0, 200);
   const password = String(req.body?.password || "");
   if (!EMAIL_RE.test(email)) return res.status(400).json({ ok: false, error: "Enter a valid email address." });
@@ -1383,7 +1921,7 @@ app.post("/api/tools/register", (req, res) => {
 });
 
 app.post("/api/tools/login", (req, res) => {
-  if (rateLimited(req, 10)) return res.status(429).json({ ok: false, error: "Too many attempts. Try again in a few minutes." });
+  if (rateLimited(req, 10, "tool-account")) return res.status(429).json({ ok: false, error: "Too many attempts. Try again in a few minutes." });
   const email = String(req.body?.email || "").trim().toLowerCase().slice(0, 200);
   const password = String(req.body?.password || "");
   const user = readToolUsers()[email];
@@ -1424,6 +1962,7 @@ app.put("/api/tools/versions/:id", (req, res) => {
   const budget = req.body?.budget;
   const info = inspectToolBudget(budget);
   if (!info) return res.status(400).json({ ok: false, error: "This does not look like a budget." });
+  if (Buffer.byteLength(JSON.stringify(budget)) > TOOL_MAX_VERSION_BYTES) return res.status(413).json({ ok: false, error: "This version is too large to save." });
   if (info.lines > TOOL_MAX_LINES) return res.status(400).json({ ok: false, error: `A version can hold up to ${TOOL_MAX_LINES} lines; this one has ${info.lines}.` });
   const budgets = readToolBudgets(user.id);
   if (!budgets[id] && Object.keys(budgets).length >= TOOL_MAX_VERSIONS) {
@@ -1456,7 +1995,7 @@ app.delete("/api/tools/versions/:id", (req, res) => {
 // het contactformulier) en gaat per mail door zodra RESEND_API_KEY staat.
 const TOOL_FEEDBACK_EMAIL = process.env.TOOL_FEEDBACK_EMAIL || LOCATION_EMAIL;
 app.post("/api/tools/feedback", (req, res) => {
-  if (rateLimited(req, 5)) return res.status(429).json({ ok: false, error: "Too many messages. Try again in a few minutes." });
+  if (rateLimited(req, 5, "tool-feedback")) return res.status(429).json({ ok: false, error: "Too many messages. Try again in a few minutes." });
   const message = String(req.body?.message || "").trim().slice(0, 5000);
   const email = String(req.body?.email || "").trim().toLowerCase().slice(0, 200);
   if (message.length < 3) return res.status(400).json({ ok: false, error: "Write a few words first." });
@@ -1578,5 +2117,6 @@ app.listen(PORT, "0.0.0.0", () => {
   } catch {
     console.log(`[start] nog geen berichtenbestand; mail ${MAIL_KEY ? "aan, naar " + CONTACT_EMAIL : "UIT (geen RESEND_API_KEY)"}`);
   }
+  console.log(`[start] academy: beheer-API ${process.env.ACADEMY_ADMIN_TOKEN ? "aan" : "geeft 503 (geen ACADEMY_ADMIN_TOKEN)"}`);
   stuurAchterstandNa().catch((err) => console.error("[start] inhaalslag mislukt:", err.message));
 });

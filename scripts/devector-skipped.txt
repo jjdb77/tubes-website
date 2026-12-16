@@ -1,0 +1,117 @@
+# Stukken uit De Vector (rubrieken Film en Media) die bewust NIET op /news/ komen.
+# Eén per regel: <datum>/<slug>  # reden. fetch-devector.mjs slaat ze over.
+2026-10-09/dagbladuitgevers-omzet  # dagbladen, geen film of tv
+2026-10-10/on-sanctie-hitler-uitzending  # omroeppolitiek
+2026-10-11/love-is-blind-boston  # te klein
+2026-10-11/doj-onderzoek-tv-zenders-trump  # politiek
+2026-10-11/justitie-onderzoekt-tv-zenders-trump  # politiek
+2026-10-12/rj-mitte-overleden  # overlijden
+2026-10-12/nieuwe-fabeltjeskrant-teaser  # teaser, te klein
+2026-10-12/nieuwe-fabeltjeskrant-teaser-2  # teaser, te klein
+2026-10-12/zeit-opnamen-beslag  # persvrijheid
+2026-10-12/israel-weigert-taz-journalist-toegang  # persvrijheid
+2026-10-12/on-nieuwe-sanctie  # omroeppolitiek
+2026-10-13/npo-songfestival-brandbrief  # omroeppolitiek
+2026-10-13/turkije-online-censuur  # persvrijheid
+2026-10-14/halk-tv-kayyum  # persvrijheid
+2026-10-14/halk-tv-arrestaties  # persvrijheid
+2026-10-14/halk-tv-politie-inval  # persvrijheid
+2026-10-14/npo-songfestival-gesprek  # omroeppolitiek
+2026-10-14/michael-jackson-super-bowl-documentaire  # te klein
+2026-10-14/rechter-witte-huis-media  # politiek
+2026-10-15/rambaldi-hollywood-eerbetoon  # eerbetoon, te klein
+2026-10-15/rusland-zet-raam-op-lijst  # politiek
+2026-10-16/radio-twee-weekend-2027  # radio
+2026-10-17/busfield-aanklacht-procedurefouten  # rechtszaak tegen een acteur
+2026-10-17/maarten-spanjer-overleden  # overlijden
+2026-10-18/cinekid-awards-2026  # dubbel met cinekid-awards-2026-2
+2026-10-18/dwdd-angstcultuur-opnieuw-besproken  # werksfeer bij een omroep, gevoelig
+2026-10-20/apu-krijgt-nieuwe-stem  # roddel, stemcasting
+2026-10-20/wikipedia-ai-zoekmachines  # geen film of tv
+2026-10-20/amanpour-verlaat-cnn  # journalistiek, personeel
+2026-10-21/emma-stopt-na-vijftig-jaar  # tijdschrift
+2026-10-22/tom-skerritt-overleden  # overlijden
+2026-10-22/trump-depositie-bbc  # rechtszaak, politiek
+2026-10-23/tsjechie-publieke-omroepen  # dubbel met tsjechie-publieke-omroep-financiering
+2026-10-23/songfestival-npo-gesprekken  # politiek rond het Songfestival
+2026-10-24/turkije-protesten-persvrijheid  # persvrijheid
+2026-10-25/sven-kockelmann-sonja-barend-award  # journalistieke prijs
+2026-10-25/tsjechen-verdedigen-publieke-omroep  # dubbel, protest
+2026-10-26/tsjechische-mediahervorming  # dubbel, protest
+film-tv/2026-10-26/tsjechie-omroepfinanciering-protest  # dubbel, Tsjechische omroep staat er al
+film-tv/2026-10-25/tsjechie-financiering-publieke-media  # dubbel, Tsjechische omroep
+film-tv/2026-10-24/tsjechie-financiering-publieke-media  # dubbel, Tsjechische omroep
+film-tv/2026-10-25/mia-2026-recorddeelname  # MIA staat er al (investment hub)
+film-tv/2026-10-25/bbc-sofie-automation-rts  # nieuwsredactietechniek
+film-tv/2026-10-24/viaplay-verlies-overname-videoland  # dubbel met ACM-goedkeuring Viaplay
+film-tv/2026-10-24/php2shell-belgische-websites  # IT-beveiliging, geen film of tv
+film-tv/2026-10-23/barrandov-nieuwe-licenties  # zenderlicenties, klein
+film-tv/2026-10-22/ceska-televize-accessibility  # ondertiteling bij een zender
+film-tv/2026-10-21/bbc-lineaire-diensten  # dubbel met bbc-schrapt-zenders-en-banen
+film-tv/2026-10-21/videoland-viaplay-acm  # dubbel met de editieversie
+film-tv/2026-10-20/ebru-rechten-2032  # sportrechten
+film-tv/2026-10-20/ebu-multiplatform-productie  # werkgroep, klein
+film-tv/2026-10-19/ofcom-parlementaire-hoorzitting  # politiek
+film-tv/2026-10-19/nlziet-dolby-digital  # consumententechniek
+film-tv/2026-10-18/bbc-diy-sos-rustjaar  # één programma
+film-tv/2026-10-18/rte-30-acres-prix-europa  # audioserie, radio
+film-tv/2026-10-17/swr-spuren-tweede-seizoen  # één seizoen, klein
+film-tv/2026-10-16/franse-filmmakers-begroting-2027  # dubbel met franse-mediabegroting-2027
+film-tv/2026-10-16/cerberus-livelink-studio  # broadcasttechniek, product
+film-tv/2026-10-16/nep-waarschuwt-investeringszekerheid  # omroeptechniek, lobby
+film-tv/2026-10-15/freenet-waipu-tv  # tv-distributie, aandelen
+film-tv/2026-10-15/sony-ltn-cloud-playout  # playout-techniek
+film-tv/2026-10-15/yospace-court-tv  # reclametechniek
+2026-10-24/arkane-lyon-zoektocht-koper  # games
+2026-10-23/sony-uhd-bluray-stop  # consumententechniek
+2026-10-20/amazon-luna-prime-video  # gaming
+2026-10-20/cats-rijksmuseum-carre  # musical
+2026-10-15/vlaamse-ai-technologie-emmy  # technische prijs, techniek
+film-tv/2026-10-15/netflix-duizend-banen  # dubbel met netflix-cuts-thousand-jobs
+2026-11-13/eana-tass-uitgesloten  # persbureaus, politiek
+2026-11-13/stand-up-film-release  # losse filmrelease
+2026-11-13/depardieu-geen-beroep  # rechtszaak tegen persoon
+2026-11-11/kyiv-independent-vijf-jaar  # journalistiek
+2026-11-11/bbc-verwijdert-programmas-david-walliams  # roddel/persoon
+2026-11-11/lubach-rtl-contract-2029  # contract presentator, binnenlands
+film-tv/2026-11-10/ebu-meta-ai-scraping  # dubbel met ebu-wants-real-opt-out-from-meta-ai
+2026-11-10/cnews-petitie-franse-assemblee  # politiek
+2026-11-10/rbb-proces-schlesinger  # rechtszaak tegen persoon
+film-tv/2026-11-09/barrandov-nieuwe-website  # website omroep, niet relevant
+2026-11-09/novaya-gazeta-sluit  # persvrijheid
+2026-11-09/journalistiek-vitale-sector  # journalistiek, politiek
+film-tv/2026-11-08/junior-eurovision-2026-bereik  # songfestival
+film-tv/2026-11-08/liechtenstein-ai-radio  # radio
+film-tv/2026-11-07/eu-tiktok-rabbit-hole  # platformregulering
+2026-11-05/channel4-stopt-married-at-first-sight  # dubbel met channel-4-ends-married-at-first-sight-uk
+film-tv/2026-11-04/tsjechische-publieke-media-protesteren-tegen-financieringsplan  # binnenlandse politiek
+2026-11-04/ster-online-tarieven-2027  # reclametarieven
+film-tv/2026-11-03/tsjechische-publieke-media-staken  # binnenlandse politiek
+2026-11-03/staking-ct-cro  # binnenlandse politiek
+2026-11-03/ai-chatbots-pers-auteursrecht  # nieuwsmedia
+2026-11-03/nieuwsmedia-ai-zoekmachines  # nieuwsmedia
+2026-11-03/kamer-femicide-mediacode  # binnenlandse politiek
+2026-11-03/tsjechen-protesteren-publieke-omroep  # binnenlandse politiek
+2026-11-03/godzilla-minus-zero  # dubbel met godzilla-north-american-opening
+2026-11-02/rsf-trump-persvrijheid-lijst  # persvrijheid
+film-tv/2026-11-01/tsjechie-vrijwillige-mediabijdrage  # binnenlandse politiek
+film-tv/2026-11-01/viaplay-overname-opzeggen  # dubbel met dpg-completes-viaplay-netherlands-deal
+2026-11-01/rechter-verwerpt-trump-wsj  # kranten, rechtszaak
+2026-11-01/regina-ziegler-overleden  # overlijden
+film-tv/2026-10-30/barrandov-licenties-cra  # omroepvergunningen
+2026-10-30/novaya-gazeta-stopt  # persvrijheid
+2026-10-30/videoland-neemt-viaplay-nederland-over  # dubbel met dpg-completes-viaplay-netherlands-deal
+film-tv/2026-10-29/eurovision-2027-36-broadcasters  # songfestival
+2026-10-29/india-privacywet-media  # binnenlandse politiek
+2026-10-29/stalker-npo-tbs  # rechtszaak tegen persoon
+2026-10-29/payne-aangeklaagd-holdovers  # rechtszaak tegen persoon
+2026-10-29/choi-bool-am-overleden  # overlijden
+2026-10-29/patrick-stewart-overleden  # overlijden
+film-tv/2026-10-28/npo-eurovisie-2027  # songfestival
+2026-10-28/lokale-omroepen-streekomroepen-2028  # binnenlandse politiek
+2026-10-28/dornan-aragorn-jacht-op-gollum  # roddel
+2026-10-27/umg-overnamegesprekken  # muziek
+2026-10-27/nederland-songfestival-terugtrekking  # songfestival
+2026-10-27/egypte-mada-masr  # persvrijheid
+2026-10-27/attalah-vrij-na-boete  # persvrijheid
+2026-10-27/walter-koenig-overleden  # overlijden

@@ -218,6 +218,27 @@
       "photo": null
     },
     {
+      "id": "captions-gen",
+      "name": "Captions Gen",
+      "vendor": "Kris Heeren",
+      "vendor_country": "Not published",
+      "category": "Post-production & VFX",
+      "summary": "New software from one video editor, version 1.1 since October 2026, so there is no track record yet. A plugin for Premiere Pro and After Effects on Windows that transcribes audio on your own computer and places animated, word-by-word captions as editable Motion Graphics clips or caption layers, with 18 style presets.",
+      "for_whom": "Editors adding animated captions to social and online video",
+      "pricing_model": "Free in the current release, no watermark or transcription limit; paid features planned (published)",
+      "deployment": "Desktop",
+      "platforms": "Windows (Premiere Pro, After Effects)",
+      "integrations": "Adobe Premiere Pro, Adobe After Effects",
+      "founded": 2026,
+      "official_url": "https://captionsgen.com",
+      "source_urls": [
+        "https://captionsgen.com/",
+        "https://captionsgen.com/news/captions-gen-1-1-0.html"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
       "id": "cinegy-air",
       "name": "Cinegy Air",
       "vendor": "Cinegy GmbH / Cinegy LLC",
@@ -819,6 +840,31 @@
       "photo": null
     },
     {
+      "id": "outlookmovie",
+      "name": "OutlookMovie",
+      "vendor": "OutlookMovie s.r.o.",
+      "vendor_country": "Czech Republic",
+      "category": "Production management",
+      "also_in": [
+        "Scheduling & call sheets",
+        "Budgeting & cost control"
+      ],
+      "summary": "Online production platform from Prague for features, TV shows and commercials. The AD team works on one live breakdown and schedule, call sheets and progress reports are made in the same place, and accounts handles purchase orders, cost reports and budgets. Documents such as storyboards, scouting photos and casting are stored without a space limit.",
+      "for_whom": "Producers, line producers, unit production managers, assistant directors, coordinators and production accountants",
+      "pricing_model": "EUR 800 per project licence, unlimited users, no time limit; film schools EUR 350; free demo (published)",
+      "deployment": "Cloud",
+      "platforms": "Web browser, iOS and Android app",
+      "integrations": null,
+      "founded": 2006,
+      "official_url": "https://www.outlookmovie.com",
+      "source_urls": [
+        "https://www.outlookmovie.com/",
+        "https://play.google.com/store/apps/details?id=cz.ackee.outlookmovie"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
       "id": "pixotope",
       "name": "Pixotope",
       "vendor": "Pixotope Technologies AS",
@@ -924,6 +970,50 @@
         "https://www.assimilateinc.com/products/scratch/",
         "https://store2.assimilateinc.com/product/scratch/",
         "https://store2.assimilateinc.com/"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "script-lantern",
+      "name": "Script Lantern",
+      "vendor": "Frame and Fury Studios, LLC",
+      "vendor_country": "Not published",
+      "category": "Script & pre-production",
+      "also_in": [],
+      "summary": "New software from a small developer, so there is little track record yet. A screenplay editor for Mac, iPhone and iPad with outline and scene notes; the Mac version adds production tools for scene breakdowns, script lining, revision comparisons, page locks and revised-page PDF export.",
+      "for_whom": "Screenwriters and small productions preparing a shooting script on Apple devices",
+      "pricing_model": "Free download with one screenplay PDF export; Script Lantern Pro US$99.99 one-time in-app purchase (published)",
+      "deployment": "Desktop",
+      "platforms": "macOS, iPhone and iPad (App Store)",
+      "integrations": "Imports and exports FDX and Fountain on Mac; imports FDX on iPhone and iPad",
+      "founded": null,
+      "official_url": "https://scriptlantern.com/",
+      "source_urls": [
+        "https://scriptlantern.com/",
+        "https://apps.apple.com/us/app/script-lantern/id6830352219"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "scrollx",
+      "name": "ScrollX",
+      "vendor": "ScrollX Private Limited",
+      "vendor_country": "India",
+      "category": "Post-production & VFX",
+      "summary": "Browser-based tool from Bhopal, India, for making end credits. Credits come in from Google Sheets or Excel, you pick one of 50+ templates, adjust the styling with a live preview and render scrolling credits and end cards in 1080p or 4K for the edit.",
+      "for_whom": "Post-production teams, editors, producers and filmmakers delivering features, documentaries, shorts and episodic content",
+      "pricing_model": "Sprint USD 49 per week (one active title); Independent USD 89 per month (one active title); Studio USD 199 per month (unlimited active titles, priority rendering, project archival); 3-day free trial on every plan (published)",
+      "deployment": "Cloud",
+      "platforms": "Web browser",
+      "integrations": "Google Sheets, Excel (credits import); exports for Premiere Pro, DaVinci Resolve, Avid Media Composer and Final Cut Pro",
+      "founded": null,
+      "official_url": "https://scrollx.io",
+      "source_urls": [
+        "https://scrollx.io/",
+        "https://scrollx.io/plans/",
+        "https://scrollx.io/terms/"
       ],
       "logo": null,
       "photo": null
@@ -1126,6 +1216,30 @@
         "https://www.wirecast.io/",
         "https://www.wirecast.io/pricing",
         "https://en.wikipedia.org/wiki/Telestream"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
+      "id": "work-with-script",
+      "name": "Work With Script",
+      "vendor": "Alexander Androsov",
+      "vendor_country": "Germany",
+      "category": "Script & pre-production",
+      "also_in": [
+        "Scheduling & call sheets"
+      ],
+      "summary": "New software, released on Steam in November 2026 by a single developer and director near Munich, so there is no track record yet. A desktop workspace built around the screenplay, with writing and revisions, notes and breakdowns, storyboards and floor plans, music sketches and spreadsheet templates for budgeting, production planning and call sheets. It also targets theatre and game projects.",
+      "for_whom": "Writers, directors and small film, theatre and game teams who want planning tied to the script",
+      "pricing_model": "Studio Edition EUR 149 one-time licence; 7-day free trial (published)",
+      "deployment": "Desktop",
+      "platforms": "Windows and macOS (via Steam)",
+      "integrations": "Imports PDF, TXT and RTF scripts; VST3 instruments and MIDI hardware",
+      "founded": 2026,
+      "official_url": "https://alexanderandrosov.com/work-with-script/",
+      "source_urls": [
+        "https://alexanderandrosov.com/work-with-script/",
+        "https://store.steampowered.com/app/5029580/Work_With_Script/"
       ],
       "logo": null,
       "photo": null
