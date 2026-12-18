@@ -58,4 +58,13 @@ sections:
     button:
       label: Book your free Production Health Check
       url: /production-finance-health-check/
+  - type: feature
+    theme: light
+    heading: Security in your own company
+    lead: Free checklist for production companies.
+    text: |
+      Tubes takes care of the platform. Your laptops, mailboxes and bank details are yours to protect. Our checklist takes you through ten steps, from secure logins and freelancer access to backups and invoice fraud.
+    button:
+      label: Open the cyber security checklist
+      url: /tools/cyber-security-checklist/
 ---

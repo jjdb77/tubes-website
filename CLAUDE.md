@@ -260,7 +260,7 @@ Tubes is hier **curator, geen eigenaar**. De pagina bestaat om goede bijdragen u
 
 - Derde gratis tool (18-12-2026, verzoek Joachim): tien stappen voor productiebedrijven, per stap "Do yourself" (af te vinken) en "Ask your IT provider", met per stap wie de rest oppakt en wanneer. Download als CSV of printen. `browser_only`, dus de CSP van /tools/*; antwoorden in localStorage (`tubes-cyber-checklist`).
 - Tekst in `src/_data/cyberChecklist.json`, herschreven in het Engels en ingekort vanuit een Nederlandse brochure van ABN AMRO, aangevuld met productiepunten (freelancers bij de wrap, rushes delen, callsheets, schijven, gewijzigde bankgegevens). De bank wordt bewust niet genoemd. De id's van de punten zijn de sleutels in localStorage: niet hernoemen. Script `src/js/cyber-checklist.js`, opmaak `cc-*` in style.css.
-- Geen claims over Tubes behalve wat /produce/ zegt (facturen per productie goedkeuren). In de Explore-footer, `settings.footer_nav`, als kaart op /resources/ en in hoofdstuk 14 van /privacy/.
+- Geen claims over Tubes behalve wat /produce/ zegt (facturen per productie goedkeuren). In de Explore-footer, `settings.footer_nav`, als kaart op /resources/, als eigen blok met knop onderaan /compliance/, onder de cta (19-12-2026, verzoek Joachim) en in hoofdstuk 14 van /privacy/.
 
 ### Budget Builder (/tools/budget-builder/)
 
