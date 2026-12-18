@@ -92,6 +92,11 @@ sections:
         link_label: Read the news
         text: |
           The latest film and television headlines, and interesting public posts from across the industry that we come across on LinkedIn. Budgets and financing, streaming, AI in production, festivals and markets.
+      - heading: Cyber security checklist
+        url: /tools/cyber-security-checklist/
+        link_label: Start the checklist
+        text: |
+          Ten steps to protect your production company, from secure logins and freelancer access to backups, invoice fraud and a plan for when it goes wrong. Tick off what is done and note who does the rest. Your answers stay in your browser.
   - type: cta
     title: Plan the production behind the decision
     text: |

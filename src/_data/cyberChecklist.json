@@ -1,0 +1,251 @@
+{
+  "steps": [
+    {
+      "id": "login",
+      "title": "Secure every login",
+      "why": "A stolen password can open your email, your accounting and your crew data. A unique password stops one leak from opening the rest, and a second check at login makes misuse much harder, though never impossible.",
+      "do": [
+        {
+          "id": "login-manager",
+          "text": "Use a password manager, with a unique password for every account"
+        },
+        {
+          "id": "login-mfa",
+          "text": "Turn on a second check (MFA) for email, accounting, cloud storage and banking"
+        },
+        {
+          "id": "login-codes",
+          "text": "Agree that nobody shares passwords or login codes, not even with colleagues"
+        },
+        {
+          "id": "login-shared",
+          "text": "Replace shared logins, such as one production mailbox for the whole team, with personal accounts"
+        }
+      ],
+      "ask": [
+        "Which of our accounts still have no second check?",
+        "Can we use passkeys?",
+        "How do we get back in when someone loses their phone?"
+      ]
+    },
+    {
+      "id": "access",
+      "title": "Give only the access people need",
+      "why": "Productions work with freelancers who come and go. If an account is taken over, its access rights decide how much damage is possible.",
+      "do": [
+        {
+          "id": "access-list",
+          "text": "Keep a list of who has access to which systems and folders"
+        },
+        {
+          "id": "access-wrap",
+          "text": "Remove freelancer access at wrap, and staff access on their last day"
+        },
+        {
+          "id": "access-admin",
+          "text": "Give admin rights to as few people as possible"
+        },
+        {
+          "id": "access-links",
+          "text": "Share rushes, cuts and screeners through links with a password and an end date, not open download links"
+        },
+        {
+          "id": "access-callsheets",
+          "text": "Send call sheets with crew phone numbers and addresses only to the people on that day"
+        }
+      ],
+      "ask": [
+        "Who has admin rights, and can we reduce that?",
+        "Who removes access for freelancers, our accountant and other suppliers?"
+      ]
+    },
+    {
+      "id": "updates",
+      "title": "Keep software and devices up to date",
+      "why": "Updates close security holes that attackers already know about. Every week of delay keeps that hole open.",
+      "do": [
+        {
+          "id": "updates-list",
+          "text": "Keep a list of laptops, phones, routers, printers, storage and software"
+        },
+        {
+          "id": "updates-owner",
+          "text": "Agree who updates what"
+        },
+        {
+          "id": "updates-old",
+          "text": "Replace devices and software that no longer get security updates"
+        },
+        {
+          "id": "updates-wipe",
+          "text": "Have laptops wiped properly before they are returned, sold or handed to someone else"
+        }
+      ],
+      "ask": [
+        "What do you update, and what is left to us?",
+        "How quickly do you install urgent security updates?"
+      ]
+    },
+    {
+      "id": "backups",
+      "title": "Make backups and test them",
+      "why": "An attack, a fire or a simple mistake can make files unusable. A backup you have tested is what gets you working again.",
+      "do": [
+        {
+          "id": "backups-what",
+          "text": "Decide what you cannot lose: contracts, budgets, cost reports, crew and supplier details"
+        },
+        {
+          "id": "backups-offline",
+          "text": "Keep at least one recent copy offline, out of reach of your network"
+        },
+        {
+          "id": "backups-test",
+          "text": "Restore a backup now and then, and check that the files are complete and open"
+        }
+      ],
+      "ask": [
+        "How often are backups made, and where is the offline copy?",
+        "When did you last test a full restore?"
+      ]
+    },
+    {
+      "id": "devices",
+      "title": "Protect devices and connections",
+      "why": "Malware can steal files, lock them or stop your work. Laptops travel to locations and production offices, so they need protection wherever they are.",
+      "do": [
+        {
+          "id": "devices-av",
+          "text": "Check that antivirus and the firewall are on and up to date"
+        },
+        {
+          "id": "devices-lock",
+          "text": "Lock every laptop and phone with a PIN, password or fingerprint"
+        },
+        {
+          "id": "devices-encrypt",
+          "text": "Encrypt laptops and external drives with sensitive data"
+        },
+        {
+          "id": "devices-drives",
+          "text": "Keep a log of the drives with rushes: who has which drive, and where it is"
+        }
+      ],
+      "ask": [
+        "Are all our company devices protected?",
+        "Who manages the firewall and follows up on its warnings?"
+      ]
+    },
+    {
+      "id": "suppliers",
+      "title": "Agree on security with suppliers",
+      "why": "Your payroll bureau, accounting software, cloud storage or post house may hold your data or have access to your systems. A problem there becomes your problem.",
+      "do": [
+        {
+          "id": "suppliers-list",
+          "text": "List the suppliers with access to your data or systems"
+        },
+        {
+          "id": "suppliers-contract",
+          "text": "Put security and incident reporting in your agreements with them"
+        },
+        {
+          "id": "suppliers-law",
+          "text": "Check whether your national cyber security law (NIS2) applies to your company"
+        }
+      ],
+      "ask": [
+        "How do you protect our data and your access to it?",
+        "Who warns us when something goes wrong, and how do we keep working if your service is down?"
+      ]
+    },
+    {
+      "id": "fraud",
+      "title": "Spot fraud and report it",
+      "why": "Fraudsters pose as a supplier, a helpdesk or the producer, and push for a payment or a login code. A convincing voice or video is no proof any more.",
+      "do": [
+        {
+          "id": "fraud-verify",
+          "text": "Check unusual or urgent requests through a second channel, such as a phone number you already had"
+        },
+        {
+          "id": "fraud-bank",
+          "text": "Never change a supplier's bank details on the strength of an email alone"
+        },
+        {
+          "id": "fraud-crew",
+          "text": "Check a crew member's request to pay fees or per diems into a new account with that person directly"
+        },
+        {
+          "id": "fraud-contact",
+          "text": "Name one person to report doubts and mistakes to, and make sure everyone knows who"
+        }
+      ],
+      "ask": [
+        "How do we report a suspicious email, and who follows it up?",
+        "Can you help us with short, practical exercises?"
+      ]
+    },
+    {
+      "id": "monitoring",
+      "title": "Decide who watches for suspicious activity",
+      "why": "An attack is not always visible right away. Someone who looks at warnings can find a taken-over account sooner. Collecting warnings is not enough, someone has to act on them.",
+      "do": [
+        {
+          "id": "monitoring-who",
+          "text": "Agree who receives security warnings, who acts and when you are told"
+        }
+      ],
+      "ask": [
+        "Do we get warnings for failed logins and new admin rights?",
+        "Who responds to a warning, and how fast?"
+      ]
+    },
+    {
+      "id": "network",
+      "title": "Keep parts of your network apart",
+      "why": "A separate network for guests and for devices like cameras makes it harder for an attacker to move on to your important systems. Not every company needs more than that.",
+      "do": [
+        {
+          "id": "network-guest",
+          "text": "Give visitors and crew a separate guest Wi-Fi in the office and production office"
+        },
+        {
+          "id": "network-devices",
+          "text": "Keep cameras, smart TVs and other connected devices off the network you work on"
+        }
+      ],
+      "ask": [
+        "Is our guest network really separate from our systems?",
+        "How do we connect safely from a location or from home?"
+      ]
+    },
+    {
+      "id": "plan",
+      "title": "Have a plan for when it goes wrong",
+      "why": "In an incident you need to act fast. Agreements made beforehand help you limit the damage and get back to work.",
+      "do": [
+        {
+          "id": "plan-who",
+          "text": "Write down who decides, who you call for help and how to reach them"
+        },
+        {
+          "id": "plan-inform",
+          "text": "Agree who informs crew, clients and partners, and when a data breach must be reported"
+        },
+        {
+          "id": "plan-continue",
+          "text": "Agree how the production keeps going for a few days without its usual systems"
+        },
+        {
+          "id": "plan-practise",
+          "text": "Walk through the plan once a year and update it"
+        }
+      ],
+      "ask": [
+        "Who helps us investigate and fix an incident, and how do we reach them?",
+        "How do we restore our systems and data, and have we tested it?"
+      ]
+    }
+  ]
+}

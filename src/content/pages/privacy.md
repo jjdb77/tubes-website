@@ -165,6 +165,8 @@ sections:
 
       The [Budget Builder](/tools/budget-builder/) and the [Budget Compare](/tools/budget-compare/) tool run in your own browser. The budget you build, the versions you save and the files you load stay on your device; they are not sent to us. Clearing your browser data removes them.
 
+      The [Cyber Security Checklist](/tools/cyber-security-checklist/) works the same way. What you tick off and the names and dates you fill in are kept in your browser only.
+
       The Budget Builder has a feedback button. What you type there, with the email address you optionally add, is stored with our contact messages and used only to follow up on your feedback.
 
       The Budget Builder can also be switched to saving versions in an account (email address and password). That option is currently switched off. If we switch it on, this notice will describe what such an account stores before it is used.

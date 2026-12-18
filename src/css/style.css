@@ -3381,6 +3381,57 @@ a.feed-link::after { content: ""; position: absolute; inset: 0; }
   .bb-print tbody { break-inside: avoid; }
 }
 
+/* ---------- Gratis tools: Cyber security checklist (/tools/cyber-security-checklist/) ----------
+   Klassen cc-*; stappen uit src/_data/cyberChecklist.json, logica in js/cyber-checklist.js. */
+.cc-tool .container { max-width: 980px; }
+.cc-bar { position: sticky; top: 76px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 14px 20px; margin-bottom: 28px; }
+.cc-progress { margin: 0; color: var(--ink); white-space: nowrap; }
+.cc-meter { flex: 1 1 160px; height: 8px; background: var(--divider); border-radius: 99px; overflow: hidden; }
+.cc-meter span { display: block; height: 100%; width: 0; background: var(--action); border-radius: 99px; transition: width 0.3s ease; }
+.cc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cc-actions .button { padding: 8px 14px; font-size: 0.88rem; }
+.cc-clear { background: none; border: 0; color: var(--muted); font: inherit; font-size: 0.88rem; cursor: pointer; padding: 8px 4px; }
+.cc-clear:hover { color: var(--ink); text-decoration: underline; }
+.cc-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; counter-reset: none; }
+.cc-step { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 24px 26px; scroll-margin-top: 190px; }
+.cc-step.is-done { border-color: var(--action); }
+.cc-step-head { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: start; }
+.cc-num { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--status-blue-bg); color: var(--status-blue-ink); font-weight: 800; }
+.cc-step.is-done .cc-num { background: var(--action-soft); color: var(--action-soft-ink); }
+.cc-step h2 { font-size: 1.2rem; margin: 4px 0 6px; }
+.cc-why { margin: 0; color: var(--ink-soft); }
+.cc-count { font-size: 0.85rem; color: var(--muted); white-space: nowrap; padding-top: 8px; }
+.cc-cols { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; margin: 20px 0 0 52px; }
+.cc-cols h3 { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.cc-items, .cc-ask { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cc-items label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; color: var(--ink); }
+.cc-items input { width: 18px; height: 18px; margin: 3px 0 0; flex: none; accent-color: var(--action); }
+.cc-items input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(0,0,0,0.25); }
+.cc-ask { background: var(--bg); border-radius: var(--radius-wash); padding: 12px 14px; }
+.cc-ask li { color: var(--ink-soft); font-size: 0.95rem; }
+.cc-owner { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 18px 0 0 52px; padding-top: 16px; border-top: 1px solid var(--divider); }
+.cc-owner label { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; color: var(--ink-soft); }
+.cc-owner input { font: inherit; font-size: 0.92rem; color: var(--ink); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; background: var(--surface); }
+.cc-owner input[type="text"] { width: 220px; }
+.cc-note { margin: 24px 0 0; color: var(--muted); font-size: 0.9rem; }
+@media (max-width: 760px) {
+  .cc-bar { position: static; }
+  .cc-step { padding: 20px 18px; }
+  .cc-step-head { grid-template-columns: auto 1fr; }
+  .cc-count { grid-column: 2; padding-top: 0; }
+  .cc-cols { grid-template-columns: 1fr; margin-left: 0; }
+  .cc-owner { margin-left: 0; }
+  .cc-owner label { flex: 1 1 100%; justify-content: space-between; }
+  .cc-owner input[type="text"] { width: auto; flex: 1; }
+}
+@media print {
+  .site-header, .site-footer, .section-hero, .cc-actions, .cc-meter, .section.theme-white, .section-cta, .skip-link, .explore-footer, .guide-promo { display: none !important; }
+  .cc-bar { position: static; box-shadow: none; border: 0; padding: 0; margin-bottom: 12px; }
+  .cc-step { break-inside: avoid; padding: 12px 0; border: 0; border-bottom: 1px solid #ccc; border-radius: 0; }
+  .cc-cols, .cc-owner { margin-left: 0; }
+  .cc-ask { background: none; padding: 0; }
+}
+
 /* ---------- Bedrijvengids: pagina per bedrijf, land, type en stad ---------- */
 .company-inner { max-width: 820px; }
 /* Reclameblok voor Tubes (partials/company-promo.njk): rechts naast de tekst,

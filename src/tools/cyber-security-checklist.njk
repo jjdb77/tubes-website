@@ -1,0 +1,115 @@
+---
+layout: layout.njk
+title: Cyber Security Checklist for Production Companies
+seo_title: "Cyber Security Checklist for Film & TV Production Companies | Tubes"
+description: "Free cyber security checklist for film and TV production companies: ten steps, from secure logins and freelancer access to backups, invoice fraud and an incident plan. Tick off what is done, note who does the rest. Runs in your browser."
+permalink: /tools/cyber-security-checklist/
+# Alles gebeurt in de browser: de vinkjes staan in localStorage en de export
+# wordt in de browser gemaakt. server.js zet op /tools/* een CSP die elke
+# uitgaande verbinding blokkeert (zie "Gratis tools" in CLAUDE.md).
+browser_only: true
+sections:
+  - type: hero
+    kicker: Free cyber security checklist
+    title: Cyber security for *production companies*
+    text: |
+      No single measure keeps you completely safe. What helps is preventing what you can and being ready for what you cannot. You do not need an IT department for that, and you do not have to do everything at once. Start with logins, access, updates and backups.
+
+      Ten steps, each with what to do yourself and what to ask your IT provider. Tick off what is done and note who picks up the rest, and by when. Your answers stay in this browser.
+    promo:
+      heading: Budgeting, planning and cost control in one platform
+      text: "One workspace for budget, schedule, purchase orders and actual costs, with approvals and reporting on top and a direct link to Xero."
+      chips:
+        - { label: Budget, tone: blue }
+        - { label: Plan, tone: amber }
+        - { label: Produce, tone: teal }
+      price: From € 49 per month
+      button:
+        label: Request a Demo
+        url: /contact/
+      link:
+        label: More about Tubes
+        url: /
+---
+{#- Gratis tool "Cyber security checklist". De stappen staan in
+    src/_data/cyberChecklist.json (eigen tekst, losjes gebaseerd op een
+    brochure van ABN AMRO; de bank wordt bewust niet genoemd). De id's van de
+    punten zijn de sleutels in localStorage: niet hernoemen. Logica in
+    js/cyber-checklist.js, opmaak onder "Gratis tools: Cyber security
+    checklist" in style.css (klassen cc-*). Geen netwerkverkeer. -#}
+<section class="section theme-light cc-tool" data-cc>
+  <div class="container">
+    <div class="cc-bar">
+      <p class="cc-progress"><strong data-cc-done>0</strong> of <span data-cc-total></span> done</p>
+      <div class="cc-meter" aria-hidden="true"><span data-cc-meter></span></div>
+      <div class="cc-actions">
+        <button type="button" class="button button-secondary" data-cc-csv>Download as CSV</button>
+        <button type="button" class="button button-secondary" data-cc-print>Print or save as PDF</button>
+        <button type="button" class="cc-clear" data-cc-clear>Clear all</button>
+      </div>
+    </div>
+
+    <ol class="cc-steps">
+    {%- for step in cyberChecklist.steps %}
+      <li class="cc-step" id="{{ step.id }}" data-cc-step="{{ step.id }}">
+        <div class="cc-step-head">
+          <span class="cc-num">{{ loop.index }}</span>
+          <div>
+            <h2>{{ step.title }}</h2>
+            <p class="cc-why">{{ step.why }}</p>
+          </div>
+          <span class="cc-count" data-cc-count></span>
+        </div>
+        <div class="cc-cols">
+          <div>
+            <h3>Do yourself</h3>
+            <ul class="cc-items">
+            {%- for item in step.do %}
+              <li><label><input type="checkbox" data-cc-item="{{ item.id }}"> <span>{{ item.text }}</span></label></li>
+            {%- endfor %}
+            </ul>
+          </div>
+          <div>
+            <h3>Ask your IT provider</h3>
+            <ul class="cc-ask">
+            {%- for q in step.ask %}
+              <li>{{ q }}</li>
+            {%- endfor %}
+            </ul>
+          </div>
+        </div>
+        <div class="cc-owner">
+          <label>Who picks up the rest <input type="text" data-cc-field="{{ step.id }}-who" autocomplete="off" placeholder="Name or company"></label>
+          <label>By when <input type="date" data-cc-field="{{ step.id }}-when"></label>
+        </div>
+      </li>
+    {%- endfor %}
+    </ol>
+    <p class="cc-note">Review the list a few times a year, and whenever your team, your suppliers or your systems change. This checklist is general guidance, not advice for your specific situation.</p>
+  </div>
+</section>
+
+{%- set section = {
+  theme: "white",
+  heading: "Questions about this checklist",
+  items: [
+    { question: "Where are my answers stored?",
+      answer: "Only in this browser, on this device. Nothing is sent to Tubes or anyone else: the server tells the browser to block every outgoing connection from this page. Use Download as CSV or Print to keep a copy or share it with your IT provider." },
+    { question: "Is this enough to be secure?",
+      answer: "No checklist makes you fully secure. These ten steps cover the basics most production companies can arrange themselves or with their IT provider. Whether you need more depends on your risks: the data you hold, your clients and the law that applies to you." },
+    { question: "Why is invoice fraud on a security list?",
+      answer: "Because it is one of the most common ways productions lose money. A supplier's or crew member's bank details change by email, the invoice looks real, and the payment goes to someone else. Checking through a second channel stops most of it." },
+    { question: "Does the NIS2 law apply to my production company?",
+      answer: "Most small production companies fall outside it, but it depends on your size, your sector and your clients. Check with your national cyber security authority or an adviser." }
+  ]
+} -%}
+{% include "partials/sections/faq.njk" %}
+
+{%- set section = {
+  title: "Approve every invoice before it is paid",
+  text: "In Tubes, invoices are checked and approved per production before they go to your accounting system, so the right people have looked at it before money leaves the account.",
+  button: { label: "Request a Demo", url: "/contact/" }
+} -%}
+{% include "partials/sections/cta.njk" %}
+
+<script src="{{ assets.cyberChecklist }}" defer></script>
