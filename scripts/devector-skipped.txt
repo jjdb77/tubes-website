@@ -115,3 +115,93 @@ film-tv/2026-10-28/npo-eurovisie-2027  # songfestival
 2026-10-27/egypte-mada-masr  # persvrijheid
 2026-10-27/attalah-vrij-na-boete  # persvrijheid
 2026-10-27/walter-koenig-overleden  # overlijden
+
+# 2026-12-19, bijgewerkt vanuit een lokale sessie (cloudroutine kan niet pushen)
+film-tv/2026-12-18/saksen-anhalt-mediaverdragen  # Duitse omroeppolitiek
+2026-12-18/npo-jeugdjournaal-npo2  # Nederlandse omroepzaken
+2026-12-18/npo-verandert-zenders  # Nederlandse omroepzaken
+2026-12-18/rob-trip-afscheid  # presentatorwissel
+2026-12-17/kimmel-contract-abc  # presentatorcontract
+2026-12-16/ongehoord-nederland-uit-bestel  # Nederlandse omroeppolitiek
+2026-12-16/saksen-anhalt-mediawetten  # Duitse omroeppolitiek
+2026-12-16/bbc-heffing-voor-elk-huishouden  # dubbel met bbc-nationale-mediabijdrage
+2026-12-16/eurovisie-fans-zorgen-toekomst  # songfestival
+2026-12-15/duitsland-afd-omroep  # Duitse omroeppolitiek
+2026-12-14/ombudsman-on-hitlerfragment  # Nederlandse omroeppolitiek
+2026-12-14/talkshow-van-roosmalen-groenteman-rtl  # talkshow
+2026-12-13/matthijs-van-nieuwkerk-terug-op-buis  # presentator
+2026-12-13/oekrainse-filmdagen-straatsburg  # klein evenement
+2026-12-12/afd-wil-duitse-publieke-omroep-verlaten  # Duitse omroeppolitiek
+film-tv/2026-12-11/ofcom-leeftijdscontrole  # sociale media
+2026-12-11/paspoortlek-cyberrisico  # geen filmnieuws
+2026-12-11/netflix-wk-rechten-vs  # dubbel met 18-12
+2026-12-11/gta-vi-game-awards  # games
+2026-12-10/kijkonderzoek-vooruitkijken  # dubbel met nmo-vooruitkijken
+2026-12-10/roldugin-veroordeeld-rusland  # persvrijheid
+2026-12-10/brazilie-streamingwet-landeneditie  # dubbel
+2026-12-10/rsf-journalisten-2026  # persvrijheid
+2026-12-09/minder-journalisten-gedood-maar-persvrijheid-bedreigd  # persvrijheid
+2026-12-09/afd-omroepverdragen  # Duitse omroeppolitiek
+2026-12-09/jeroen-overbeek-overleden  # overlijden
+2026-12-09/ongehoord-nederland-menger  # Nederlandse omroeppolitiek
+2026-12-08/extra-globo-stopt  # krant
+2026-12-07/naza-gratis-online  # politiek beladen
+2026-12-06/kassa-stopt-na-37-jaar  # Nederlandse omroepzaken
+2026-12-06/youtube-roddelpraat-verwijderingen  # roddel
+film-tv/2026-12-05/januari-uitgestelde-rekeningen  # opinie of analyse (vakblad)
+film-tv/2026-12-05/gratis-kijker-bestaat-niet  # opinie of analyse (vakblad)
+film-tv/2026-12-05/van-proefopstelling-naar-media-infrastructuur  # opinie of analyse (vakblad)
+film-tv/2026-12-05/publieke-omroep-distributievraagstuk  # opinie of analyse (vakblad)
+film-tv/2026-12-05/wat-is-een-investeringsverplichting  # opinie of analyse (vakblad)
+film-tv/2026-12-05/wat-staat-er-werkelijk-in-de-247-miljard  # opinie of analyse (vakblad)
+film-tv/2026-12-05/van-streamergroei-naar-productiediscipline  # opinie of analyse (vakblad)
+film-tv/2026-12-05/de-rekening-van-bereik  # opinie of analyse (vakblad)
+2026-12-05/kassa-stopt-na-37-jaar  # Nederlandse omroepzaken
+2026-12-05/trump-john-wayne-bos  # politiek
+2026-12-04/npo-reorganisatie-bezuinigingen  # Nederlandse omroepzaken
+2026-12-03/druk-op-oekraiense-media  # persvrijheid
+2026-12-03/pride-prejudice-netflix  # releasebericht
+2026-12-02/rob-trip-pensioen  # presentatorwissel
+2026-12-02/channel4-huw-edwards  # persoonlijke zaak
+2026-12-02/omroepen-zonder-ledenminimum  # Nederlandse omroepzaken
+2026-12-02/bbc-onafhankelijke-review-gaza  # omroeppolitiek
+2026-12-01/oxford-slopaganda  # geen filmnieuws
+2026-12-01/npo-dagelijkse-programmas  # Nederlandse omroepzaken
+2026-12-01/npo-manager-vertrekt  # Nederlandse omroepzaken
+2026-12-01/wsj-trump-proceskosten  # krant
+2026-12-01/michael-caine-overleden  # overlijden
+2026-11-30/netflix-david-boete  # rechtszaak
+2026-11-29/talpa-coldeweijer-pauze  # roddel
+2026-11-27/podcastreclame-q3-2026  # audio
+2026-11-27/napleiten-pro-forma-naar-podimo  # audio
+2026-11-27/afp-cyberaanval  # persbureau
+2026-11-26/bbc-beroep-trump-rechtszaak  # rechtszaak
+2026-11-26/bbc-onderzoek-antisemitisme  # omroeppolitiek
+2026-11-25/lufthansa-inflight-advertising  # reclame, geen filmnieuws
+2026-11-25/nytimes-photoshop-2027  # krant
+2026-11-25/nos-jaaroverzicht-stopt  # Nederlandse omroepzaken
+2026-11-24/gta-vi-playstation-record  # games
+2026-11-24/npo-zenders-veranderen  # Nederlandse omroepzaken
+2026-11-24/remarque-hoofdredacteur-ad  # krant
+2026-11-23/peter-fluck-overleden  # overlijden
+2026-11-23/avengers-doomsday-trailer  # trailer
+2026-11-22/tijn-sadee-overleden  # overlijden
+2026-11-22/turkije-protesten-persvrijheid  # persvrijheid
+2026-11-21/kate-heal-documentaire  # release
+2026-11-21/skyshowtime-stopt-nederland  # dubbel met skyshowtime-sluit-2027
+film-tv/2026-11-20/arcom-influencers-pluralisme  # sociale media en politiek
+2026-11-20/neonazi-files-mediareacties  # politiek
+2026-11-20/depardieu-nieuw-onderzoek  # rechtszaak tegen persoon
+2026-11-20/gta-vi-recordlancering  # games
+film-tv/2026-11-18/den-haag-lokale-omroep  # lokale omroep
+2026-11-18/dazn-pre-verhogingen-ongeldig  # dubbel met het vakbladstuk
+2026-11-18/cees-den-daas-overleden  # overlijden
+film-tv/2026-11-17/cnc-fonds-beeldeducatie  # onderwijs, klein
+2026-11-17/turkije-raid-oppositieomroep  # persvrijheid
+film-tv/2026-11-16/tsjechie-publieke-omroep-protest  # politiek
+2026-11-16/depardieu-beroep-ingetrokken  # rechtszaak tegen persoon
+2026-11-15/sinterklaas-gijs-naber  # roddel
+2026-11-15/praag-protest-publieke-media  # politiek
+2026-11-14/walliams-politieonderzoek  # rechtszaak tegen persoon
+2026-11-13/vader-lightsaber-veilingrecord  # veiling
+2026-12-03/braziliaanse-piraterijactie  # regionale piraterijactie

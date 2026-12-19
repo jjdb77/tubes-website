@@ -1,0 +1,23 @@
+---
+title: "Equity and Pact agree on AI protections"
+date: 2026-11-18
+topic: "Rights & AI"
+summary: "The UK actors' union and the producers' association reach a new deal on pay, contracts and the use of AI."
+headline: "Equity and Pact reach agreement on AI protections"
+standfirst: "The British actors’ union and producers’ organisation have reached a new agreement on pay, contracts and the use of AI."
+perspectives: {"facts":["Equity and Pact have reached an agreement.","The agreement covers, among other things, pay, contracts, self-tapes and AI protection.","The full contract text is not publicly accessible."],"views":[{"name":"Left","arguments:":"Collective agreements are needed to give performers control, consent and compensation when their work is used by AI.","values:":"Workers’ power, collective bargaining and protection against unequal power.","consequences:":"Stronger protection could make productions more expensive and administratively burdensome, but reduces the risk of exploitation."},{"name":"Centre","arguments:":"A sector agreement provides rules that can be implemented more quickly than waiting for legislation, provided the provisions are clear and enforceable.","values:":"Legal certainty, practicality and institutional agreements.","consequences:":"Producers gain a common framework, but will have to work out the contractual implications for international productions."},{"name":"Right","arguments:":"The arrangements should leave room for innovation and prevent fixed rules from excluding smaller producers or new production methods.","values:":"Entrepreneurship, freedom of contract and competitiveness.","consequences:":"Overly strict conditions could increase costs or push productions to other markets."}],"disclaimer":""}
+factcheck: {"verdict":"Approved","summary":"The main claims have been confirmed by Equity and an independent trade publication. The text explicitly states which details are not yet public.","claims":[{"status":"Confirmed","text":"Equity and Pact have reached an agreement on pay and employment conditions.","note":"Equity refers to a negotiated agreement on pay and conditions.","url":""},{"status":"Confirmed","text":"The agreement includes AI protection for performers.","note":"Equity lists AI protections as part of the offer.","url":""},{"status":"Confirmed","text":"The full offer is restricted to members.","note":"The Equity page directs readers to material requiring a member login for the full offer.","url":""}]}
+sources: [{"name":"Equity PACT: Demand Better in Film & TV Working Conditions","publisher":"Equity","url":"https://www.equity.org.uk/campaigns-policy/pact-demand-better-in-film-and-tv"},{"name":"UK’s Equity secures landmark AI protections deal with Pact","publisher":"Screen Daily","url":"https://www.screendaily.com/news/uks-equity-secures-landmark-ai-protections-deal-with-pact/5222462.article"}]
+via: "https://www.devector.nl/bladen/film-tv/en/2026-11-18/equity-pact-ai-bescherming.html"
+---
+According to Equity, the union and the Producers Alliance for Cinema and Television (Pact) have agreed new employment terms for featured artists and stunt professionals in British film and television production. Equity says the agreement also includes provisions protecting against the unauthorised use of performances, voices and likenesses by AI.
+
+The agreement follows multi-year negotiations between Equity and Pact. The union says members have secured, among other things, higher fees, new rules for self-tapes and protection against the use of AI. Equity also cites improvements for hair and make-up on set.
+
+The precise text of the offer is not publicly accessible to non-members. Equity does say that it concerns an agreement on pay and conditions for featured artists and stunt performers and coordinators. The union has opened a membership ballot on the proposal.
+
+AI protection is part of the agreement. Equity says the new arrangements provide collective protection against the use of digital replicas and other forms of AI application without appropriate consent. Which consent or compensation mechanisms will be mandatory in each contract is not yet publicly known.
+
+For producers, the agreement means that AI-related provisions will become part of the employment terms for the performer categories concerned. This could affect scanning on set, training models with visual or audio material, and reusing performances in new productions.
+
+It is not yet clear whether the agreement will also affect contracts and productions outside the Pact-Equity regime. It is also not yet known exactly when the new provisions will take effect or how the membership ballot will conclude. The practical implications for international co-productions are likewise unclear.

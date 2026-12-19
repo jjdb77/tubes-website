@@ -1,0 +1,26 @@
+---
+title: "Tubi and Kickstarter launch a creators' fund"
+date: 2026-11-21
+topic: "Business"
+summary: "$250,000 for creator-led films and series, linking crowdfunding with distribution on the free streamer."
+headline: "Tubi and Kickstarter put $250,000 into creators’ fund"
+standfirst: "The new fund links crowdfunding, promotion and distribution to creator-led films and series for an ad-supported streamer."
+factcheck: {"verdict":"Approved","summary":"The announcement and the $250,000 figure were checked against Tubi and Kickstarter’s primary sources. The text identifies the user figure as a company claim and flags the missing contractual information as uncertain.","claims":[{"status":"Confirmed","text":"Tubi and Kickstarter announced the Fandom Fund on 13 November 2026.","note":"The date and announcement appear in Tubi’s materials.","url":""},{"status":"Confirmed","text":"Tubi is making $250,000 available.","note":"Tubi cites this amount in its announcement.","url":""},{"status":"Confirmed","text":"Tubi cites 110 million monthly active users.","note":"The figure appears in the company statement and is identified as a company claim.","url":""},{"status":"Confirmed","text":"The public announcement does not disclose all terms concerning rights and exclusivity.","note":"The announced pages describe the programme but do not provide full contractual terms.","url":""}]}
+sources: [{"name":"Tubi and Kickstarter launch the Fandom Fund to support the next generation of storytellers","publisher":"Tubi","url":"https://corporate.tubitv.com/press/tubi-and-kickstarter-launch-the-fandom-fund-to-support-the-next-generation-of-storytellers/"},{"name":"The Fandom Fund from Tubi and Kickstarter","publisher":"Kickstarter","url":"https://launch.kickstarter.com/tubi-fandom-fund"},{"name":"Your Next Fandom Obsession Could Start Here as Tubi and Kickstarter Launch the Fandom Fund","publisher":"Tubi","url":"https://tubitv.com/the-t/articles/your-next-fandom-obsession-could-start-here"}]
+via: "https://www.devector.nl/bladen/film-tv/en/2026-11-21/tubi-kickstarter-fandom-fund.html"
+---
+Tubi and Kickstarter announced a $250,000 fund for independent digital creators on 13 November. Selected projects will receive funding, promotion and access to Tubi’s audience, with premieres on the streaming service from 2027.
+
+The Fandom Fund is intended for creators who have already built an online audience and want to expand their idea into a longer film or series. Tubi is making $250,000 available, according to the announcement. The partners say Kickstarter is bringing its crowdfunding infrastructure and creator community, while Tubi is adding production support, promotion and distribution.
+
+The partnership is commercially interesting because it links different stages of a project. An online audience serves as initial evidence of interest, Kickstarter as a financing and community layer, and Tubi as a distribution platform. That is a different route from the traditional sequence in which a producer first persuades a broadcaster, streamer or distributor with a script, package and budget.
+
+Tubi says it offers access to 110 million monthly active users. That figure is a company claim and describes the platform’s total audience, not the expected reach of each supported project. The distinction matters to creators: distribution on a major platform brings visibility, but does not guarantee viewing volume, revenue or a follow-up commission.
+
+The partners stress that the scheme should preserve creators’ creative voice and ownership. However, the public announcement does not disclose all contractual terms. The precise division of rights, exclusivity, revenues, territories and any obligations relating to crowdfunding will be particularly important in determining the value of the offer. The presence of a streamer in the chain therefore does not automatically mean that creators retain the same negotiating position as they would with fully independent distribution.
+
+For the European sector, the model is primarily relevant as a signal from the creator economy. Tubi is an American, ad-supported service; the fund has not been announced as a European financing instrument, and the announcement gives no European eligibility conditions. Nevertheless, it touches on a broader development: platforms are seeking formats and creators outside the traditional development chain, while online communities are increasingly being used as market validation.
+
+The commercial significance therefore lies less in the amount itself than in the combination of selection, audience and rights. $250,000 is small compared with the cost of many international series, but for digital creators it could finance a development step that otherwise would not be taken. The risk is that success will be measured mainly by platform reach and fandom, while cultural value, working conditions and long-term rights remain less visible.
+
+For producers, the fund is an experiment to watch. It shows how an ad-funded streamer is not only buying existing catalogues, but is also trying to work directly with creators who have already found their audience outside television. Whether that leads to sustainable careers or mainly to a cheap supply of exclusive content will depend on the contracts and on what happens after the first release.

@@ -1,0 +1,27 @@
+---
+title: "Germany makes streamers invest in film"
+date: 2026-12-17
+topic: "Streaming"
+summary: "Parliament passes a scheme that obliges streaming services to invest in German and European productions."
+headline: "Germany requires streaming services to invest in films"
+standfirst: "Parliament approved a scheme intended to increase investment in German and European productions."
+photo: {"src":"","alt":"Deutscher Bundestag","caption":"Deutscher Bundestag","credit":"Steffen Prößdorf","credit_url":"https://commons.wikimedia.org/wiki/File:2020-02-13_Deutscher_Bundestag_IMG_3440_by_Stepro.jpg","license":"CC BY-SA 4.0","license_url":"https://creativecommons.org/licenses/by-sa/4.0"}
+perspectives: {"facts":["The Bundestag has adopted an investment obligation for certain video services.","The scheme targets German and European film and series productions."],"views":[{"name":"Left","arguments":"Large platforms earn money from the European market and should therefore make a structural contribution to local culture, jobs and diversity.","values":"Public cultural value, employment security and European autonomy.","consequences":"More funding could support productions and creators, but may increase costs for viewers."},{"name":"Centre","arguments":"An obligation can work if it is implemented proportionately, transparently and in accordance with European rules.","values":"A balance between cultural policy, market forces and legal certainty.","consequences":"Clear implementing rules could encourage investment without driving services out of the market."},{"name":"Right","arguments":"The state should be cautious about prescribing business investments; demand and quality are better determinants of which productions are viable.","values":"Entrepreneurship, freedom of choice and limited regulation.","consequences":"An obligation could reduce choice and innovation if platforms can no longer bear the costs or risks."}],"disclaimer":"The perspectives describe how these political currents typically approach the subject; the newsroom takes no position on which perspective is right."}
+factcheck: {"verdict":"Approved","summary":"The law and the providers concerned were confirmed by the Bundestag and Bitkom. Claims about future market and viewer effects have been presented as possible consequences.","claims":[{"status":"confirmed","text":"The Bundestag adopted an investment obligation for streaming services.","note":"Confirmed by the official parliamentary publication.","url":"https://www.bundestag.de/presse/hib/kurzmeldungen-1245912"},{"status":"confirmed","text":"The scheme also applies to broadcasters with their own video-on-demand offering.","note":"Stated in the Bundestag publication.","url":"https://www.bundestag.de/presse/hib/kurzmeldungen-1245912"},{"status":"confirmed","text":"Bitkom warns of consequences for providers.","note":"Confirmed in the industry statement.","url":"https://www.bitkom.org/Presse/Presseinformation/Bitkom-zu-Investitionsverpflichtungen-fuer-Streaming-Anbieter"}]}
+editor_note: "Parliamentary approval has been confirmed. The precise revenue thresholds, percentages and implementing rules were not fully detailed in the sources consulted."
+sources: [{"name":"Investitionsverpflichtung für Streamingdienste soll kommen","publisher":"Deutscher Bundestag","url":"https://www.bundestag.de/presse/hib/kurzmeldungen-1245912"},{"name":"Bundestag passes investment obligation for streaming providers","publisher":"Bitkom","url":"https://www.bitkom.org/Presse/Presseinformation/Bitkom-zu-Investitionsverpflichtungen-fuer-Streaming-Anbieter"}]
+via: "https://www.devector.nl/en/edition/2026-12-17/duitsland-streaming-investeren.html"
+---
+The German Bundestag has passed a law requiring streaming services and broadcasters with their own video-on-demand offering to invest part of their revenue in European and German film and series productions. The measure is intended to strengthen the national audiovisual sector.
+
+The scheme applies to streaming services and to private and public television broadcasters offering their own video-on-demand service in Germany. The impact on each provider will depend, among other things, on how the investment obligation is calculated.
+
+The government presents the measure as a way to provide structural funding for the production of European and German films and series. In doing so, Germany is joining a broader European debate about the contribution large video platforms should make to the cultural sector in which they operate.
+
+The industry association Bitkom acknowledges that services already invest substantially in German and European productions, but warns that an additional obligation could affect their business models. For providers, it may make a difference whether investments have to be made directly in productions or through a levy.
+
+The German scheme could affect producers, broadcasters and streaming platforms operating in several European countries. They may face different national rules on investment quotas, reporting and cultural criteria.
+
+Supporters expect more work for German producers and a wider range of local stories. One possible risk is that providers pass on costs, release fewer titles in Germany or move productions to countries with more favourable rules.
+
+The law need not immediately change the offering available to Dutch viewers. It could, however, become relevant to European co-productions involving Dutch producers, actors or distributors. The further implementation will determine the scale of that effect.
