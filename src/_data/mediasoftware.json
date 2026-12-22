@@ -197,6 +197,28 @@
       "photo": null
     },
     {
+      "id": "blackraw-studio",
+      "name": "BlackRAW Studio",
+      "vendor": "TRISIMIO SL",
+      "vendor_country": "Spain",
+      "category": "Post-production & VFX",
+      "summary": "iPhone and iPad app that opens Blackmagic RAW and Apple ProRes RAW footage, as well as ProRes, H.264 and HEVC, for colour correction and trimming. A camera assistant can use it to check a take on set before leaving. New software from a small Madrid company.",
+      "for_whom": "camera crews, editors and filmmakers working with RAW footage on iPhone or iPad",
+      "pricing_model": "Free download; export requires Pro, with plans shown in the app (published)",
+      "deployment": "Desktop",
+      "platforms": "iPhone, iPad",
+      "integrations": "Blackmagic RAW, Apple ProRes RAW, LUT import and .cube export",
+      "founded": null,
+      "official_url": "https://blackraw.app/",
+      "source_urls": [
+        "https://blackraw.app/",
+        "https://blackrawvisor.com/terms",
+   "https://blackrawvisor.com/privacy"
+      ],
+      "logo": null,
+      "photo": null
+    },
+    {
       "id": "blender",
       "name": "Blender",
       "vendor": "Blender Foundation",

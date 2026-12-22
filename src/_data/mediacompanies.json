@@ -7703,6 +7703,28 @@
    "guide_url": "/compare-film-tv-locations/#loc-lt-lithuanian-film-studio"
   },
   {
+   "id": "lt-pete-and-wolf",
+   "name": "Pete & Wolf",
+   "city": "Vilnius",
+   "country": "Lithuania",
+   "lat": 54.6929,
+   "lng": 25.269,
+   "type": "Post-production",
+   "specialism": "Sound post & dubbing",
+   "summary": "Vilnius music studio that writes original music and sound design for commercials, and creates sonic branding such as sonic logos, branded music and a branded voice.",
+   "services": "Original music, sound design, sonic branding (sonic logos, branded music, branded voice)",
+   "credits": "Telia Christmas '24, IKEA, Vinted, Swedbank, Yamaha",
+   "facilities": null,
+   "group": null,
+   "founded": null,
+   "official_url": "https://peteandwolf.com/",
+   "source_urls": [
+    "https://peteandwolf.com/advertising",
+    "https://peteandwolf.com/cases/sonic-id"
+   ],
+   "photo": null
+  },
+  {
    "id": "lt-studio-nominum",
    "name": "Studio Nominum",
    "city": "Vilnius",
@@ -10207,6 +10229,27 @@
    "official_url": "https://platige.com/",
    "source_urls": [
     "https://platige.com/"
+   ],
+   "photo": null
+  },
+  {
+   "id": "pl-soundprove",
+   "name": "SoundProve",
+   "city": "Kraków",
+   "country": "Poland",
+   "lat": 50.0829,
+   "lng": 20.0661,
+   "type": "Post-production",
+   "specialism": "Sound post & dubbing",
+   "summary": "Independent Kraków studio for audio post-production and voice-over recording, working on film, television, streaming and advertising, with mixes up to Dolby Atmos Home Entertainment.",
+   "services": "Dialogue editing and ADR, sound design, Foley and atmospheres, stereo, 5.1, 7.1 and Dolby Atmos mixing, voice casting and voice-over recording, on-set sound",
+   "credits": "ERGO Hestia: Triathlonista and Sztuka powrotu (2024), Tymbark: Drink Juice Every Day (2026), Palma TV commercial, FLOROVIT: Lawn Master Tactics",
+   "facilities": null,
+   "group": null,
+   "founded": null,
+   "official_url": "https://soundprove.com/en/",
+   "source_urls": [
+    "https://soundprove.com/en/audio-post-production/"
    ],
    "photo": null
   },
