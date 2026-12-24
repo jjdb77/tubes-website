@@ -3759,6 +3759,8 @@ a.feed-link::after { content: ""; position: absolute; inset: 0; }
 .ac-video-book { border-top: 1px solid var(--divider); padding: 14px 0 4px; }
 .ac-video-book summary { cursor: pointer; font-weight: 800; color: var(--ink); font-size: 1.05rem; }
 .ac-video-book summary span { color: var(--muted); font-weight: 600; font-size: 0.85rem; margin-left: 6px; }
-.ac-video-grid { list-style: none; padding: 0; margin: 16px 0 8px; display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+/* Met video's in beeld mag de kolom breder: twee video's naast elkaar, elk ruim 480 px. */
+.ac-narrow:has(.ac-videos) { max-width: 1120px; }
+.ac-video-grid { list-style: none; padding: 0; margin: 16px 0 8px; display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
 .ac-video-grid video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #1F2125; border-radius: var(--radius-wash); }
 .ac-video-grid p { margin: 8px 2px 0; font-size: 0.92rem; color: var(--ink-soft); }
