@@ -23,7 +23,9 @@ function start(opts) {
   const router = createAcademy({
     dataDir, secret: "x".repeat(32), adminToken: ADMIN, notifyEmail: "owner@example.com",
     sendMail: async (to, subject, html) => { mails.push({ to, subject, html }); return true; },
-    log: { error() {} }, limits: { code: 100, verify: 100 }, maxUpload: 64 * 1024, ...opts,
+    log: { error() {} }, limits: { code: 100, verify: 100 }, maxUpload: 64 * 1024,
+    videoBooks: [{ id: "test-book", title: "Test book", videos: [{ file: "test-book--intro.mp4", title: "Intro <b>" }, { file: "test-book--later.mp4", title: "Not uploaded" }] }],
+    ...opts,
   });
   app.use(router);
   return new Promise((resolve) => {
@@ -349,6 +351,84 @@ await t("delete: bestand en regel weg", async () => {
   assert.ok(!fs.existsSync(path.join(dataDir, "academy", "files", "tubes-basics-audio.zip")));
   assert.equal((await admin("/api/academy/admin/files/tubes-basics-audio.zip", { method: "DELETE" })).status, 404);
   assert.equal((await admin("/api/academy/admin/files/..%2Fusers.json", { method: "DELETE" })).status, 400);
+});
+
+await t("toegangscode: maken via beheer, inloggen zonder e-mail, alleen de video's", async () => {
+  const video = crypto.randomBytes(2048);
+  let res = await upload({ name: "test-book--intro.mp4", kind: "video" }, video);
+  assert.equal(res.status, 200);
+  // Een video hoort niet bij een boek en krijgt geen andere extensie.
+  assert.equal((await upload({ name: "test-book--intro.mp4", kind: "video", bookId: "test-book" }, video)).status, 400);
+  assert.equal((await upload({ name: "intro.mp4", kind: "book", bookId: "test-book" }, video)).status, 400);
+  assert.equal((await upload({ name: "intro.zip", kind: "video" }, video)).status, 400);
+
+  // Zonder sessie: geen video, en niet in de catalogus of de downloads.
+  res = await fetch(base + "/academy/videos/test-book--intro.mp4", { redirect: "manual" });
+  assert.equal(res.status, 302);
+
+  res = await adminPost("/api/academy/admin/codes", { label: "TEST 24-12", days: 30 });
+  assert.equal(res.status, 200);
+  const made = await res.json();
+  assert.match(made.code, /^[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/);
+  assert.equal(made.entry.hash, undefined);
+  // Alleen de hash staat op schijf.
+  const stored = fs.readFileSync(path.join(dataDir, "academy", "access-codes.json"), "utf8");
+  assert.ok(!stored.includes(made.code) && !stored.includes(made.code.replace(/-/g, "")));
+  assert.equal((await adminPost("/api/academy/admin/codes", { label: "" })).status, 400);
+  assert.equal((await fetch(base + "/api/academy/admin/codes")).status, 401);
+
+  assert.equal((await post("/api/academy/access", { code: "AAAA-BBBB-CCCC" })).status, 400);
+  assert.equal((await post("/api/academy/access", { code: "x" })).status, 400);
+  // Kleine letters en zonder streepjes mag ook.
+  res = await post("/api/academy/access", { code: made.code.toLowerCase().replace(/-/g, " ") });
+  assert.equal(res.status, 200);
+  const cookie = cookieOf(res);
+  assert.match(cookie, /^tubes_academy=/);
+
+  const page = await (await fetch(base + "/academy/", { headers: { cookie } })).text();
+  assert.ok(page.includes("Signed in with an access code"));
+  assert.ok(page.includes("/academy/videos/test-book--intro.mp4"));
+  assert.ok(page.includes("Intro &lt;b&gt;"));
+  assert.ok(!page.includes("test-book--later.mp4"), "een video die er niet staat wordt niet getoond");
+  assert.ok(!page.includes("Download Studoo") && !page.includes("Sign up or sign in"));
+
+  res = await fetch(base + "/academy/videos/test-book--intro.mp4", { headers: { cookie } });
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("content-type"), "video/mp4");
+  assert.match(res.headers.get("cache-control"), /private/);
+  assert.equal(sha(Buffer.from(await res.arrayBuffer())), sha(video));
+  res = await fetch(base + "/academy/videos/test-book--intro.mp4", { headers: { cookie, range: "bytes=0-99" } });
+  assert.equal(res.status, 206);
+  // Met een code geen Studoo of trainingen, en de video niet via de downloads.
+  assert.equal((await fetch(base + "/academy/files/Studoo-0.1.0.dmg", { headers: { cookie } })).status, 403);
+  assert.equal((await fetch(base + "/academy/files/test-book--intro.mp4", { headers: { cookie } })).status, 404);
+  const cat = await (await fetch(base + "/api/academy/catalog", { headers: { Authorization: "Bearer LK1.abc_DEF-123.sigsig" } })).text();
+  assert.ok(!cat.includes("intro.mp4"));
+
+  // Een aanmelding die nog wacht ziet geen video's.
+  const pending = await signIn("wacht-video@example.com");
+  assert.equal((await fetch(base + "/academy/videos/test-book--intro.mp4", { headers: { cookie: pending } })).status, 403);
+
+  // Intrekken sluit de sessie meteen.
+  const { codes } = await (await admin("/api/academy/admin/codes")).json();
+  assert.equal(codes[0].uses, 1);
+  assert.equal(codes[0].active, true);
+  assert.equal((await adminPost("/api/academy/admin/codes/revoke", { id: codes[0].id })).status, 200);
+  assert.equal((await fetch(base + "/academy/videos/test-book--intro.mp4", { headers: { cookie }, redirect: "manual" })).status, 302);
+  assert.ok((await (await fetch(base + "/academy/", { headers: { cookie } })).text()).includes("Sign in"));
+  assert.equal((await post("/api/academy/access", { code: made.code })).status, 400);
+});
+
+await t("toegangscode: verlopen code werkt niet, en raden loopt tegen de limiet", async () => {
+  const made = await (await adminPost("/api/academy/admin/codes", { label: "TEST verlopen", days: 1 })).json();
+  const file = path.join(dataDir, "academy", "access-codes.json");
+  const all = JSON.parse(fs.readFileSync(file, "utf8"));
+  all.find((c) => c.id === made.entry.id).expires = new Date(Date.now() - 1000).toISOString();
+  fs.writeFileSync(file, JSON.stringify(all));
+  assert.equal((await post("/api/academy/access", { code: made.code })).status, 400);
+  let last = 0;
+  for (let i = 0; i < 12; i++) last = (await post("/api/academy/access", { code: "AAAA-BBBB-CCCC" })).status;
+  assert.equal(last, 429);
 });
 
 await t("logout wist de cookie", async () => {

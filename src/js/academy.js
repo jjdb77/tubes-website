@@ -1,9 +1,11 @@
-// Tubes Academy (/academy/): aanmelden met e-mail + code, en de kopieerknop
-// voor de licentiekey. Endpoints in lib/academy.js.
+// Tubes Academy (/academy/): aanmelden met e-mail + code of met een
+// toegangscode, de kopieerknop voor de licentiekey en de video's.
+// Endpoints in lib/academy.js.
 (function () {
   "use strict";
   var emailForm = document.querySelector('[data-ac-step="email"]');
   var codeForm = document.querySelector('[data-ac-step="code"]');
+  var accessForm = document.querySelector('[data-ac-step="access"]');
   var email = "";
 
   function status(form, text, kind) {
@@ -73,6 +75,56 @@
       emailForm.elements.email.focus();
     });
   }
+
+  if (accessForm) {
+    accessForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var code = accessForm.elements.code.value.replace(/[^A-Za-z0-9]/g, "");
+      if (code.length !== 12) return status(accessForm, "Enter the access code, 12 letters and digits.", "error");
+      busy(accessForm, true);
+      status(accessForm, "Checking...");
+      post("/api/academy/access", { code: code })
+        .then(function () { window.location.replace("/academy/#ac-videos"); window.location.reload(); })
+        .catch(function (err) { status(accessForm, err.message, "error"); busy(accessForm, false); });
+    });
+
+    // De link /academy/#ac-code: alleen het codeveld, de cursor erin.
+    var emailCard = document.querySelector("[data-ac-email-card]");
+    var other = accessForm.querySelector("[data-ac-other]");
+    var codeOnly = function () {
+      var on = window.location.hash === "#ac-code";
+      if (emailCard) emailCard.hidden = on;
+      if (other) other.hidden = !on;
+      if (on) {
+        // Het e-mailblok erboven is weg: opnieuw naar het codeveld schuiven.
+        accessForm.closest(".ac-card").scrollIntoView({ block: "center" });
+        accessForm.elements.code.focus({ preventScroll: true });
+      }
+    };
+    codeOnly();
+    window.addEventListener("hashchange", codeOnly);
+    if (other) other.querySelector("[data-ac-show-email]").addEventListener("click", function () {
+      window.location.hash = "#ac-signin";
+    });
+  }
+
+  // Video's: pas het eerste beeld ophalen als de video in beeld komt, en
+  // de andere stilzetten zodra er een begint.
+  var videos = document.querySelectorAll("[data-ac-video]");
+  if (videos.length && "IntersectionObserver" in window) {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.preload = "metadata";
+        seen.unobserve(en.target);
+      });
+    }, { rootMargin: "200px" });
+    videos.forEach(function (v) { seen.observe(v); });
+  }
+  document.addEventListener("play", function (e) {
+    if (!e.target.matches || !e.target.matches("[data-ac-video]")) return;
+    videos.forEach(function (v) { if (v !== e.target) v.pause(); });
+  }, true);
 
   document.addEventListener("click", function (e) {
     var btn = e.target.closest ? e.target.closest("[data-ac-copy]") : null;

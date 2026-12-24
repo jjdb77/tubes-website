@@ -1417,7 +1417,7 @@ app.get("/beheer", (req, res) => {
   .selfview em{font-style:normal;font-weight:700;color:#5C5750}
 </style></head><body><div class="wrap">
 <h1>Berichten</h1>
-<p class="count">${items.length} bericht${items.length === 1 ? "" : "en"}${healthChecks ? `, waarvan ${healthChecks} Health Check-aanvra${healthChecks === 1 ? "ag" : "gen"}` : ""} &middot; <a href="/beheer/export.csv" style="color:#0E8C77">download als CSV</a> &middot; <a href="/beheer/ai" style="color:#0E8C77">AI-zoeken</a></p>
+<p class="count">${items.length} bericht${items.length === 1 ? "" : "en"}${healthChecks ? `, waarvan ${healthChecks} Health Check-aanvra${healthChecks === 1 ? "ag" : "gen"}` : ""} &middot; <a href="/beheer/export.csv" style="color:#0E8C77">download als CSV</a> &middot; <a href="/beheer/ai" style="color:#0E8C77">AI-zoeken</a> &middot; <a href="/beheer/academy" style="color:#0E8C77">Academy-codes</a></p>
 ${rows || '<div class="empty">Nog geen berichten. Zodra iemand het formulier verstuurt, verschijnt het hier.</div>'}
 ${dailyTubesLine()}
 ${toolAccountsBlock()}
@@ -1757,13 +1757,83 @@ const SITE = path.join(__dirname, "_site");
 // Aanmelden met e-mail + code, goedkeuring in Studoo Beheer (Bearer
 // ACADEMY_ADMIN_TOKEN), downloads van Studoo en de trainingen. Alle logica en
 // opslag (academy/ op de volume) staat in lib/academy.js; zie CLAUDE.md.
-app.use(createAcademy({
+const academy = createAcademy({
   dataDir: DATA_DIR,
   secret: FORM_SECRET,
   sendMail: stuurMail,
   siteUrl: SITE_URL,
   pageFile: path.join(SITE, "academy", "index.html"),
-}));
+});
+app.use(academy);
+
+// ---------- Toegangscodes voor de Academy (/beheer/academy) ----------
+//
+// Een code die je zelf uitdeelt: wie hem op /academy/ invult ziet de video's,
+// zonder e-mail. De code staat alleen hier, direct na het maken; bewaard wordt
+// alleen een hash. Kwijt = intrekken en een nieuwe maken.
+function academyCodesPage(res, { made = null, fout = "" } = {}) {
+  const codes = academy.accessCodes.list();
+  const datum = (iso) => (iso ? new Date(iso).toLocaleDateString("nl-NL", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Amsterdam" }) : "");
+  const stand = (c) => (c.revokedAt ? "ingetrokken" : c.active ? "actief" : "verlopen");
+  res.set("Cache-Control", "no-store").send(`<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Academy-codes — Tubes beheer</title>
+<style>
+  body{font-family:"Mulish",system-ui,sans-serif;background:#F6F7F9;color:#5C5750;margin:0;padding:40px 20px}
+  .wrap{max-width:760px;margin:0 auto}
+  h1{color:#1A1A1A;font-size:1.6rem}
+  .card{background:#fff;border:1px solid #E3E5E9;border-radius:16px;padding:24px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  label{display:block;font-weight:700;color:#1A1A1A;margin:10px 0 4px}
+  input{font:inherit;border:1px solid #E3E5E9;border-radius:10px;padding:9px 12px;width:100%;box-sizing:border-box}
+  button{font:inherit;font-weight:700;background:#fff;color:#0E8C77;border:1px solid #E3E5E9;border-radius:10px;padding:9px 16px;cursor:pointer}
+  .primary{background:#0E8C77;color:#fff;border-color:#0E8C77;margin-top:14px}
+  .hint{font-size:.85rem;color:#8B8E94}
+  .code{font-family:ui-monospace,Menlo,monospace;font-size:1.5rem;font-weight:700;color:#1A1A1A;letter-spacing:2px;user-select:all}
+  .nieuw{border-color:#0E8C77}
+  .fout{color:#C23B4B;font-weight:700}
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #EEF0F2;vertical-align:middle}
+  th{color:#8B8E94;font-weight:700;font-size:.8rem}
+  a{color:#0E8C77}
+</style></head><body><div class="wrap">
+<h1>Toegangscodes voor de Academy</h1>
+<p><a href="/beheer">&larr; terug naar de berichten</a></p>
+${made ? `<div class="card nieuw"><p>Nieuwe code voor <strong>${esc(made.entry.label)}</strong>:</p><p class="code">${esc(made.code)}</p><p class="hint">Kopieer hem nu: hij wordt hierna niet meer getoond. Invullen op www.tubes.media/academy/ onder "Have an access code?".</p></div>` : ""}
+${fout ? `<p class="fout">${esc(fout)}</p>` : ""}
+<div class="card">
+  <form method="POST" action="/beheer/academy/codes">
+    <label for="label">Voor wie</label>
+    <input id="label" name="label" maxlength="80" required placeholder="Naam of bedrijf">
+    <label for="days">Geldig, in dagen</label>
+    <input id="days" name="days" type="number" min="0" max="3650" placeholder="leeg = tot je hem intrekt">
+    <button class="primary" type="submit">Code maken</button>
+  </form>
+  <p class="hint">Met een code ziet iemand de video's op de Academy (nu ${academy.videoCount()} video's), niet Studoo of de trainingen. Eén code kan door meer mensen worden gebruikt; intrekken sluit ze allemaal meteen af.</p>
+</div>
+<div class="card">
+  ${codes.length ? `<table><tr><th>Voor wie</th><th>Gemaakt</th><th>Geldig tot</th><th>Gebruikt</th><th>Stand</th><th></th></tr>
+  ${codes.map((c) => `<tr><td>${esc(c.label)}</td><td>${datum(c.createdAt)}</td><td>${c.expires ? datum(c.expires) : "geen einde"}</td><td>${c.uses || 0}&times;${c.lastUsedAt ? ", laatst " + datum(c.lastUsedAt) : ""}</td><td>${stand(c)}</td><td>${c.revokedAt ? "" : `<form method="POST" action="/beheer/academy/codes/revoke"><input type="hidden" name="id" value="${esc(c.id)}"><button type="submit">Intrekken</button></form>`}</td></tr>`).join("")}</table>` : `<p class="hint">Nog geen codes.</p>`}
+</div>
+</div></body></html>`);
+}
+
+app.get("/beheer/academy", (req, res) => {
+  if (!checkAuth(req, res)) return;
+  academyCodesPage(res);
+});
+
+app.post("/beheer/academy/codes", (req, res) => {
+  if (!checkAuth(req, res)) return;
+  const made = academy.accessCodes.create({ label: req.body?.label, days: req.body?.days });
+  if (made.error) return academyCodesPage(res, { fout: made.error === "label" ? "Vul in voor wie de code is." : "Het aantal dagen klopt niet." });
+  academyCodesPage(res, { made });
+});
+
+app.post("/beheer/academy/codes/revoke", (req, res) => {
+  if (!checkAuth(req, res)) return;
+  academy.accessCodes.revoke(String(req.body?.id || ""));
+  res.redirect("/beheer/academy");
+});
 
 // ---------- Gratis tool: Budget Builder, accounts en versies ----------
 //

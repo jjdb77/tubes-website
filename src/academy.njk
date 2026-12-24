@@ -31,7 +31,7 @@ sections:
 <section class="section theme-white ac-section" id="ac-signin">
   <div class="container ac-narrow">
     <!--AC:SIGNED_OUT-->
-    <div class="ac-card">
+    <div class="ac-card" data-ac-email-card>
       <form class="ac-form" data-ac-step="email" novalidate>
         <h2>Sign up or sign in</h2>
         <p>Enter your email address and we send you a 6 digit code. New here? Then the code also starts your request.</p>
@@ -69,6 +69,18 @@ sections:
         <p class="form-status" role="status" data-ac-status></p>
       </form>
     </div>
+    <div class="ac-card" id="ac-code">
+      <form class="ac-form" data-ac-step="access" novalidate>
+        <h2>Have an access code?</h2>
+        <p>Got a code from us? Enter it here to watch the training videos. No email needed.</p>
+        <label class="hc-field" for="ac-access">Access code
+          <input type="text" id="ac-access" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="XXXX-XXXX-XXXX" required>
+        </label>
+        <div class="button-row"><button class="button button-primary" type="submit">Watch the videos</button></div>
+        <p class="form-status" role="status" data-ac-status></p>
+        <p class="ac-meta" data-ac-other hidden><button class="ac-link" type="button" data-ac-show-email>No code? Sign up with your email address</button></p>
+      </form>
+    </div>
     <!--/AC:SIGNED_OUT-->
     <!--AC:STATE-->
   </div>
@@ -80,6 +92,7 @@ sections:
     <ul class="ac-points">
       <li><b>Studoo for Mac and Windows.</b> The learning app for the Tubes trainings, with your own licence key.</li>
       <li><b>Trainings.</b> A book per topic that you follow at your own pace, with audio where available.</li>
+      <li><b>Videos.</b> Short videos per screen and per step, to watch here once you are signed in.</li>
       <li><b>Updates.</b> Studoo updates itself and shows new and updated trainings.</li>
     </ul>
     <p class="ac-meta">Studoo is made and owned by J.J. de Blois. Tubes uses it under licence for the Tubes Academy.</p>

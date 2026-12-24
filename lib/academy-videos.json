@@ -1,0 +1,266 @@
+[
+  {
+    "id": "tubes-budget-plan-produce",
+    "title": "Tubes: Budget, Plan, Produce",
+    "videos": [
+      {
+        "file": "tubes-budget-plan-produce--in-one-picture.mp4",
+        "title": "Tubes in one picture, in two minutes"
+      }
+    ]
+  },
+  {
+    "id": "tubes-budgeting",
+    "title": "Tubes for Budgeting",
+    "videos": [
+      {
+        "file": "tubes-budgeting--training-in-two-minutes.mp4",
+        "title": "Tubes for Budgeting, in two minutes"
+      },
+      {
+        "file": "tubes-budgeting--screen-projects.mp4",
+        "title": "Screen by screen: the Projects overview"
+      },
+      {
+        "file": "tubes-budgeting--screen-project.mp4",
+        "title": "Screen by screen: the project page"
+      },
+      {
+        "file": "tubes-budgeting--screen-builder.mp4",
+        "title": "Screen by screen: the budget builder"
+      },
+      {
+        "file": "tubes-budgeting--screen-overview.mp4",
+        "title": "Screen by screen: Overview & Export of a budget"
+      },
+      {
+        "file": "tubes-budgeting--screen-compare.mp4",
+        "title": "Screen by screen: comparing budgets"
+      },
+      {
+        "file": "tubes-budgeting--screen-budget-documents.mp4",
+        "title": "Screen by screen: the documents of a budget"
+      },
+      {
+        "file": "tubes-budgeting--screen-documents.mp4",
+        "title": "Screen by screen: all your documents"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-01.mp4",
+        "title": "From the menu to the New budget panel"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-02.mp4",
+        "title": "Naming the budget and creating a project"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-03.mp4",
+        "title": "Client, template and Create budget"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-04.mp4",
+        "title": "Build from template"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-05.mp4",
+        "title": "The TEMPLATE panel"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-06.mp4",
+        "title": "Opening a category and paging through the lines"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-07.mp4",
+        "title": "Editing a quantity in the row"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-08.mp4",
+        "title": "The line window with Budget details and Quoting details"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-09.mp4",
+        "title": "Adding an item with + Add"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-10.mp4",
+        "title": "New lines only and Show all lines"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-11.mp4",
+        "title": "Edit all Items and Hide Sales"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-12.mp4",
+        "title": "The Saved versions tab and Lock version"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-13.mp4",
+        "title": "The Globals tab"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-14.mp4",
+        "title": "Setup and Update Budget"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-15.mp4",
+        "title": "Adding the global RATE"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-16.mp4",
+        "title": "SD in the quantity of a line"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-17.mp4",
+        "title": "Adding a cost item on Additional costs"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-18.mp4",
+        "title": "From the builder to Documents"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-19.mp4",
+        "title": "Create quotation and Open quotation"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-20.mp4",
+        "title": "A tour of the quotation page"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-21.mp4",
+        "title": "Set quotation texts, a text in its dashed box and Save"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-22.mp4",
+        "title": "Customize Layout and Save Changes"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-23.mp4",
+        "title": "PDF and E-mail on the quotation page, then the status in Documents"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-24.mp4",
+        "title": "From the builder to the project page"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-25.mp4",
+        "title": "The project page and the Sales prices switch"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-26.mp4",
+        "title": "+ Create New Budget on the project page"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-27.mp4",
+        "title": "The path on a budget card"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-28.mp4",
+        "title": "The project menu"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-29.mp4",
+        "title": "+ New Project Team User and Add"
+      },
+      {
+        "file": "tubes-budgeting--walkthrough-30.mp4",
+        "title": "+ Add company and Add role"
+      }
+    ]
+  },
+  {
+    "id": "tubes-planning",
+    "title": "Tubes for Planning",
+    "videos": [
+      {
+        "file": "tubes-planning--training-in-ninety-seconds.mp4",
+        "title": "Tubes for Planning, in ninety seconds"
+      },
+      {
+        "file": "tubes-planning--screen-cast-crew.mp4",
+        "title": "Screen by screen: Cast & crew"
+      },
+      {
+        "file": "tubes-planning--screen-locations.mp4",
+        "title": "Screen by screen: Locations"
+      },
+      {
+        "file": "tubes-planning--screen-connect.mp4",
+        "title": "Screen by screen: Connect"
+      }
+    ]
+  },
+  {
+    "id": "tubes-cost-control",
+    "title": "Tubes for Cost Control",
+    "videos": [
+      {
+        "file": "tubes-cost-control--training-in-ninety-seconds.mp4",
+        "title": "Tubes for Cost Control, in ninety seconds"
+      },
+      {
+        "file": "tubes-cost-control--screen-production.mp4",
+        "title": "Screen by screen: Production"
+      },
+      {
+        "file": "tubes-cost-control--screen-production-page.mp4",
+        "title": "Screen by screen: the production page"
+      },
+      {
+        "file": "tubes-cost-control--screen-forecast.mp4",
+        "title": "Screen by screen: the forecast"
+      },
+      {
+        "file": "tubes-cost-control--screen-cost-type.mp4",
+        "title": "Screen by screen: the cost type page"
+      },
+      {
+        "file": "tubes-cost-control--screen-cost-report.mp4",
+        "title": "Screen by screen: the cost report"
+      }
+    ]
+  },
+  {
+    "id": "tubes-finance",
+    "title": "Tubes for Finance",
+    "videos": [
+      {
+        "file": "tubes-finance--training-in-ninety-seconds.mp4",
+        "title": "Tubes for Finance, in ninety seconds"
+      },
+      {
+        "file": "tubes-finance--screen-finance.mp4",
+        "title": "Screen by screen: Finance"
+      }
+    ]
+  },
+  {
+    "id": "tubes-crew",
+    "title": "Tubes on set",
+    "videos": [
+      {
+        "file": "tubes-crew--training-in-one-minute.mp4",
+        "title": "Tubes on set, in one minute"
+      }
+    ]
+  },
+  {
+    "id": "tubes-practice",
+    "title": "Practice: your first production",
+    "videos": [
+      {
+        "file": "tubes-practice--training-in-one-minute.mp4",
+        "title": "Practice: your first production, in one minute"
+      }
+    ]
+  },
+  {
+    "id": "tubes-reporting",
+    "title": "Tubes for Managers: Reporting",
+    "videos": [
+      {
+        "file": "tubes-reporting--training-in-one-minute.mp4",
+        "title": "Tubes for Managers: Reporting, in one minute"
+      }
+    ]
+  }
+]
