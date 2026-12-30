@@ -1,0 +1,24 @@
+---
+title: "TDF in talks to sell its French broadcast network"
+date: 2026-12-25
+topic: "Business"
+summary: "Investor Vauban is negotiating exclusively for the business that carries digital television and radio in France. Works councils and regulators still have a say."
+headline: "TDF negotiates sale of transmission infrastructure"
+standfirst: "Vauban wants to acquire the audiovisual, connectivity and edge activities, including France’s TNT, FM and DAB+ networks."
+factcheck: {"verdict":"Approved","summary":"The key facts are based on TDF’s statement and were checked against Clubic and Mediakwest. The text presents the implications for rates and continuity as open questions because the sources provide no definitive data on them.","claims":[{"status":"Confirmed","text":"TDF and Vauban began exclusive negotiations on 24 December.","note":"TDF dates the statement 24 December 2026.","url":""},{"status":"Confirmed","text":"The package includes TNT, FM, DAB+, edge data centres, indoor mobile coverage and private mobile networks.","note":"TDF explicitly names these activities.","url":""},{"status":"Confirmed","text":"The sale is still subject to employee consultation and approvals.","note":"TDF lists these conditions in the statement.","url":""},{"status":"Confirmed","text":"At the end of 2025, 82.8 per cent of TNT frequencies were broadcast from sites managed by TDF.","note":"Clubic attributes this to Arcep.","url":""},{"status":"Confirmed","text":"The activities generated revenue of €306.6 million in 2025, representing 38.4 per cent of group revenue.","note":"Clubic gives both figures.","url":""}]}
+sources: [{"name":"TDF et Vauban Infrastructure Partners entrent en négociations exclusives","publisher":"TDF","url":"https://www.tdf.fr/tdf-et-vauban-infrastructure-partners-entrent-en-negociations-exclusives/"},{"name":"Après la fibre, TDF veut vendre ses activités de diffusion TNT et radio","publisher":"Clubic","url":"https://www.clubic.com/actualite-645724-apres-la-fibre-tdf-veut-vendre-ses-activites-de-diffusion-tnt-et-radio.html"},{"name":"TDF négocie avec Vauban la cession de ses activités de diffusion TV et radio","publisher":"Mediakwest","url":"https://mediakwest.com/tdf-vauban-cession-diffusion-tnt-radio/"}]
+via: "https://www.devector.nl/bladen/film-tv/en/2026-12-25/tdf-vauban-uitzending-infrastructuur.html"
+---
+TDF and infrastructure investor Vauban Infrastructure Partners began exclusive negotiations on 24 December over the sale of part of TDF. The deal concerns distribution infrastructure for digital television and radio, as well as data centres and on-site mobile network services.
+
+TDF wants to place the Audiovisual, Connectivity and Edge activities in a separate company, whose entire capital Vauban intends to acquire. The package includes the transmission of TNT, FM and DAB+, regional data centres, indoor mobile coverage and private mobile networks. According to the statement, TDF’s remaining activities, including leasing sites to telecoms operators, will remain with TDF.
+
+The transaction is not yet a completed sale. TDF cites information and consultation with the employee representative bodies concerned, as well as the required approvals, as conditions. According to TDF, the two future companies would also enter into long-term agreements on shared sites and operational services. Such agreements could support continuity of services at shared sites.
+
+For television channels, the key question is the cost and continuity of distribution. According to Arcep, at the end of 2025 TDF managed 82.8 per cent of the sites from which TNT frequencies were broadcast. A change of ownership would not automatically alter broadcasts, but could affect investment and the rates on which channels agree contracts.
+
+According to available reports, the separated unit generated revenue of €306.6 million in 2025, representing 38.4 per cent of TDF’s revenue. However, the business covers more than broadcast distribution: edge data centres, indoor mobile coverage and private mobile networks are also included. The transaction is therefore not simply a sale of transmission towers, but a combination of infrastructure with different growth profiles.
+
+TDF and Vauban say they want to modernise TNT, continue developing DAB+ alongside FM and investigate new applications for 5G Broadcast. For the sector, the distinction between ambition and obligation is important: the announcement contains no specific rates, investment amounts or guarantees for channels. The business implications will therefore mainly become clear from the final ownership structure, contracts and regulatory conditions.
+
+The €306.6 million in revenue includes edge data centres and mobile network services as well as broadcast distribution. The figure is therefore not revenue from TNT alone.

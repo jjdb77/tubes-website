@@ -59,8 +59,10 @@ const standfirst = noDash(strip(pick(/<p class="sub">([\s\S]*?)<\/p>/) || ""));
 let photo = null;
 const fig = pick(/<figure class="photo">([\s\S]*?)<\/figure>/);
 if (fig) {
-  let src = pick(/<img src="([^"]+)"/, fig) || "";
-  src = src.replace("//thumb.wikimedia.org/", "//upload.wikimedia.org/").replace(/\/\d+px-([^/]+)$/, "/960px-$1");
+  let src = pick(/<img\b[^>]*?\ssrc="([^"]+)"/, fig) || "";
+  src = src.replace("//thumb.wikimedia.org/", "//upload.wikimedia.org/").replace(/\/\d+px-([^/]+)$/, "/960px-$1")
+    // Een origineel zonder /thumb/ is megabytes groot en wordt door Wikimedia afgeknepen.
+    .replace(/(\/wikipedia\/commons\/)([0-9a-f]\/[0-9a-f]{2}\/)([^/]+\.(?:jpe?g|png))$/i, "$1thumb/$2$3/960px-$3");
   const credit = fig.match(/<a href="([^"]+)"[^>]*>Photo: ([^<]+)<\/a>/);
   const license = fig.match(/<a href="([^"]+)" rel="license[^"]*">([^<]+)<\/a>/);
   photo = {

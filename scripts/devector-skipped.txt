@@ -205,3 +205,26 @@ film-tv/2026-11-16/tsjechie-publieke-omroep-protest  # politiek
 2026-11-14/walliams-politieonderzoek  # rechtszaak tegen persoon
 2026-11-13/vader-lightsaber-veilingrecord  # veiling
 2026-12-03/braziliaanse-piraterijactie  # regionale piraterijactie
+2026-12-30/npo-songfestival-inschattingsfout  # politiek
+2026-12-28/rechter-schort-intrekking-licentie-ongehoord-nederland-op  # politiek
+2026-12-28/om-onderzoek-hakenkruis-top2000  # radio
+2026-12-28/talkradio-stopt  # radio
+2026-12-26/pakistan-sluit-aljazeera  # persvrijheid
+2026-12-26/hakenkruis-top-2000  # radio
+2026-12-26/harry-potter-serie-recensies  # recensies, dubbel met het kijkcijferrecord
+film-tv/2026-12-25/tsjechie-publieke-omroep-belasting  # politiek
+2026-12-24/turkije-laat-journalist-vrij  # persvrijheid
+2026-12-23/tagesschau24-stopt  # dubbel met het stuk van 30-12
+2026-12-23/spanje-boycot-eurovisie-2027  # politiek
+2026-12-23/ongehoord-nederland-boete  # politiek
+2026-12-23/anp-marc-schreuder-hoofdredacteur  # persbureau, personeel
+2026-12-23/clint-eastwood-overleden  # overlijden
+2026-12-23/harry-potter-serie-kerstpremiere  # dubbel met het kijkcijferrecord
+2026-12-21/serious-request-81-miljoen  # radio
+2026-12-21/duitsland-doorzoeking-zeit-onrechtmatig  # persvrijheid
+2026-12-20/czech-tv-financiering  # politiek
+2026-12-20/avengers-dune-recordweekend  # dubbel met de miljard van Avengers
+2026-12-19/serious-request-eerste-dag  # radio
+2026-12-19/china-dune-premiere-geannuleerd  # dubbel met het stuk van 22-12
+2026-12-19/harry-potter-serie-nieuwe-scenes  # roddel, voorpubliciteit
+2026-12-19/avengers-doomsday-openingsdagrecord  # dubbel met de miljard van Avengers
