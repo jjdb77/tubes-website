@@ -229,3 +229,5 @@ film-tv/2026-12-25/tsjechie-publieke-omroep-belasting  # politiek
 2026-12-19/harry-potter-serie-nieuwe-scenes  # roddel, voorpubliciteit
 2026-12-19/avengers-doomsday-openingsdagrecord  # dubbel met de miljard van Avengers
 2026-12-31/persveilig-280-meldingen-2026  # persvrijheid
+2026-12-31/elbaz-hofman-rechter  # rechtszaak tegen persoon
+2026-12-31/caroline-thompson-overleden  # overlijden
