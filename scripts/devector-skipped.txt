@@ -231,3 +231,8 @@ film-tv/2026-12-25/tsjechie-publieke-omroep-belasting  # politiek
 2026-12-31/persveilig-280-meldingen-2026  # persvrijheid
 2026-12-31/elbaz-hofman-rechter  # rechtszaak tegen persoon
 2026-12-31/caroline-thompson-overleden  # overlijden
+film-tv/2027-01-02/februari-uitvoering  # agendaoverzicht, dubbel met losse berichten
+film-tv/2027-01-02/de-kijker-voor-het-uitzendschema  # kijkcijfermeting, beperkt belang voor makers
+film-tv/2027-01-02/wie-betaalt-voor-pluriformiteit  # opinie publieke omroep, politiek
+film-tv/2027-01-02/wat-is-een-algemene-mediaheffing  # uitleg omroepfinanciering, dubbel met BBC-stuk
+film-tv/2027-01-02/toegang-een-contract  # samenvatting van december, dubbel
